@@ -238,7 +238,6 @@ header button{margin-left:auto;font-size:13px;font-weight:600;color:var(--red)}
 <div id="measureBar" hidden><button data-topic="Stall">Stall</button><button data-topic="Panels">Panels</button><button data-topic="Seating">Seating</button><button data-topic="Store">Store</button><button data-topic="Reception">Reception</button><button data-topic="Supports">Supports</button><button id="units">Show feet</button></div><div id="readings" aria-live="polite" hidden></div><div id="demo"><div id="panelTools"><label>All panels <input type="color" aria-label="All panel colours" value="#989da2" id="allColour"></label><button id="applySame" title="Reapply this colour to every panel">Apply all</button><button id="backlight" aria-pressed="true">Backlight on</button></div><div id="camera"><button data-cam="court">Walk in</button><button data-cam="garden">Supports</button><button data-cam="switches">Switches</button><button data-cam="fans">Fans</button><button data-cam="try">TRY</button><button data-cam="service">MCB / DB</button><button data-cam="lights">Lighting</button></div><span id="readout" hidden></span><div id="choices"></div><div id="wallEdit"><div id="floorEdit" role="group" aria-label="Wood floor colour"><b>Floor</b><button type="button" title="Pale oak" aria-label="Pale oak floor" data-floor="#e5d3b9" style="background:#e5d3b9"></button><button type="button" title="Natural oak" aria-label="Natural oak floor" data-floor="#c5986c" style="background:#c5986c"></button><button type="button" title="Walnut" aria-label="Walnut floor" data-floor="#774632" style="background:#774632"></button><button type="button" title="Smoked ash" aria-label="Smoked ash floor" data-floor="#57534e" style="background:#57534e"></button><label>Custom <input type="color" value="#c5986c" title="Choose a floor colour" aria-label="Custom floor colour" id="floorPicker"></label></div><b>Wall</b><button title="Matte black" aria-label="Black wall" data-wall="#101012" style="background:#101012"></button><button title="Walnut" aria-label="Walnut wall" data-wall="#92583a" style="background:#92583a"></button><button title="Ivory" aria-label="Ivory wall" data-wall="#ede7d9" style="background:#ede7d9"></button><label>Custom <input id="wallPicker" aria-label="Custom wall colour" type="color" value="#101012"></label><span id="wallCode"></span><button type="button" id="moreTints" aria-expanded="false" aria-controls="individual">By category</button><div id="individual" hidden><label>Switches + fans <input id="stonePicker" aria-label="Stone panel colour" type="color" value="#989da2"></label><label>MCB / DB <input id="protectionColour" aria-label="MCB and DB backing colour" type="color" value="#989da2"></label><label>Lighting <input id="lightingColour" aria-label="Lighting backing colour" type="color" value="#989da2"></label><label>PVC <input id="pvcColour" aria-label="PVC backing colour" type="color" value="#989da2"></label></div><button id="wallReset">Reset colours</button></div></div>
 <div id="bar"><div id="sizeControls"><label><input type="checkbox" id="liveSizes" checked> Show sizes</label><select id="sizeUnit" aria-label="On-stall measurement units"><option value="both">m + ft</option><option value="m">m</option><option value="ft">ft</option></select></div>
   <label class="primary">Fascia <select id="fascia"><option value="contour" selected>Contour</option><option value="flat">Flat</option><option value="aero">Aero</option><option value="oak">Oak Frame</option><option value="fold">Fan Fold</option><option value="original">Original Rotor</option></select></label>
-  <label class="primary">Fascia colour <select id="fasciaColour"><option value="duo" selected>Red + black</option><option value="mono">Black + white</option><option value="red">Pritam red</option></select></label>
   <button type="button" id="power"  aria-pressed="false">Switch on</button>
   <label class="primary">Seating <select id="seating"><option value="pair">2 tables · 6 chairs</option><option value="single">1 table · 4 chairs</option><option value="empty">Clear centre</option></select></label>
   <label>View <select id="viewsel"><option value="garden">Sculpted supports</option><option value="overview" selected>Overview</option><option value="fasciaCorner">Fascia · corner</option><option value="fasciaFront">Fascia · front</option><option value="front">Front</option><option value="court">Walk in</option><option value="approach">Open side</option><option value="layout">Roof off · layout</option><option value="top">Top plan</option><option value="entry">Entrance</option><option value="lounge">Seating</option><option value="desk">Reception</option><option value="reverse">Inside · right wall</option><option value="collection">Full left wall</option><option value="switches">Norah switches</option><option value="try">TRY switches</option><option value="service">MCB, DB and PVC</option><option value="lights">LED lighting</option><option value="fans">Fans</option><option value="storeFront">Store wall</option><option value="store">Staff entrance</option><option value="stockTop">Inside the store</option><option value="screen">Right wall screen</option><option value="east">Right elevation</option><option value="west">Left graphics</option><option value="rear">Rear graphics</option><option value="crown">Rotor canopy</option></select></label>
@@ -2437,7 +2436,7 @@ function ring(){
   const low=3.022+.171*f,hi=low+.753+.08*f;
   return {x,z,nx,nz,low,hi,k,u}
  }
- const perimeterSources=new Map();let skinParent=canopy;
+ let skinParent=canopy;
  function strip(fn,mat,n=512){
   const v=[],ix=[],uv=[];
   for(let j=0;j<=n;j++){const t=j/n;
@@ -2445,7 +2444,7 @@ function ring(){
    const k=2*j;if(j<n)ix.push(k,k+2,k+1,k+1,k+2,k+3)
   }
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();
-  const m=mat.clone();m.side=THREE.DoubleSide;perimeterSources.set(m,mat);
+  const m=mat.clone();m.side=THREE.DoubleSide;
   if(mat===M.ring)fx.push(()=>{m.emissive.copy(mat.emissive);m.emissiveIntensity=mat.emissiveIntensity});
   if(mat===warm)fx.push(()=>m.color.copy(warm.color));
   return mesh(g,m,0,0,0,skinParent);
@@ -2598,29 +2597,11 @@ function ring(){
  }
  skinParent=canopy;fascias.contour.visible=true;
 
- // The continuous red nameplate sits above a black return that rises at each corner.
- const blackFace=phys(0x191a1e,{metalness:.12,roughness:.42,clearcoat:.18,clearcoatRoughness:.42,side:THREE.DoubleSide});
- const shadowFace=phys(0x0e0e10,{roughness:.51,clearcoat:.09,side:THREE.DoubleSide});
- const swaps=[],accents=[];
- for(const [style,section] of Object.entries(fascias)){
-  section.traverse(o=>{
-   if(!o.isMesh)return;
-   const original=o.material,source=perimeterSources.get(original)||original;
-   if(source===deep||source===ox||source===walnut)swaps.push({o,original,satin:shadowFace});
-   if(style==='oak'&&source===M.ring&&o.geometry.type==='BufferGeometry')swaps.push({o,original,satin:blackFace});
-   if(style==='fold'&&source===M.ring&&o.geometry.type==='BufferGeometry')swaps.push({o,original,satin:blackFace})
-  })
- }
- function band(style,edge,base,top){
-  skinParent=fascias[style];
-  const seam=a=>mix(base(a),top(a),.125+.70*shoulder(a));
-  accents.push(run(blackFace,(a,q)=>[edge(a)-.0025,q?seam(a):base(a)+.027]));
-  accents.push(run(champagne,(a,q)=>[edge(a)-.0035,seam(a)+.008*q]));
- }
-
- band('aero',()=>0,baseA,capA);
- band('original',()=>0,a=>a.low,a=>a.hi);
- skinParent=canopy;
+ // The entire Contour shell shares a single Pritam red finish.
+ const pritamRed=phys(0xb4001b,{roughness:.39,clearcoat:.29,clearcoatRoughness:.35,side:THREE.DoubleSide});
+ pritamRed.name='Pritam red';
+ fx.push(()=>{pritamRed.emissive.setHex(0xb4001b);pritamRed.emissiveIntensity=.115*st(.24)});
+ for(const shell of [outsideShell,insideShell,soffit,topShell])shell.material=pritamRed;
  // Four swept arrays terminate on the perimeter with staggered blade tips.
  for(const s of [-1,1])for(const e of [-1,1]){
   for(let i=0;i<18;i++){
@@ -2640,7 +2621,7 @@ function ring(){
  // Overhead brand drum.
  cyl(.98,.91,.38,bronze,0,3.61,0,canopy,96);
  cyl(1.058,1.058,.81,M.ring,0,4.118,0,canopy,128);
- for(const h of [3.73,4.529])cyl(1.074,1.074,.055,M.white,0,h,0,canopy,128);
+ for(const h of [3.73,4.529])cyl(1.074,1.074,.055,pritamRed,0,h,0,canopy,128);
  cyl(1.066,1.066,.026,warm,0,3.771,0,canopy,128);
  for(let i=0;i<4;i++){
   const obj=strip((t,v)=>{let a=i*PI/2+(t-.5)*1.345;return [1.066*Math.sin(a),3.86+.534*v,1.066*Math.cos(a)]},logoMat,64);obj.renderOrder=3;obj.castShadow=false
@@ -2655,63 +2636,6 @@ function ring(){
  }
  const g=new THREE.Group();g.position.set(0,3.106,0);canopy.add(g);cyl(.017,.017,.34,bronze,0,.17,0,g);
  const spinning=rotor(.93,M.white);g.add(spinning);spin.push({o:spinning,max:5.6,delay:.45})
- const obsidian=phys(0x1a1b1d,{roughness:.42,metalness:.09,clearcoat:.18,clearcoatRoughness:.45,side:THREE.DoubleSide});
- const snow=phys(0xfafbfd,{roughness:.48,clearcoat:.12,side:THREE.DoubleSide});
- const porcelain=snow.clone();
- porcelain.emissive.setHex(0xf5f8ff);
- fx.push(()=>{porcelain.emissiveIntensity=.065+.57*st(.12,.46)});
- const monochrome=[];
- const regularSwaps=new Set(swaps.map(item=>item.o));
- const headerPieces=new Set();
- Object.values(fascias).forEach(g=>g.traverse(o=>headerPieces.add(o)));
- canopy.traverse(o=>{
-  if(!o.isMesh||o.material.isShaderMaterial)return;
-  const mat=o.material,src=perimeterSources.get(mat)||mat;
-  const overhead=headerPieces.has(o);
-  const dark=[M.ring,M.red,deep,ox,lacquer,walnut].includes(src);
-  const white=[M.white,champagne,gold].includes(src);
-  if(!overhead&&![M.ring,M.red].includes(src))return;
-  if(!dark&&!white)return;
-  monochrome.push({o,mat,mono:o===soffit?porcelain:white?snow:obsidian});
- });
- // One continuous finish on the existing contour mesh. No extra perimeter geometry.
- const colourField=document.createElement('canvas');
- colourField.width=4096;colourField.height=384;
- const brush=colourField.getContext('2d'),fw=colourField.width,fh=colourField.height;
- brush.fillStyle='#bb001b';brush.fillRect(0,0,fw,fh);
- brush.beginPath();brush.moveTo(0,fh);
- for(let i=0;i<=fw;i++){
-  const {k,u}=profile(i/fw*8);
-  const side=k%4===2,dist=Math.abs(2*u-1);
-  // Measure distance along the fascia, so the colour transition is tangent at the corners.
-  const cornerArc=(R-.03)*Math.PI/2;
-  const distance=k%2===1?-(1-dist)*cornerArc*.5:(1-dist)*(side?Z:X);
-  const liftAtCorner=smooth((1.465-distance)/(1.465+cornerArc*.5));
-  let boundary=.082+.953*liftAtCorner;
-  if(side)boundary+=.35*smooth(1-dist/.343);
-  brush.lineTo(i,fh*(1-boundary))
- }
- brush.lineTo(fw,fh);brush.closePath();brush.fillStyle='#191a1c';brush.fill();
- const paintMap=new THREE.CanvasTexture(colourField);
- paintMap.colorSpace=THREE.SRGBColorSpace;paintMap.anisotropy=8;paintMap.wrapS=THREE.RepeatWrapping;
- const twoTone=phys(0xffffff,{map:paintMap,roughness:.41,clearcoat:.21,clearcoatRoughness:.39,side:THREE.DoubleSide});
- twoTone.name='Contour · flush red and black finish';
-
- const colour=$('fasciaColour');
- colour.onchange=()=>{
-  const duo=colour.value==='duo',mono=colour.value==='mono';
-  for(const {o,original,satin} of swaps)o.material=duo?satin:original;
-  for(const o of accents)o.visible=duo;
-  for(const {o,mat,mono:finish} of monochrome){
-   if(mono)o.material=finish;
-   else if(!regularSwaps.has(o))o.material=mat
-  }
-  if(duo){
-   outsideShell.material=twoTone;
-   insideShell.material=soffit.material=topShell.material=obsidian
-  }
- };
- colour.onchange();
 }
 function figure(x,z,rot,pose,y=F){
  const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=rot;people.add(g);const m=M.figure;
