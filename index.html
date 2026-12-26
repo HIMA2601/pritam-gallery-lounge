@@ -237,8 +237,8 @@ header button{margin-left:auto;font-size:13px;font-weight:600;color:var(--red)}
 <g transform="translate(558.4 230.0) rotate(0)"><path d="M-152.39999999999998 -6v12m0 -6h304.79999999999995m0 -6v12" stroke="#854134" stroke-width="1.6" fill="none"/><text font-size="15" font-weight="600" fill="#73332c" y="-8" stroke="#f6ebdb" paint-order="stroke" stroke-width="3">4 × 762 mm  /  3.048 m</text></g><g transform="translate(143.0 705.0) rotate(-90)"><path d="M-415.0 -6v12m0 -6h830m0 -6v12" stroke="#854134" stroke-width="1.6" fill="none"/><text font-size="17" font-weight="600" fill="#73332c" y="-8" stroke="#f6ebdb" paint-order="stroke" stroke-width="3">8.30 m display wall</text></g><path d="M838 510 V745 M831 510 h14 M831 745 h14" fill="none" stroke="#75412f" stroke-width="1.8"/><text font-size="16" fill="#75412f" font-weight="600" transform="translate(829 627.5) rotate(-90)">2.35 m</text><path d="M838 775 V945 M831 775 h14 M831 945 h14" fill="none" stroke="#75412f" stroke-width="1.8"/><text font-size="16" fill="#75412f" font-weight="600" transform="translate(829 860.0) rotate(-90)">1.70 m</text><g transform="translate(730.0 900.0) rotate(0)"><path d="M-70.0 -6v12m0 -6h140m0 -6v12" stroke="#854134" stroke-width="1.6" fill="none"/><text font-size="15" font-weight="600" fill="#73332c" y="-8" stroke="#f6ebdb" paint-order="stroke" stroke-width="3">1.40 m</text></g><g transform="translate(820.0 1047.5) rotate(-90)"><path d="M-72.5 -6v12m0 -6h145m0 -6v12" stroke="#854134" stroke-width="1.6" fill="none"/><text font-size="15" font-weight="600" fill="#73332c" y="-8" stroke="#f6ebdb" paint-order="stroke" stroke-width="3">1.45 m</text></g><g transform="translate(446.65 1054.0) rotate(0)"><path d="M-213.35 -6v12m0 -6h426.7m0 -6v12" stroke="#854134" stroke-width="1.6" fill="none"/><text font-size="15" font-weight="600" fill="#73332c" y="-8" stroke="#f6ebdb" paint-order="stroke" stroke-width="3">4.27 m front gap</text></g><rect x="757.25" y="745" width="25.5" height="30" rx="4" fill="#18171a" stroke="#463125"/><path d="M761 760h18" stroke="#ffa967" stroke-width="2"/><path d="M755 760h-22" stroke="#62583f" stroke-width="1.7"/><text x="726" y="765" style="text-anchor:end" font-size="15" font-weight="600" fill="#352722">Y support</text><rect x="757.25" y="945" width="25.5" height="30" rx="4" fill="#18171a" stroke="#463125"/><path d="M761 960h18" stroke="#ffa967" stroke-width="2"/><path d="M755 960h-22" stroke="#62583f" stroke-width="1.7"/><text x="726" y="965" style="text-anchor:end" font-size="15" font-weight="600" fill="#352722">Y support</text></g></svg></div></div>
 <div id="measureBar" hidden><button data-topic="Stall">Stall</button><button data-topic="Panels">Panels</button><button data-topic="Seating">Seating</button><button data-topic="Store">Store</button><button data-topic="Reception">Reception</button><button data-topic="Supports">Supports</button><button id="units">Show feet</button></div><div id="readings" aria-live="polite" hidden></div><div id="demo"><div id="panelTools"><label>All panels <input type="color" aria-label="All panel colours" value="#989da2" id="allColour"></label><button id="applySame" title="Reapply this colour to every panel">Apply all</button><button id="backlight" aria-pressed="true">Backlight on</button></div><div id="camera"><button data-cam="court">Walk in</button><button data-cam="garden">Supports</button><button data-cam="switches">Switches</button><button data-cam="fans">Fans</button><button data-cam="try">TRY</button><button data-cam="service">MCB / DB</button><button data-cam="lights">Lighting</button></div><span id="readout" hidden></span><div id="choices"></div><div id="wallEdit"><div id="floorEdit" role="group" aria-label="Wood floor colour"><b>Floor</b><button type="button" title="Pale oak" aria-label="Pale oak floor" data-floor="#e5d3b9" style="background:#e5d3b9"></button><button type="button" title="Natural oak" aria-label="Natural oak floor" data-floor="#c5986c" style="background:#c5986c"></button><button type="button" title="Walnut" aria-label="Walnut floor" data-floor="#774632" style="background:#774632"></button><button type="button" title="Smoked ash" aria-label="Smoked ash floor" data-floor="#57534e" style="background:#57534e"></button><label>Custom <input type="color" value="#c5986c" title="Choose a floor colour" aria-label="Custom floor colour" id="floorPicker"></label></div><b>Wall</b><button title="Matte black" aria-label="Black wall" data-wall="#101012" style="background:#101012"></button><button title="Walnut" aria-label="Walnut wall" data-wall="#92583a" style="background:#92583a"></button><button title="Ivory" aria-label="Ivory wall" data-wall="#ede7d9" style="background:#ede7d9"></button><label>Custom <input id="wallPicker" aria-label="Custom wall colour" type="color" value="#101012"></label><span id="wallCode"></span><button type="button" id="moreTints" aria-expanded="false" aria-controls="individual">By category</button><div id="individual" hidden><label>Switches + fans <input id="stonePicker" aria-label="Stone panel colour" type="color" value="#989da2"></label><label>MCB / DB <input id="protectionColour" aria-label="MCB and DB backing colour" type="color" value="#989da2"></label><label>Lighting <input id="lightingColour" aria-label="Lighting backing colour" type="color" value="#989da2"></label><label>PVC <input id="pvcColour" aria-label="PVC backing colour" type="color" value="#989da2"></label></div><button id="wallReset">Reset colours</button></div></div>
 <div id="bar"><div id="sizeControls"><label><input type="checkbox" id="liveSizes" checked> Show sizes</label><select id="sizeUnit" aria-label="On-stall measurement units"><option value="both">m + ft</option><option value="m">m</option><option value="ft">ft</option></select></div>
-  <label class="primary">Fascia <select id="fascia"><option value="flat" selected>Flat</option><option value="contour">Contour</option><option value="aero">Aero</option><option value="oak">Oak Frame</option><option value="fold">Fan Fold</option><option value="original">Original Rotor</option></select></label>
-  <label class="primary">Fascia colour <select id="fasciaColour"><option value="duo" selected>Red + black</option><option value="red">Pritam red</option></select></label>
+  <label class="primary">Fascia <select id="fascia"><option value="contour" selected>Contour</option><option value="flat">Flat</option><option value="aero">Aero</option><option value="oak">Oak Frame</option><option value="fold">Fan Fold</option><option value="original">Original Rotor</option></select></label>
+  <label class="primary">Fascia colour <select id="fasciaColour"><option value="mono" selected>Black + white</option><option value="duo">Red + black</option><option value="red">Pritam red</option></select></label>
   <button type="button" id="power"  aria-pressed="false">Switch on</button>
   <label class="primary">Seating <select id="seating"><option value="pair">2 tables · 6 chairs</option><option value="single">1 table · 4 chairs</option><option value="empty">Clear centre</option></select></label>
   <label>View <select id="viewsel"><option value="garden">Sculpted supports</option><option value="overview" selected>Overview</option><option value="fasciaCorner">Fascia · corner</option><option value="fasciaFront">Fascia · front</option><option value="front">Front</option><option value="court">Walk in</option><option value="approach">Open side</option><option value="layout">Roof off · layout</option><option value="top">Top plan</option><option value="entry">Entrance</option><option value="lounge">Seating</option><option value="desk">Reception</option><option value="reverse">Inside · right wall</option><option value="collection">Full left wall</option><option value="switches">Norah switches</option><option value="try">TRY switches</option><option value="service">MCB, DB and PVC</option><option value="lights">LED lighting</option><option value="fans">Fans</option><option value="storeFront">Store wall</option><option value="store">Staff entrance</option><option value="stockTop">Inside the store</option><option value="screen">Right wall screen</option><option value="east">Right elevation</option><option value="west">Left graphics</option><option value="rear">Rear graphics</option><option value="crown">Rotor canopy</option></select></label>
@@ -2479,45 +2479,23 @@ function ring(){
    }
  }
  const lift=a=>a.k%2?0:Math.sin(PI*a.u)**2;
- // Continuous sculpted red fascia, with a folded return under each curved shoulder.
+ // The Contour face, inner return and soffit are the surfaces of one shell.
  choose('contour');
- const lacquer=phys(0xb1001b,{roughness:.31,clearcoat:.68,clearcoatRoughness:.26});
- const deep=phys(0x6d0012,{roughness:.38,clearcoat:.34});
- const silk=phys(0xd41220,{roughness:.36,clearcoat:.38});
+ const lacquer=phys(0xb1001b,{roughness:.36,clearcoat:.35});
+ const deep=phys(0x6d0012,{roughness:.4,clearcoat:.21});
  const champagne=phys(0xd7ac78,{metalness:.44,roughness:.25});
- const light=warm;
- // The flat central sign areas blend with the four raised sweeps at zero slope.
  const shoulder=a=>a.k%2?1:smooth((Math.abs(2*a.u-1)-(a.k%4===0?.43:.57))/(a.k%4===0?.57:.43));
  const foot=a=>3.104+.106*shoulder(a);
  const crown=a=>4.056-.134*shoulder(a);
  const frontEdge=a=>-.037+.067*shoulder(a);
- solid(deep,3.054,a=>crown(a)-.051,.132,.219);
- solid(lacquer,foot,crown,frontEdge,a=>.286-frontEdge(a));
- // Shallow returned lip along the top, satin pinstripe and warm light reveal.
- run(champagne,(a,q)=>[frontEdge(a)-.003,crown(a)-.011-.016*q]);
- run(light,(a,q)=>[frontEdge(a)-.004,foot(a)+.012+.014*q]);
- run(champagne,(a,q)=>[frontEdge(a)-.003,foot(a)+.009*q]);
- solid(ox,3.041,a=>foot(a)-.014,.058,.22);
- // Short swept grooves in the recessed red band, tapering away under the logos.
- for(let i=0;i<1;i++){
-  run(i===0?champagne:silk,(a,q)=>[.052,3.064+.012*q+.037*shoulder(a)]);
- }
- solid(M.white,3.023,3.052,.031,.326);
- run(light,(a,q)=>[.027,3.027+.013*q]);
- run(light,(a,q)=>[.354,3.062+.024*q]);
- // A second red blade curls downward at each corner and trails into the longer elevations.
- for(const k of [1,3,5,7]){
-  const a0=k-(k%4===1?.245:.21),a1=k+1+(k%4===1?.21:.245);
-  function fold(a,r){
-   const l=smooth((r-a0)/(k-a0)),h=smooth((a1-r)/(a1-k-1));
-   const u=l*h;
-   return {u,b:foot(a)+.035+.008*u,top:foot(a)+.035+.177*u,dist:frontEdge(a)-.007-.063*u}
-  }
-  run(M.ring,(a,q,r)=>{const v=fold(a,r);return [v.dist,v.b+(v.top-v.b)*q]},a0,a1,144);
-  run(ox,(a,q,r)=>{const v=fold(a,r);return [v.dist+(frontEdge(a)-v.dist)*q,v.b]},a0,a1,144);
-  run(silk,(a,q,r)=>{const v=fold(a,r);return [v.dist+(frontEdge(a)-v.dist)*q,v.top]},a0,a1,144);
-  run(light,(a,q,r)=>{const v=fold(a,r);return [v.dist-.002,v.top-.018*q*v.u]},a0,a1,144);
- }
+ const outsideShell=run(lacquer,(a,q)=>[frontEdge(a),q?crown(a):foot(a)]);
+ const insideShell=run(deep,(a,q)=>[.355,q?crown(a):3.023]);
+ const topShell=run(lacquer,(a,q)=>[mix(frontEdge(a),.355,q),crown(a)]);
+ const soffit=run(M.white,(a,q)=>[mix(frontEdge(a),.355,q),mix(foot(a),3.023,q)]);
+ outsideShell.name='Contour · continuous face';
+ insideShell.name='Contour · inner face';
+ soffit.name='Contour · underside';
+ topShell.name='Contour · upper surface';
  // Each long side carries a mark at both approaches, with the original lockup intact.
  for(const s of [-1,1]){
   for(const [x,z,dir,w] of [[0,s*(hz+.055),s>0?'pz':'nz',1.966],...[1,-1].map(e=>[s*(hx+.055),e*1.96,s>0?'px':'nx',1.79])]){
@@ -2618,7 +2596,7 @@ function ring(){
    const sign=logo(w);sign.position.set(x,3.6605,z);facing(sign,dir);skinParent.add(sign)
   }
  }
- skinParent=canopy;fascias.flat.visible=true;
+ skinParent=canopy;fascias.contour.visible=true;
 
  // The continuous red nameplate sits above a black return that rises at each corner.
  const blackFace=phys(0x191a1e,{metalness:.12,roughness:.42,clearcoat:.18,clearcoatRoughness:.42,side:THREE.DoubleSide});
@@ -2639,17 +2617,10 @@ function ring(){
   accents.push(run(blackFace,(a,q)=>[edge(a)-.0025,q?seam(a):base(a)+.027]));
   accents.push(run(champagne,(a,q)=>[edge(a)-.0035,seam(a)+.008*q]));
  }
- band('contour',frontEdge,foot,crown);
+
  band('aero',()=>0,baseA,capA);
  band('original',()=>0,a=>a.low,a=>a.hi);
  skinParent=canopy;
- const colour=$('fasciaColour');
- colour.onchange=()=>{
-  const duo=colour.value==='duo';
-  for(const {o,original,satin} of swaps)o.material=duo?satin:original;
-  for(const o of accents)o.visible=duo
- };
- colour.onchange();
  // Four swept arrays terminate on the perimeter with staggered blade tips.
  for(const s of [-1,1])for(const e of [-1,1]){
   for(let i=0;i<18;i++){
@@ -2684,6 +2655,36 @@ function ring(){
  }
  const g=new THREE.Group();g.position.set(0,3.106,0);canopy.add(g);cyl(.017,.017,.34,bronze,0,.17,0,g);
  const spinning=rotor(.93,M.white);g.add(spinning);spin.push({o:spinning,max:5.6,delay:.45})
+ const obsidian=phys(0x1a1b1d,{roughness:.42,metalness:.09,clearcoat:.18,clearcoatRoughness:.45,side:THREE.DoubleSide});
+ const snow=phys(0xfafbfd,{roughness:.48,clearcoat:.12,side:THREE.DoubleSide});
+ const porcelain=snow.clone();
+ porcelain.emissive.setHex(0xf5f8ff);
+ fx.push(()=>{porcelain.emissiveIntensity=.065+.57*st(.12,.46)});
+ const monochrome=[];
+ const regularSwaps=new Set(swaps.map(item=>item.o));
+ const headerPieces=new Set();
+ Object.values(fascias).forEach(g=>g.traverse(o=>headerPieces.add(o)));
+ canopy.traverse(o=>{
+  if(!o.isMesh||o.material.isShaderMaterial)return;
+  const mat=o.material,src=perimeterSources.get(mat)||mat;
+  const overhead=headerPieces.has(o);
+  const dark=[M.ring,M.red,deep,ox,lacquer,walnut].includes(src);
+  const white=[M.white,champagne,gold].includes(src);
+  if(!overhead&&![M.ring,M.red].includes(src))return;
+  if(!dark&&!white)return;
+  monochrome.push({o,mat,mono:o===soffit?porcelain:white?snow:obsidian});
+ });
+ const colour=$('fasciaColour');
+ colour.onchange=()=>{
+  const duo=colour.value==='duo',mono=colour.value==='mono';
+  for(const {o,original,satin} of swaps)o.material=duo?satin:original;
+  for(const o of accents)o.visible=duo;
+  for(const {o,mat,mono:finish} of monochrome){
+   if(mono)o.material=finish;
+   else if(!regularSwaps.has(o))o.material=mat
+  }
+ };
+ colour.onchange();
 }
 function figure(x,z,rot,pose,y=F){
  const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=rot;people.add(g);const m=M.figure;
@@ -3030,7 +3031,7 @@ function drawSizes(force=false){
     dimension([1.28,3.023,4.99],[1.28,4.056,4.99],1.033,0,[1,0],'Fascia');
     dimension([-.983,3.6605,4.997],[.983,3.6605,4.997],1.966,0,[0,-1],'Logo')
    }else if(canopy.visible&&$('fascia').value==='contour'){
-    dimension([1.28,3.023,4.857],[1.28,4.056,4.857],1.033,0,[1,0],'Fascia');
+    dimension([1.28,3.104,4.897],[1.28,4.056,4.897],.952,0,[1,0],'Fascia');
     dimension([-.983,3.602,4.92],[.983,3.602,4.92],1.966,0,[0,-1],'Logo')
    }
  }
