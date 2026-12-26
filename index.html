@@ -65,10 +65,49 @@ header button{margin-left:auto;font-size:13px;font-weight:600;color:var(--red)}
  #stage:has(#sizeDrawing:not([hidden])) #hint{display:none}
  #bar{gap:6px 12px}#viewsel{max-width:166px}
  @media(max-width:660px){#sizeControls{gap:4px}#bar{gap:4px 7px;padding:6px 7px}#bar label{gap:3px}#bar select,#sizeUnit{padding:5px}#bar #viewsel{max-width:132px}}
- </style>
+ #panelTools,#individual,#panelTools label{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px}
+#panelTools label{font-weight:650}
+#panelTools input{background:none;border:1px solid #b6aaa4;border-radius:5px;padding:1px;width:36px;height:27px;cursor:pointer}
+#panelTools input::-webkit-color-swatch-wrapper{padding:1px}
+#measure{margin-left:0;background:white;color:#a70920;border-color:#c9b9b9}
+#artBtn,#publishArt{background:#b10822;color:white;border-color:#b10822}
+#studio{position:fixed;top:0;right:0;bottom:0;width:338px;background:#fffcf8;color:#221e1e;display:flex;flex-direction:column;font-size:14px;z-index:10;border-left:1px solid #ded7d1}
+.artOpen{padding-right:338px;box-sizing:border-box}
+.artOpen :is(#demo,#bar,#hint,header,#measureBar,#readings){display:none!important}
+.artTop,.artRow{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.artTop{padding:15px 20px;border-bottom:1px solid #e5dfda;background:#fff}
+.artTop strong{font-size:18px;letter-spacing:-.4px}
+.artBody{padding:18px 20px 28px;overflow:auto;overscroll-behavior:contain}
+.artBody label{font-size:13px;font-weight:650;display:block;margin-bottom:7px}
+.artBody select{min-width:0;flex:1;width:0;text-overflow:ellipsis}
+.artBody :is(button,select,input),.artTop button{font-size:13px;border:1px solid #d7cdc6;background:white;padding:9px 10px;border-radius:7px}
+.artBody button,.artTop button{font-weight:600}
+.artBody button:disabled{opacity:.46;cursor:default}
+#prevBoard,#nextBoard{font-size:21px;line-height:16px}
+#boardState{font-size:12px;color:#79583e;font-weight:600}
+#refocus,#restoreArt{color:#a20920;border:none;background:none;padding-inline:0}
+.artBody p{margin:8px 0;line-height:1.45;font-size:13px;color:#645b56}
+.artBody a{font-size:13px;text-decoration:underline;color:#a20920;cursor:pointer}
+.artBody hr{border:none;border-top:1px solid #e1d9d2;margin:18px 0}
+#chooseArt,#publishArt,#editKey{box-sizing:border-box;width:100%;padding:11px}
+#chooseArt{background:#302826;color:white;border-color:#302826}
+#publishArt{margin-top:9px}
+#artNote{margin-top:9px;font-size:13px;font-weight:600;color:#146044}
+#artNote[data-error=true]{color:#a20920}
+#editKey{font-size:16px}
+#editKey::placeholder{font-size:13px}
+@media(max-width:900px){header span{display:none}}
+@media(max-width:730px) and (orientation:portrait){
+ .artOpen{padding:0}#studio{position:static;width:auto;flex:0 0 48dvh;border:0}
+ .artTop{padding:7px 12px}.artBody{padding:10px 13px 28px}.artBody hr{margin:10px 0}
+}
+@media(max-width:730px) and (orientation:landscape){.artOpen{padding-right:292px}#studio{width:292px}.artBody,.artTop{padding:9px}}
+@media(max-width:600px){header h1{width:100%}#artBtn{margin-left:0}#panelTools,#individual,#panelTools label{font-size:11px;gap:4px}header{justify-content:space-between}#demo{max-height:26dvh;overflow:auto}#bar{max-height:23dvh;overflow:auto}}
+
+</style>
 </head>
 <body>
-<header><h1><b>Pritam</b> · Material Library</h1><span>6 × 10 m &nbsp; / &nbsp; 18 panels × 2.5 ft &nbsp; / &nbsp; ABID</span><button id="measure" aria-pressed="false">Dimensions</button><button id="showplan">Floor plan</button></header>
+<header><h1><b>Pritam</b> · Material Library</h1><span>6 × 10 m &nbsp; / &nbsp; 18 panels × 2.5 ft &nbsp; / &nbsp; ABID</span><button id="artBtn">Upload panel designs</button><button id="measure" aria-pressed="false">Dimensions</button><button id="showplan">Floor plan</button></header>
 <div id="stage"><canvas id="view" role="img" aria-label="Pritam Material Library with a reception desk, 18 product panels, rear-left store and movable seating"></canvas><canvas id="sizeDrawing" role="img" aria-label="Stall measurements"></canvas><canvas id="rulers" hidden aria-label="Dimensioned model view"></canvas><div id="msg">Preparing the pavilion…</div><div id="hint">Drag to rotate · scroll to zoom · right-drag to pan · tap a display or the store door</div><div id="plan" hidden><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1000 1200" role="img" aria-label="Gallery Lounge dimensioned floor plan">
 <defs>
 <pattern id="oak" width="26" height="220" patternUnits="userSpaceOnUse"><rect width="26" height="220" fill="#f6e9d8"/><path d="M0 0V220M0 108H26" fill="none" stroke="#e9d6c1" stroke-width="1"/></pattern>
@@ -196,7 +235,7 @@ header button{margin-left:auto;font-size:13px;font-weight:600;color:var(--red)}
 <text x="500" y="1156" font-size="21" font-weight="700" letter-spacing="2" fill="#ae1028" transform="rotate(0 500 1156)">FRONT   /   6 m</text>
 <text x="500" y="1185" font-size="16" font-weight="400" letter-spacing="0" fill="#605752" transform="rotate(0 500 1185)">Post bases 255 × 300 mm   ·   Table diameters in mm   ·   Concept measurements</text>
 <g transform="translate(558.4 230.0) rotate(0)"><path d="M-152.39999999999998 -6v12m0 -6h304.79999999999995m0 -6v12" stroke="#854134" stroke-width="1.6" fill="none"/><text font-size="15" font-weight="600" fill="#73332c" y="-8" stroke="#f6ebdb" paint-order="stroke" stroke-width="3">4 × 762 mm  /  3.048 m</text></g><g transform="translate(143.0 705.0) rotate(-90)"><path d="M-415.0 -6v12m0 -6h830m0 -6v12" stroke="#854134" stroke-width="1.6" fill="none"/><text font-size="17" font-weight="600" fill="#73332c" y="-8" stroke="#f6ebdb" paint-order="stroke" stroke-width="3">8.30 m display wall</text></g><path d="M838 510 V745 M831 510 h14 M831 745 h14" fill="none" stroke="#75412f" stroke-width="1.8"/><text font-size="16" fill="#75412f" font-weight="600" transform="translate(829 627.5) rotate(-90)">2.35 m</text><path d="M838 775 V945 M831 775 h14 M831 945 h14" fill="none" stroke="#75412f" stroke-width="1.8"/><text font-size="16" fill="#75412f" font-weight="600" transform="translate(829 860.0) rotate(-90)">1.70 m</text><g transform="translate(730.0 900.0) rotate(0)"><path d="M-70.0 -6v12m0 -6h140m0 -6v12" stroke="#854134" stroke-width="1.6" fill="none"/><text font-size="15" font-weight="600" fill="#73332c" y="-8" stroke="#f6ebdb" paint-order="stroke" stroke-width="3">1.40 m</text></g><g transform="translate(820.0 1047.5) rotate(-90)"><path d="M-72.5 -6v12m0 -6h145m0 -6v12" stroke="#854134" stroke-width="1.6" fill="none"/><text font-size="15" font-weight="600" fill="#73332c" y="-8" stroke="#f6ebdb" paint-order="stroke" stroke-width="3">1.45 m</text></g><g transform="translate(446.65 1054.0) rotate(0)"><path d="M-213.35 -6v12m0 -6h426.7m0 -6v12" stroke="#854134" stroke-width="1.6" fill="none"/><text font-size="15" font-weight="600" fill="#73332c" y="-8" stroke="#f6ebdb" paint-order="stroke" stroke-width="3">4.27 m front gap</text></g><rect x="757.25" y="745" width="25.5" height="30" rx="4" fill="#18171a" stroke="#463125"/><path d="M761 760h18" stroke="#ffa967" stroke-width="2"/><path d="M755 760h-22" stroke="#62583f" stroke-width="1.7"/><text x="726" y="765" style="text-anchor:end" font-size="15" font-weight="600" fill="#352722">Y support</text><rect x="757.25" y="945" width="25.5" height="30" rx="4" fill="#18171a" stroke="#463125"/><path d="M761 960h18" stroke="#ffa967" stroke-width="2"/><path d="M755 960h-22" stroke="#62583f" stroke-width="1.7"/><text x="726" y="965" style="text-anchor:end" font-size="15" font-weight="600" fill="#352722">Y support</text></g></svg></div></div>
-<div id="measureBar" hidden><button data-topic="Stall">Stall</button><button data-topic="Panels">Panels</button><button data-topic="Seating">Seating</button><button data-topic="Store">Store</button><button data-topic="Reception">Reception</button><button data-topic="Supports">Supports</button><button id="units">Show feet</button></div><div id="readings" aria-live="polite" hidden></div><div id="demo"><div id="camera"><button data-cam="court">Walk in</button><button data-cam="garden">Supports</button><button data-cam="switches">Switches</button><button data-cam="fans">Fans</button><button data-cam="try">TRY</button><button data-cam="service">MCB / DB</button><button data-cam="lights">Lighting</button></div><span id="readout" hidden></span><div id="choices"></div><div id="wallEdit"><div id="floorEdit" role="group" aria-label="Wood floor colour"><b>Floor</b><button type="button" title="Pale oak" aria-label="Pale oak floor" data-floor="#e5d3b9" style="background:#e5d3b9"></button><button type="button" title="Natural oak" aria-label="Natural oak floor" data-floor="#c5986c" style="background:#c5986c"></button><button type="button" title="Walnut" aria-label="Walnut floor" data-floor="#774632" style="background:#774632"></button><button type="button" title="Smoked ash" aria-label="Smoked ash floor" data-floor="#57534e" style="background:#57534e"></button><label>Custom <input type="color" value="#c5986c" title="Choose a floor colour" aria-label="Custom floor colour" id="floorPicker"></label></div><b>Wall</b><button title="Matte black" aria-label="Black wall" data-wall="#101012" style="background:#101012"></button><button title="Walnut" aria-label="Walnut wall" data-wall="#92583a" style="background:#92583a"></button><button title="Ivory" aria-label="Ivory wall" data-wall="#ede7d9" style="background:#ede7d9"></button><label>Custom <input id="wallPicker" aria-label="Custom wall colour" type="color" value="#101012"></label><span id="wallCode"></span><label>Switches + fans <input id="stonePicker" aria-label="Stone panel colour" type="color" value="#989da2"></label><label>MCB / DB <input id="protectionColour" aria-label="MCB and DB backing colour" type="color" value="#989da2"></label><label>Lighting <input id="lightingColour" aria-label="Lighting backing colour" type="color" value="#989da2"></label><label>PVC <input id="pvcColour" aria-label="PVC backing colour" type="color" value="#989da2"></label><button id="wallReset">Reset colours</button></div></div>
+<div id="measureBar" hidden><button data-topic="Stall">Stall</button><button data-topic="Panels">Panels</button><button data-topic="Seating">Seating</button><button data-topic="Store">Store</button><button data-topic="Reception">Reception</button><button data-topic="Supports">Supports</button><button id="units">Show feet</button></div><div id="readings" aria-live="polite" hidden></div><div id="demo"><div id="panelTools"><label>All panels <input type="color" aria-label="All panel colours" value="#989da2" id="allColour"></label><button id="applySame" title="Reapply this colour to every panel">Apply all</button><button id="backlight" aria-pressed="true">Backlight on</button></div><div id="camera"><button data-cam="court">Walk in</button><button data-cam="garden">Supports</button><button data-cam="switches">Switches</button><button data-cam="fans">Fans</button><button data-cam="try">TRY</button><button data-cam="service">MCB / DB</button><button data-cam="lights">Lighting</button></div><span id="readout" hidden></span><div id="choices"></div><div id="wallEdit"><div id="floorEdit" role="group" aria-label="Wood floor colour"><b>Floor</b><button type="button" title="Pale oak" aria-label="Pale oak floor" data-floor="#e5d3b9" style="background:#e5d3b9"></button><button type="button" title="Natural oak" aria-label="Natural oak floor" data-floor="#c5986c" style="background:#c5986c"></button><button type="button" title="Walnut" aria-label="Walnut floor" data-floor="#774632" style="background:#774632"></button><button type="button" title="Smoked ash" aria-label="Smoked ash floor" data-floor="#57534e" style="background:#57534e"></button><label>Custom <input type="color" value="#c5986c" title="Choose a floor colour" aria-label="Custom floor colour" id="floorPicker"></label></div><b>Wall</b><button title="Matte black" aria-label="Black wall" data-wall="#101012" style="background:#101012"></button><button title="Walnut" aria-label="Walnut wall" data-wall="#92583a" style="background:#92583a"></button><button title="Ivory" aria-label="Ivory wall" data-wall="#ede7d9" style="background:#ede7d9"></button><label>Custom <input id="wallPicker" aria-label="Custom wall colour" type="color" value="#101012"></label><span id="wallCode"></span><button type="button" id="moreTints" aria-expanded="false" aria-controls="individual">By category</button><div id="individual" hidden><label>Switches + fans <input id="stonePicker" aria-label="Stone panel colour" type="color" value="#989da2"></label><label>MCB / DB <input id="protectionColour" aria-label="MCB and DB backing colour" type="color" value="#989da2"></label><label>Lighting <input id="lightingColour" aria-label="Lighting backing colour" type="color" value="#989da2"></label><label>PVC <input id="pvcColour" aria-label="PVC backing colour" type="color" value="#989da2"></label></div><button id="wallReset">Reset colours</button></div></div>
 <div id="bar"><div id="sizeControls"><label><input type="checkbox" id="liveSizes" checked> Show sizes</label><select id="sizeUnit" aria-label="On-stall measurement units"><option value="both">m + ft</option><option value="m">m</option><option value="ft">ft</option></select></div>
   <label class="primary">Fascia <select id="fascia"><option value="contour" selected>Contour</option><option value="aero">Aero</option><option value="oak">Oak Frame</option><option value="fold">Fan Fold</option><option value="original">Original Rotor</option></select></label>
   <button type="button" id="power"  aria-pressed="false">Switch on</button>
@@ -211,6 +250,29 @@ header button{margin-left:auto;font-size:13px;font-weight:600;color:var(--red)}
   <label><input type="checkbox" id="rotate"> Rotate</label>
   <button type="button" id="save">Save image</button>
 </div>
+<aside id="studio" aria-label="Panel artwork" hidden>
+ <div class="artTop"><strong>Panel artwork</strong><button id="artDone">Back to stall</button></div>
+ <div class="artBody">
+  <label for="board">Display panel</label>
+  <div class="artRow"><button id="prevBoard" aria-label="Previous panel">‹</button><select id="board"></select><button id="nextBoard" aria-label="Next panel">›</button></div>
+  <div class="artRow"><span id="boardState"></span><button id="refocus">Centre view</button></div>
+  <p>Artwork area &nbsp; 666 × 2,457 mm<br>Keep text below the curved top.</p>
+  <a download="Pritam-arch-template.svg" id="artTemplate">Download arch template (SVG)</a>
+  <hr>
+  <input id="artFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+  <button id="chooseArt">Choose artwork</button>
+  <p>PNG, JPG or WebP up to 20 MB. Your preview is private until you publish.</p>
+  <div class="artRow" id="draftTools" hidden><select id="fillMode" aria-label="Artwork fit"><option value="cover">Fill arch</option><option value="fit">Fit full image</option></select><button id="discard">Discard preview</button></div>
+  <hr>
+  <label for="editKey">Editor code</label>
+  <input type="password" id="editKey" autocomplete="off" spellcheck="false" placeholder="Required to publish or restore">
+  <button id="publishArt" disabled>Publish for everyone</button>
+  <div id="artNote" role="status" aria-live="polite"></div>
+  <button id="restoreArt" hidden>Restore original products</button>
+  <p>Publishing replaces this panel on the shared link. Open viewers update automatically.</p>
+ </div>
+</aside>
+
 <div id="status" class="sr" aria-live="polite"></div>
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
@@ -1872,6 +1934,65 @@ function arch(p,x,y,z,w,h,m){
  return mesh(geo,m,x,y,z,p)
 }
 let stoneIsCustom=false;
+const litPanels=[],backlight=$('backlight'),allColour=$('allColour');
+let lightMats=null;
+function makeWash(outer){
+ const c=document.createElement('canvas');c.width=512;c.height=1536;
+ const ctx=c.getContext('2d'),img=ctx.createImageData(c.width,c.height),buf=img.data;
+ const w=1.04,h=2.83;
+ for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){
+   const u=Math.abs((x+.5)/c.width-.5)*w,v=(1-(y+.5)/c.height)*h+.034;
+   const d=Math.max(.239-v,Math.hypot(u,Math.max(0,v-2.363))-.333);
+   const f=outer?Math.exp(-Math.max(0,d-.035)*27)*.53:Math.exp(-Math.max(0,d-.004)*90)*.86;
+   const i=(y*c.width+x)*4;buf[i]=255;buf[i+1]=d<.009?223:179;buf[i+2]=d<.009?165:102;buf[i+3]=Math.round(255*f)
+ }
+ ctx.putImageData(img,0,0);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;
+ return new THREE.MeshBasicMaterial({map:t,toneMapped:false,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false})
+}
+function lightPanel(parent,skin){
+ if(!lightMats){
+   lightMats=[makeWash(true),makeWash(false)];
+   fx.push(()=>{for(const mat of lightMats)mat.opacity=st(.12,.5)})
+ }
+ const wash=groupAt(parent);wash.name='Panel backlight';
+ lightMats.forEach((material,i)=>{
+  const o=mesh(new THREE.PlaneGeometry(1.04,2.83),material,0,1.449,i?.089:.024,wash);o.raycast=()=>{};o.renderOrder=i+3;
+ });
+ litPanels.push(wash);skin.name='Sample backing';skin.userData.backing=true;
+ parent.userData.finishIndex=ids.indexOf(parent.userData.panel);
+}
+function lightSwitch(on){
+ backlight.setAttribute('aria-pressed',String(on));backlight.textContent='Backlight '+(on?'on':'off');
+ for(const g of litPanels)g.visible=on;
+}
+function matchFinishes(mode){
+ for(const [key,items]of Object.entries(categorySkins)){
+  items.forEach(({skin,surface,title,code,module},i)=>{
+   const k=mode===5?i%4:mode;
+   skin.material=k===4?surface:textures[k];module.userData.finish=modes[k];
+   if(k!==4){title.material.color.setHex(k===1?0x30231a:0xffffff);code.material.color.copy(title.material.color)}
+  });
+  if(mode===4)colourBay(key,$(key+'Colour').value)
+ }
+}
+function bindGroupControls(){
+ const custom=$('stonePicker');
+ const paint=()=>{
+   custom.value=allColour.value;custom.oninput();
+   for(const name of Object.keys(categorySkins)){
+     const input=$(name+'Colour');input.value=allColour.value;input.oninput()
+   }
+ };
+ allColour.oninput=allColour.onchange=paint;
+ $('applySame').onclick=paint;
+ const reset=$('wallReset').onclick;
+ $('wallReset').onclick=()=>{reset();allColour.value='#989da2';matchFinishes(4)};
+ $('moreTints').onclick=()=>{const group=$('individual');group.hidden=!group.hidden;$('moreTints').setAttribute('aria-expanded',String(!group.hidden))};
+ lightSwitch(true);
+ backlight.onclick=()=>{const on=backlight.getAttribute('aria-pressed')!=='true';if(on&&!target)setPower(true);lightSwitch(on)}
+}
+
 function library(b,start){
  const matt=phys(0x0a0a0b,{roughness:.82,clearcoat:0,specularIntensity:.23});
  matt.name='Fixed black arch frame';
@@ -1882,7 +2003,7 @@ function library(b,start){
   arch(p,0,.206,.034,.749,2.54,matt);
   arch(p,0,.226,.063,.710,2.49,matt);
   const skin=arch(p,0,.239,.092,.666,2.457,textures[k]);
-  const headline=textAt(p,fan?'FANS':i<4?'NORAH':'TRY',0,2.418,.122,.42,.069);
+  lightPanel(p,skin);const headline=textAt(p,fan?'FANS':i<4?'NORAH':'TRY',0,2.418,.122,.42,.069);
   const matName=textAt(p,modes[k].toUpperCase(),0,.408,.128,.47,.061);
   const altLabel=textAt(p,'STONE',0,.408,.13,.53,.07);altLabel.visible=false;
   const labels=modes.map((s,j)=>{let item=textAt(p,s.toUpperCase(),0,.408,.13,.53,.07);item.visible=false;return item});matName.visible=false;
@@ -1933,7 +2054,7 @@ function setupDemo(){
   el.onclick=()=>{
    if(target===0)setPower(true);
    const view=$('viewsel').value;
-   if(idea===0&&j===6){fanChangers.forEach(f=>f());setView('fans')}else if(idea===0){selected=j;if(!['switches','try','fans','collection','court'].includes(view))setView('switches')}
+   if(idea===0&&j===6){fanChangers.forEach(f=>f());setView('fans')}else if(idea===0){selected=j;if(j===4){allColour.value='#989da2';allColour.oninput()}else matchFinishes(j)}
    applyDemo()
   }
  });
@@ -1955,7 +2076,7 @@ function colourBay(key,hex){
 function categoryControls(){
  for(const name of Object.keys(categorySkins)){
    const input=$(name+'Colour');
-   input.oninput=input.onchange=()=>colourBay(name,input.value)
+   input.oninput=input.onchange=()=>{for(const item of categorySkins[name]){item.skin.material=item.surface;item.module.userData.finish=modes[4]}colourBay(name,input.value)}
  }
  const floorPicker=$('floorPicker'),originalFloor='#'+M.floor.color.getHexString();
  const samples=[...document.querySelectorAll('[data-floor]')];
@@ -1982,11 +2103,11 @@ function categoryBacking(module,n){
  frame.name='Fixed black arch frame';
  arch(module,0,.206,.034,.749,2.54,frame);
  arch(module,0,.226,.063,.710,2.49,frame);
- arch(module,0,.239,.092,.666,2.457,mat);
+ const skin=arch(module,0,.239,.092,.666,2.457,mat);lightPanel(module,skin);
  const heading=textAt(module,n<16?'LED LIGHTS':n===16?'PROTECTION':'ACCESSORIES',0,2.418,.122,.48,.069,0x171c23);
  const code=textAt(module,ids[n],0,.325,.13,.23,.06,0x171c23);
  tag(module,names[n],0,2.205,.154,.595);
- categorySkins[key].push({surface:mat,title:heading,code});
+ categorySkins[key].push({surface:mat,title:heading,code,skin,module});
  const face=groupAt(module,0,1.36,.12);
  return face
 }
@@ -2139,7 +2260,7 @@ function liveFinishes(face,accent,groove){
  document.querySelectorAll('[data-wall]').forEach(b=>b.onclick=()=>paintWall(b.dataset.wall));
  panel.oninput=panel.onchange=()=>{
   stoneIsCustom=panel.value!=='#989da2';const tint=new THREE.Color(panel.value);
-  for(let k=0;k<stone.length;k++)stone[k].color.copy(tint).multiplyScalar(2.92);
+  for(let k=0;k<stone.length;k++)stone[k].color.copy(stoneIsCustom?tint:baseStone[k].color).multiplyScalar(stoneIsCustom?2.92:1);
   selected=4;applyDemo()
  };
  $('wallReset').onclick=()=>{
@@ -2227,7 +2348,7 @@ function galleries(){
  const sign=group(-2.10,-3.263);
  mesh(slab(1.142,.477,.044,.04),M.red,0,F+1.766,.015,sign);
  const lockup=logo(.982);lockup.position.set(0,F+1.766,.041);sign.add(lockup);
- categoryControls();
+ categoryControls();bindGroupControls();
  return;
 }
 function ring(){
@@ -2617,7 +2738,7 @@ function setView(id,animate=true){const v=views[id]||views.overview;$('viewsel')
  say('View: '+$('viewsel').selectedOptions[0].textContent)}
 let baseFov=40;
 function resize(){const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;const margin=sizes.checked?(['overview','front','east','west','rear','collection','layout','top','crown','desk','switches','try','fans','lights','service','garden','store','stockTop','storeFront'].includes($('viewsel').value)?(w<650?1.23:1.15):1):1;
- camera.fov=2*Math.atan(margin*Math.tan(baseFov*Math.PI/360)*Math.max(1,({garden:1.48,try:1.39,fans:1.39,collection:1.69,fasciaFront:1.75,fasciaCorner:1.52,court:1.53,top:.63,layout:1.12,front:1.42,west:1.63,east:1.63,rear:1.42,cutaway:1.48,inside:.96,switches:1.58,lights:1.58,service:.88,meeting:.88,store:.85,both:1.54,room:1.04,arrival:1.34,hero:1.04,deskTop:1.03,entry:1.58}[$("viewsel").value]||1.32)/camera.aspect))*180/Math.PI;camera.updateProjectionMatrix()}
+ camera.fov=2*Math.atan(margin*Math.tan(baseFov*Math.PI/360)*Math.max(1,document.body.classList.contains('artOpen')?.35/camera.aspect:({garden:1.48,try:1.39,fans:1.39,collection:1.69,fasciaFront:1.75,fasciaCorner:1.52,court:1.53,top:.63,layout:1.12,front:1.42,west:1.63,east:1.63,rear:1.42,cutaway:1.48,inside:.96,switches:1.58,lights:1.58,service:.88,meeting:.88,store:.85,both:1.54,room:1.04,arrival:1.34,hero:1.04,deskTop:1.03,entry:1.58}[$("viewsel").value]||1.32)/camera.aspect))*180/Math.PI;camera.updateProjectionMatrix()}
 function frame(now){
  requestAnimationFrame(frame);const raw=now-last;if(raw<30&&!tween)return;const dt=Math.min(.05,raw/1000||.016);last=now;
  if(raw<250&&document.visibilityState==='visible'){slowT+=raw;if(++slowN>=30){if(slowT/slowN>42&&ratio>1){ratio=Math.max(1,ratio-.25);renderer.setPixelRatio(ratio);resize()}slowT=slowN=0}}
@@ -2912,6 +3033,175 @@ function measurements(){
  new ResizeObserver(schedule).observe(stage)
 }
 
+function artworkStudio(){
+ const url='https://pritam-material-library.manav607806.chatgpt.site/api/panels';
+ const drawer=$('studio'),choice=$('board'),file=$('artFile'),note=$('artNote'),key=$('editKey');
+ const boards=new Map();
+ let connected=false,syncing=false,busy=false,draft=null,oldSizes=true,previous='overview',revision=0;
+ const message=(msg='',bad=false)=>{note.textContent=msg;note.dataset.error=String(bad)};
+ const current=()=>boards.get(choice.value);
+ const groups=['Norah switches','TRY switches','Fans','Lighting','Protection & fittings'];
+ let group;
+ ids.forEach((id,i)=>{
+  const p=displayPanels.find(o=>o.userData.panel===id);
+  const skin=p.children.find(o=>o.userData.backing);
+  const samples=new THREE.Group();samples.name='Original products';
+  for(const part of p.children.slice(p.children.indexOf(skin)+1))if(part.name!=='Panel backlight')samples.add(part);
+  p.add(samples);
+  if(i%4===0){group=document.createElement('optgroup');group.label=groups[i/4];choice.append(group)}
+  const label=id+' · '+names[i],option=new Option(label,id);group.append(option);
+  boards.set(id,{id,p,samples,version:'',image:null,overlay:null,label,option});
+ });
+ const tmpl='<svg xmlns="http://www.w3.org/2000/svg" width="666mm" height="2457mm" viewBox="0 0 666 2457"><title>Pritam | Hide the outline and guide before export</title><path id="Trim" d="M0 2457V333a333 333 0 0 1 666 0v2124Z" stroke="#b10822" fill="none" stroke-width="2"/><rect id="Text-safe-area" x="24" y="350" width="618" height="2083" stroke="#888" stroke-width="2" stroke-dasharray="12 8" fill="none"/></svg>';
+ $('artTemplate').href='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(tmpl);
+ function update(){
+  const b=current();
+  $('boardState').textContent=draft?'Private preview':b.version?'Published artwork':'Original display';
+  $('draftTools').hidden=!draft;
+  $('restoreArt').hidden=!!draft||!b.version;
+  $('publishArt').disabled=busy||!connected||!draft;
+  for(const id of ['chooseArt','board','nextBoard','prevBoard','fillMode','restoreArt','discard','artDone'])$(id).disabled=busy;
+  $('chooseArt').textContent=draft?'Choose another image':'Choose artwork';
+ }
+ function show(b,img){
+  if(b.overlay){
+   const o=b.overlay;b.p.remove(o);o.geometry.dispose();o.material.map.dispose();o.material.dispose();b.overlay=null;
+  }
+  b.samples.visible=!img;
+  if(!img)return;
+  const t=new THREE.Texture(img);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;t.needsUpdate=true;
+  b.overlay=arch(b.p,0,.239,.095,.666,2.457,new THREE.MeshBasicMaterial({map:t,transparent:true,toneMapped:false,depthWrite:false}));
+  b.overlay.name='Artwork '+b.id;b.overlay.renderOrder=6;
+ }
+ function focusBoard(){
+  const b=current(),center=b.p.localToWorld(V(0,1.455,.14));
+  const eye=V(0,.001,2.25).applyQuaternion(b.p.getWorldQuaternion(new THREE.Quaternion())).add(center);
+  tween=null;$('rotate').checked=false;controls.autoRotate=false;
+  controls.target.copy(center);camera.position.copy(eye);baseFov=66;controls.update();resize();
+ }
+ function imageFrom(blob){
+  return new Promise((resolve,reject)=>{
+   const i=new Image(),src=URL.createObjectURL(blob);
+   i.onload=()=>{URL.revokeObjectURL(src);resolve(i)};
+   i.onerror=()=>{URL.revokeObjectURL(src);reject(new Error('Could not open the image. Try another PNG, JPG or WebP.'))};i.src=src
+  })
+ }
+ async function refresh(){
+  if(syncing||busy||document.hidden)return;
+  syncing=true;const rev=revision;
+  try{
+   const res=await fetch(url,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(15000)});
+   if(!res.ok)throw Error();
+   const {panels}=await res.json();
+   if(!panels||rev!==revision)return;
+   const pending=[...boards.values()].filter(b=>b.version!==(panels[b.id]||''));
+   async function next(){
+    while(pending.length&&rev===revision){
+     const b=pending.shift(),v=panels[b.id]||'';let img=null;
+     if(v){
+      const r=await fetch(url+'/'+b.id+'?v='+encodeURIComponent(v),{credentials:'omit',signal:AbortSignal.timeout(20000)});
+      if(!r.ok)throw Error();
+      img=await imageFrom(await r.blob())
+     }
+     if(rev!==revision)return;
+     b.image=img;b.version=v;b.option.textContent=b.label+(v?' ✓':'');
+     if(draft?.board!==b)show(b,img);
+     else if(draft.version!==v)message('This panel changed. Discard the preview to review the new version.',true);
+    }
+   }
+   await Promise.all([next(),next(),next()]);
+   if(rev===revision){
+    if(!connected&&note.textContent.startsWith('Offline'))message(draft?'Preview ready. Check the fit before publishing.':'');
+    connected=true;
+   }
+  }catch{if(rev===revision){connected=false;message('Offline · Preview only. Reconnecting to saved designs…',true)}}
+  finally{syncing=false;update()}
+ }
+ function draw(){
+  const {img,board}=draft,c=document.createElement('canvas');
+  const w=c.width=555,h=c.height=2048,fit=$('fillMode').value==='fit';
+  const top=fit?Math.ceil(w/2):0,scale=(fit?Math.min:Math.max)(w/img.width,(h-top)/img.height);
+  const ctx=c.getContext('2d');ctx.imageSmoothingQuality='high';
+  ctx.drawImage(img,(w-img.width*scale)/2,top+(h-top-img.height*scale)/2,img.width*scale,img.height*scale);
+  draft.canvas=c;show(board,c);update()
+ }
+ function discard(){
+  if(draft)show(draft.board,draft.board.image);
+  draft=null;message();update();
+ }
+ function allowDiscard(){return !draft||confirm('Discard your unpublished preview?')}
+ function move(id){
+  if(!allowDiscard()){choice.value=draft.board.id;return}
+  discard();choice.value=id;update();focusBoard()
+ }
+ choice.onchange=()=>move(choice.value);
+ $('prevBoard').onclick=()=>move(ids[(choice.selectedIndex+ids.length-1)%ids.length]);
+ $('nextBoard').onclick=()=>move(ids[(choice.selectedIndex+1)%ids.length]);
+ $('refocus').onclick=focusBoard;
+ $('chooseArt').onclick=()=>file.click();
+ $('fillMode').onchange=draw;$('discard').onclick=discard;
+ file.onchange=async()=>{
+  const blob=file.files[0];file.value='';if(!blob)return;
+  if(!['image/png','image/jpeg','image/webp'].includes(blob.type)||blob.size>20*1024*1024)return message('Choose a PNG, JPG or WebP file up to 20 MB.',true);
+  busy=true;update();message('Preparing preview…');
+  try{
+   const img=await imageFrom(blob);
+   draft={img,board:current(),version:current().version};
+   $('fillMode').value=Math.abs(img.width/img.height-.271)<.055?'cover':'fit';
+   draw();focusBoard();message(connected?'Preview ready. Check the fit before publishing.':'Offline · Waiting for shared designs…',!connected)
+  }catch(e){message(e.message,true)}finally{busy=false;update();if(!connected)refresh()}
+ };
+ async function save(restore){
+  if(!key.value.trim()){key.focus();return message('Enter your editor code to continue.',true)}
+  const b=current();
+  if(restore&&!confirm('Restore the original products on '+b.id+' for everyone? This removes its published artwork.'))return;
+  if(!restore&&(!draft||draft.version!==b.version))return message('The public design changed. Discard this preview and review the panel first.',true);
+  busy=true;revision++;update();message('Saving '+b.id+'…');
+  try{
+   let data='';
+   if(!restore){
+    let encoded=draft.canvas.toDataURL('image/webp',.93);
+    if(!encoded.startsWith('data:image/webp'))encoded=draft.canvas.toDataURL('image/png');
+    for(let w=475;encoded.length>2799900&&w>=280;w-=60){
+     const reduced=document.createElement('canvas');reduced.width=w;reduced.height=Math.round(w*2457/666);
+     reduced.getContext('2d').drawImage(draft.canvas,0,0,w,reduced.height);
+     encoded=reduced.toDataURL('image/png')
+    }
+    if(encoded.length>2799900||!encoded.startsWith('data:image/'))throw Error('Could not prepare the file. Try a smaller image.');
+    data=encoded.split(',')[1]
+   }
+   const res=await fetch(url+'/'+b.id,{method:'POST',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(35000),
+    headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({code:key.value.trim(),version:b.version,action:restore?'restore':'publish',data})});
+   const out=await res.json();
+   if(!res.ok||typeof out.version!=='string')throw Error(out.error||'Unable to save. Please try again.');
+   b.image=restore?null:draft.canvas;b.version=out.version;b.option.textContent=b.label+(b.version?' ✓':'');
+   draft=null;show(b,b.image);message(b.id+(restore?' restored':' published')+' for everyone.');
+  }catch(e){message(e.name==='Error'?e.message:'Save could not be confirmed. Check the connection and try again.',true)}
+  finally{busy=false;update();refresh()}
+ }
+ $('publishArt').onclick=()=>save(false);$('restoreArt').onclick=()=>save(true);
+ function open(){
+  if(!drawer.hidden){focusBoard();return}
+  if(!$('plan').hidden)$('showplan').click();
+  if(!$('rulers').hidden)$('measure').click();
+  oldSizes=sizes.checked;previous=$('viewsel').value;
+  sizes.checked=false;sizes.onchange();drawer.hidden=false;document.body.classList.add('artOpen');
+  update();focusBoard();refresh()
+ }
+ function close(){
+  if(busy||!allowDiscard())return;
+  discard();drawer.hidden=true;document.body.classList.remove('artOpen');key.value='';
+  sizes.checked=oldSizes;sizes.onchange();setView(previous,false);
+  if(location.hash==='#upload')history.replaceState(null,'',location.href.split('#')[0]);
+ }
+ $('artBtn').onclick=open;$('artDone').onclick=close;
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!drawer.hidden)close()});
+ window.addEventListener('focus',refresh);document.addEventListener('visibilitychange',refresh);
+ window.addEventListener('hashchange',()=>{if(location.hash==='#upload')open()});
+ if(location.hash==='#upload')open();
+ refresh();setInterval(refresh,10000)
+}
+
 function setup(){
  try{
  renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});renderer.setPixelRatio(ratio);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -2930,7 +3220,7 @@ function setup(){
  bindSizes();
  const routes={floor:'overview',supports:'garden',panels:'switches',mcb:'service',lighting:'lights',store:'storeFront',dimensions:'overview',plan:'top'};
  const openView=()=>{const key=location.hash.slice(1);setView(routes[key]||(Object.hasOwn(views,key)?key:'overview'),false)};
- openView();window.addEventListener('hashchange',openView);power=1;setPower(true);applyPower();requestAnimationFrame(frame);
+ openView();window.addEventListener('hashchange',openView);artworkStudio();power=1;setPower(true);applyPower();requestAnimationFrame(frame);
  window.__bigSwitch={ready:true,renderer,scene,camera,controls,world,displayPanels,fascias,stockDoor,desk,host,setPower,setView,setFinish,jump:v=>{power=target=clamp(v);$('power').setAttribute('aria-pressed',String(v>.5));$('power').textContent=v>.5?'Switch off':'Switch on';applyPower();controls.update();renderer.render(scene,camera)},state:()=>({power,target,ratio,finish:$('finish').value,view:$('viewsel').value,ring:canopy.visible,render:renderer.info.render,memory:renderer.info.memory})};
  }catch(e){$('msg').hidden=false;$('msg').textContent='The 3D model could not start in this browser.';console.error(e);window.__bigSwitch={ready:false,error:String(e&&e.stack||e)}}
 }
