@@ -2487,7 +2487,13 @@ function ring(){
  const foot=a=>3.104+.106*shoulder(a);
  const crown=a=>4.056-.134*shoulder(a);
  const frontEdge=a=>-.037+.067*shoulder(a);
- const outsideShell=run(lacquer,(a,q)=>[frontEdge(a),q?crown(a):foot(a)]);
+ // Split the outer face at 40 mm for a flush line following the original lower edge.
+ const lineHeight=.040;
+ const inkEdge=phys(0x101012,{roughness:.52,clearcoat:.08});
+ inkEdge.name='Satin black';
+ const blackLine=run(inkEdge,(a,q)=>[frontEdge(a),foot(a)+lineHeight*q]);
+ blackLine.name='Contour · 40 mm lower line';
+ const outsideShell=run(lacquer,(a,q)=>[frontEdge(a),q?crown(a):foot(a)+lineHeight]);
  const insideShell=run(deep,(a,q)=>[.355,q?crown(a):3.023]);
  const topShell=run(lacquer,(a,q)=>[mix(frontEdge(a),.355,q),crown(a)]);
  const soffit=run(M.white,(a,q)=>[mix(frontEdge(a),.355,q),mix(foot(a),3.023,q)]);
@@ -2597,7 +2603,7 @@ function ring(){
  }
  skinParent=canopy;fascias.contour.visible=true;
 
- // The entire Contour shell shares a single Pritam red finish.
+ // Keep the Contour shell red above the flush black line.
  const pritamRed=phys(0xb4001b,{roughness:.39,clearcoat:.29,clearcoatRoughness:.35,side:THREE.DoubleSide});
  pritamRed.name='Pritam red';
  fx.push(()=>{pritamRed.emissive.setHex(0xb4001b);pritamRed.emissiveIntensity=.115*st(.24)});
