@@ -1725,6 +1725,7 @@ const V=(x,y,z)=>new THREE.Vector3(x,y,z),clamp=(v,a=0,b=1)=>Math.max(a,Math.min
 let desk,host;
 let stockDoor,stockOpen=0;
 const fascias={};
+const roofPeak=()=>({contour:4.056,flat:4.056,aero:3.999,oak:3.932,fold:4.071,original:4.026}[$('fascia').value]||4.056);
 function fascia(key){
  for(const [k,o] of Object.entries(fascias))o.visible=k===key;
  $('fascia').value=key;$('contourControl').hidden=key!=='contour';canopy.visible=true;$('canopy').checked=true;$('canopy').dataset.auto='';
@@ -2456,7 +2457,7 @@ function ring(){
   return mesh(g,m,0,0,0,skinParent);
  }
  function ribbon(mat,calc){strip((t,q)=>{const a=profile(t*8),[d,y]=calc(a,q);return [a.x-d*a.nx,y,a.z-d*a.nz]},mat)}
- // Interchangeable perimeter sections share the rotor drum and display rails.
+ // Interchangeable perimeter sections share the fan support and display rails.
  const gold=phys(0xcf9e59,{roughness:.28,metalness:.3}), ox=phys(0x680b19), walnut=phys(0x543423);
  function choose(key){
    skinParent=new THREE.Group();skinParent.name=key;skinParent.visible=false;
@@ -2706,16 +2707,6 @@ function ring(){
  run(satinGrey,(a,q)=>[frontEdge(a),q?crown(a):dip(a)]);
  run(edgeLight,(a,q)=>[frontEdge(a)-.002,dip(a)+.014*q]);
  reeds(a=>crown(a)-.009,a=>dip(a)+.023,fluted);
- // Flush fluted collar prevents partial secondary lettering above the canopy.
- const collar=cyl(1.069,1.069,.772,carbon,0,4.120,0,custom,192);
- const bars=new THREE.InstancedMesh(new THREE.BoxGeometry(.014,.745,.005),fluted,224);
- const anchor=new THREE.Object3D();
- for(let i=0;i<224;i++){
-  const t=i*PI/112;anchor.rotation.y=t;anchor.position.set(1.07*Math.sin(t),4.117,1.07*Math.cos(t));
-  anchor.updateMatrix();bars.setMatrixAt(i,anchor.matrix);
- }
- custom.add(bars);
- cyl(1.074,1.074,.013,edging,0,4.495,0,custom,192);
  skinParent=savedParent;
  pick.onchange=()=>{
   const modern=['black','sweep','satin'].includes(pick.value);
@@ -2742,22 +2733,17 @@ function ring(){
    const end=profile(z3>=4.66?.5+x3/(2*X):x3>=2.685?2+(Z-z3)/(2*Z):1);
    for(let j=0;j<=34;j++){
     const t=j/34,b=1-t,bez=(a,c,d,f)=>b*b*b*a+3*b*b*t*c+3*b*t*t*d+t*t*t*f;
-    const x=bez(.97*Math.cos(theta),1.69-.54*u,2.27-.57*u,x3);
-    const z=bez(.97*Math.sin(theta),.28+2.58*u,.68+3.32*u,z3);
-    pts.push(V(s*x,3.758+(Math.min(3.746,end.hi-.048)-3.758)*t+(.24+.15*u)*Math.sin(PI*t),e*z))
+    const x=bez(.924*Math.cos(theta),1.69-.54*u,2.27-.57*u,x3);
+    const z=bez(.924*Math.sin(theta),.28+2.58*u,.68+3.32*u,z3);
+    pts.push(V(s*x,3.524+(Math.min(3.675,end.hi-.095)-3.524)*t+(.055+.038*u)*Math.sin(PI*t),e*z))
    }
    mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),34,i===0||i===17?.048:.031,8),i===0||i===17?M.red:i===2||i===15?warm:oak,0,0,0,canopy)
   }
  }
- // Overhead brand drum.
- cyl(.98,.91,.38,bronze,0,3.61,0,canopy,96);
- cyl(1.058,1.058,.81,M.ring,0,4.118,0,canopy,128);
- for(const h of [3.73,4.529])cyl(1.074,1.074,.055,pritamRed,0,h,0,canopy,128);
- cyl(1.066,1.066,.026,warm,0,3.771,0,canopy,128);
- for(let i=0;i<4;i++){
-  const obj=strip((t,v)=>{let a=i*PI/2+(t-.5)*1.345;return [1.066*Math.sin(a),3.86+.534*v,1.066*Math.cos(a)]},logoMat,64);obj.renderOrder=3;obj.castShadow=false
- }
- // Overhead trimmers connect the perimeter to the central brand drum.
+ // Recessed flat support for the existing ceiling fan, lights and oak ribs.
+ const centre=cyl(1,.92,.18,carbon,0,3.51,0,canopy,96);
+ centre.name='Flush fan support';
+ // Cross rails tie the perimeter to the support.
  for(const z of [-.76,.76])box(5.48,.082,.102,bronze,0,3.57,z,canopy);
  for(const [x,z] of [[-2.78,3.78],[-2.78,-2.08],[2.78,-1.52],[2.78,-3.72],[0,-4.74]]){
   box(.128,.61,.162,M.red,x*.979,3.25,z,canopy);
@@ -3167,7 +3153,7 @@ function drawSizes(force=false){
  const sx=camera.position.x>=0?1:-1,sz=camera.position.z>=0?1:-1;
  const overhead=camera.position.y>Math.hypot(camera.position.x,camera.position.z)*1.55;
  const wide=['overview','front','rear','east','west','layout','top','crown','approach','entry','collection'];
- const height=canopy.visible?4.5565:3.04;
+ const height=canopy.visible?roofPeak():3.04;
  function overall(){
    const x=3*sx,z=5*sz,insideX=Math.abs(camera.position.x)<3,insideZ=Math.abs(camera.position.z)<5;
    if(!insideZ||overhead)dimension([-3,0,z],[3,0,z],6,gap,[0,1],'Width');
@@ -3268,7 +3254,7 @@ function measurements(){
   which=index;nav.forEach((item,i)=>item.setAttribute('aria-pressed',String(which===i)));
   const L=sectional.visible,D=duo.visible,pair=$('seating').value==='pair',empty=$('seating').value==='empty';
   const stats=[
-   [['Footprint',fmt(6)+' × '+fmt(10)],['Area',feet?'645.8 ft²':'60 m²'],['Drum top',fmt(4.5565)],['Platform',fmt(.1)]],
+   [['Footprint',fmt(6)+' × '+fmt(10)],['Area',feet?'645.8 ft²':'60 m²'],['Overall height',fmt(roofPeak(),3)],['Platform',fmt(.1)]],
    [['Panel width',feet?'2.5 ft':'762 mm'],['4 modules',fmt(3.048,3)],['Wall height',fmt(2.94)],['18 modules',fmt(13.716,3)]],
    empty?[['Left wall',fmt(8.3)],['Right return',fmt(3.9)],['Main side gap',fmt(2.35)],['Front gap',fmt(4.267)]]:
    L||D?[[L?'L-shaped sofa':'Each sofa × 2',fmt(L?2.40:2.10)+' × '+fmt(L?1.82:.80)],['Centre table Ø',fmt(.76)],['Meeting table Ø',fmt(.816,3)],['Seat to table',fmt(.38)]]:
@@ -3277,7 +3263,7 @@ function measurements(){
    [['Front',fmt(1.4)],['Return',fmt(1.45)],['Depth',fmt(.48)],['Worktop height',fmt(1.03)]],
    [['Foot length',fmt(.30)],['Centre spacing',fmt(2.00)],['Main side gap',fmt(2.35)],['Between posts',fmt(1.70)]]
   ][which];
-  const note=['Drum height is measured from the hall floor, including the platform. Confirm the venue limit.',
+  const note=['Overall height is measured from the hall floor, including the platform. Confirm the venue limit.',
    'Panel widths exclude gaps and trim. Wall height is measured from the finished deck.',
    L||D?'One meeting table with three chairs. '+(L?'The short return faces the side entrance.':'Two three-seaters face each other.')+' The distance to the centre table is measured from the seat front.':
    empty?'Side gaps are measured to post bases.':(pair?'The gap is measured between rug edges along the stall depth. Allow extra space for pulled-out chairs.':'The front distance runs from the table centre to the edge of the deck.'),
@@ -3331,7 +3317,7 @@ function measurements(){
   if(which===0){
     rule([-3,0,5.68],[3,0,5.68],6,[-3,0,5],[3,0,5]);
     rule([3.62,0,5],[3.62,0,-5],10,[3,0,5],[3,0,-5]);
-    rule([-3.75,0,5],[-3.75,4.5565,5],4.5565,[-3,0,5],[0,4.5565,0])
+    rule([-3.75,0,5],[-3.75,roofPeak(),5],roofPeak(),[-3,0,5],[0,roofPeak(),4.86])
   }else if(which===1){
     const a=3.16+1.524,b=3.16-1.524;
     rule([-2.3,3.29,a],[-2.3,3.29,b],3.048,[-2.3,3.04,a],[-2.3,3.04,b],3);
