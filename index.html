@@ -174,6 +174,29 @@ body.cityTour #cityBar{padding:7px 9px;gap:7px}
 #cityBar small{display:none}}
 @media(max-width:510px){#cityBar div{grid-template-columns:repeat(2,1fr)}}
 </style>
+<style>
+#ledBar,#ledFoot{display:none}
+body.depthMode :is(header,#demo,#bar,#hint,#measureBar,#readings){display:none!important}
+body.depthMode :is(#ledBar,#ledFoot){display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 18px;background:#faf8f6}
+#ledBar div{display:flex;gap:5px}#ledBar strong{font-size:15px}
+#ledBar button{padding:8px 12px;border:1px solid #d5cdc7;background:#fff;color:#2d2524;font-weight:600;border-radius:7px;font-size:13px}
+#ledBar button[aria-pressed=true]{background:#a31025;color:white;border-color:#a31025}
+#ledBar button:hover{border-color:#a31025}
+#ledFoot{font-size:13px;color:#65544d}#ledFoot strong{font-size:16px;color:#971025;margin-left:8px}
+#ledFoot b{color:#2c2221}
+@media(max-width:1050px){
+body.depthMode :is(#ledBar,#ledFoot){padding:7px 10px;gap:6px}
+#ledBar button{padding:8px 7px;font-size:11px}
+#ledBar #ledAngles{order:4;width:100%}
+#ledAngles button{flex:1}#ledBar strong{font-size:12px}#ledFoot{font-size:11px}#ledFoot strong{font-size:13px}}
+@media(max-width:540px){#ledBar #ledAngles{gap:3px}#ledAngles button{padding:7px 3px;white-space:nowrap}#ledFoot span:last-child{width:100%}#ledBar strong{display:none}}
+</style>
+<nav id="ledBar" aria-label="LED wall review">
+<button id="ledDone">‹ Back to stall</button>
+<strong>Right LED wall</strong>
+<div id="ledAngles"><button data-ledview="ledWall">Corner</button><button data-ledview="ledTop">Top</button><button data-ledview="ledInside">Inside</button><button data-ledview="screen">Screen</button><button data-ledview="layout">Layout</button></div>
+<div><button data-depth="thin">Original</button><button data-depth="deep">3 ft wall</button></div>
+</nav>
 <nav id="cityBar" aria-label="Kolkata skyline">
 <button id="cityDone">‹ Back to stall</button>
 <strong>Kolkata skyline <small>· 18 boards</small></strong>
@@ -214,8 +237,7 @@ body.cityTour #cityBar{padding:7px 9px;gap:7px}
 <text x="321" y="333" font-size="14" font-weight="700" fill="#ae1028">Staff entry</text>
 <text x="321" y="350" font-size="13" fill="#77573e">910 mm door</text>
 <rect x="200" y="290" width="16" height="830" rx="0" fill="#ae1028" stroke="none" stroke-width="1"/>
-<rect x="784" y="132" width="16" height="378" rx="0" fill="#ae1028" stroke="none" stroke-width="1"/>
-<rect x="405.6" y="135" width="74.5" height="27" rx="4" fill="#ab6a30" stroke="none" stroke-width="1"/>
+<g id="fanPlan"><rect x="405.6" y="135" width="74.5" height="27" rx="4" fill="#ab6a30" stroke="none" stroke-width="1"/>
 <text x="442.6" y="154" font-size="16" font-weight="600" letter-spacing="0" fill="#fff" transform="rotate(0 442.6 154)">F01</text>
 <rect x="481.8" y="135" width="74.5" height="27" rx="4" fill="#ab6a30" stroke="none" stroke-width="1"/>
 <text x="518.8" y="154" font-size="16" font-weight="600" letter-spacing="0" fill="#fff" transform="rotate(0 518.8 154)">F02</text>
@@ -224,7 +246,7 @@ body.cityTour #cityBar{padding:7px 9px;gap:7px}
 <rect x="634.2" y="135" width="74.5" height="27" rx="4" fill="#ab6a30" stroke="none" stroke-width="1"/>
 <text x="671.2" y="154" font-size="16" font-weight="600" letter-spacing="0" fill="#fff" transform="rotate(0 671.2 154)">F04</text>
 <text x="558" y="196" font-size="19" font-weight="700" letter-spacing="1.2" fill="#3b5463" transform="rotate(0 558 196)">FAN FINISHES</text>
-<rect x="216" y="1013.0999999999999" width="27" height="74.4" rx="3" fill="#893222" stroke="none" stroke-width="1"/>
+</g><rect x="216" y="1013.0999999999999" width="27" height="74.4" rx="3" fill="#893222" stroke="none" stroke-width="1"/>
 <text x="235" y="1050.3" font-size="15" font-weight="700" letter-spacing="0" fill="#fff" transform="rotate(-90 235 1050.3)">S01</text>
 <rect x="216" y="936.9" width="27" height="74.4" rx="3" fill="#893222" stroke="none" stroke-width="1"/>
 <text x="235" y="974.1" font-size="15" font-weight="700" letter-spacing="0" fill="#fff" transform="rotate(-90 235 974.1)">S02</text>
@@ -247,6 +269,7 @@ body.cityTour #cityBar{padding:7px 9px;gap:7px}
 <rect x="216" y="300.3" width="27" height="74.4" rx="3" fill="#705133" stroke="none" stroke-width="1"/>
 <text x="235" y="337.5" font-size="15" font-weight="700" letter-spacing="0" fill="#fff" transform="rotate(-90 235 337.5)">P01</text>
 <text x="279" y="375.6" font-size="14" font-weight="700" letter-spacing="1" fill="#705133" transform="rotate(-90 279 375.6)">MCB / DB / PVC</text>
+<g id="planThin"><rect x="784" y="132" width="16" height="378" rx="0" fill="#ae1028" stroke="none" stroke-width="1"/>
 <rect x="757" y="174.5" width="27" height="74.4" rx="3" fill="#3b5463" stroke="none" stroke-width="1"/>
 <text x="776" y="211.7" font-size="15" font-weight="700" letter-spacing="0" fill="#fff" transform="rotate(-90 776 211.7)">L01</text>
 <rect x="757" y="250.7" width="27" height="74.4" rx="3" fill="#3b5463" stroke="none" stroke-width="1"/>
@@ -256,7 +279,21 @@ body.cityTour #cityBar{padding:7px 9px;gap:7px}
 <rect x="757" y="403.1" width="27" height="74.4" rx="3" fill="#3b5463" stroke="none" stroke-width="1"/>
 <text x="776" y="440.3" font-size="15" font-weight="700" letter-spacing="0" fill="#fff" transform="rotate(-90 776 440.3)">L04</text>
 <text x="735" y="326.0" font-size="17" font-weight="700" letter-spacing="1" fill="#ab6a30" transform="rotate(-90 735 326.0)">LED LIGHTS</text>
-<g id="planSectional" style="display:inline">
+</g><g id="planDeep" style="display:none">
+<rect x="708.56" y="120" width="91.44" height="390" fill="#38363a"/>
+<rect x="795" y="147" width="5" height="336" fill="#bf112a"/>
+<text transform="translate(766 312) rotate(-90)" fill="#fff" font-size="15" font-weight="600">LED WALL · 3 ft / 914.4 mm</text>
+<path d="M709 483H799M713 478l-4 5 4 5M795 478l4 5 -4 5" stroke="#fff" stroke-width="1.8" fill="none"/>
+<g transform="translate(-48.44 0)"><rect x="757" y="174.5" width="27" height="74.4" rx="3" fill="#3b5463" stroke="none" stroke-width="1"/>
+<text x="776" y="211.7" font-size="15" font-weight="700" letter-spacing="0" fill="#fff" transform="rotate(-90 776 211.7)">L01</text>
+<rect x="757" y="250.7" width="27" height="74.4" rx="3" fill="#3b5463" stroke="none" stroke-width="1"/>
+<text x="776" y="287.9" font-size="15" font-weight="700" letter-spacing="0" fill="#fff" transform="rotate(-90 776 287.9)">L02</text>
+<rect x="757" y="326.90000000000003" width="27" height="74.4" rx="3" fill="#3b5463" stroke="none" stroke-width="1"/>
+<text x="776" y="364.1" font-size="15" font-weight="700" letter-spacing="0" fill="#fff" transform="rotate(-90 776 364.1)">L03</text>
+<rect x="757" y="403.1" width="27" height="74.4" rx="3" fill="#3b5463" stroke="none" stroke-width="1"/>
+<text x="776" y="440.3" font-size="15" font-weight="700" letter-spacing="0" fill="#fff" transform="rotate(-90 776 440.3)">L04</text>
+<text x="739" y="326.0" font-size="17" font-weight="700" letter-spacing="1" fill="#ab6a30" transform="rotate(-90 739 326.0)">LED LIGHTS</text>
+</g></g><g id="planSectional" style="display:inline">
 <circle cx="510" cy="459" r="104.5" fill="#ead4b9" stroke="#ae8052" stroke-width="1.5"/>
 <circle cx="528.271103413185" cy="525.0183064010635" r="25" fill="#f8efde" stroke="#b38a6b" stroke-width="1.5"/>
 <path transform="translate(528.271103413185 525.0183064010635) rotate(-15.469860468532227)" d="M-27 -5 A27 27 0 1 0 27 -5" fill="none" stroke="#995137" stroke-width="7" stroke-linecap="round"/>
@@ -327,7 +364,7 @@ body.cityTour #cityBar{padding:7px 9px;gap:7px}
 <path d="M805 1120h74" stroke="#988674" stroke-width="1.3" fill="none"/>
 <text x="500" y="1156" font-size="21" font-weight="700" letter-spacing="2" fill="#ae1028" transform="rotate(0 500 1156)">FRONT   /   6 m</text>
 <text x="500" y="1185" font-size="16" font-weight="400" letter-spacing="0" fill="#605752" transform="rotate(0 500 1185)">Post bases 255 × 300 mm   ·   Table diameters in mm   ·   Concept measurements</text>
-<g transform="translate(558.4 230.0) rotate(0)"><path d="M-152.39999999999998 -6v12m0 -6h304.79999999999995m0 -6v12" stroke="#854134" stroke-width="1.6" fill="none"/><text font-size="15" font-weight="600" fill="#73332c" y="-8" stroke="#f6ebdb" paint-order="stroke" stroke-width="3">4 × 762 mm  /  3.048 m</text></g><g transform="translate(143.0 705.0) rotate(-90)"><path d="M-415.0 -6v12m0 -6h830m0 -6v12" stroke="#854134" stroke-width="1.6" fill="none"/><text font-size="17" font-weight="600" fill="#73332c" y="-8" stroke="#f6ebdb" paint-order="stroke" stroke-width="3">8.30 m display wall</text></g><path d="M838 510 V745 M831 510 h14 M831 745 h14" fill="none" stroke="#75412f" stroke-width="1.8"/><text font-size="16" fill="#75412f" font-weight="600" transform="translate(829 627.5) rotate(-90)">2.35 m</text><path d="M838 775 V945 M831 775 h14 M831 945 h14" fill="none" stroke="#75412f" stroke-width="1.8"/><text font-size="16" fill="#75412f" font-weight="600" transform="translate(829 860.0) rotate(-90)">1.70 m</text><g transform="translate(730.0 900.0) rotate(0)"><path d="M-70.0 -6v12m0 -6h140m0 -6v12" stroke="#854134" stroke-width="1.6" fill="none"/><text font-size="15" font-weight="600" fill="#73332c" y="-8" stroke="#f6ebdb" paint-order="stroke" stroke-width="3">1.40 m</text></g><g transform="translate(820.0 1047.5) rotate(-90)"><path d="M-72.5 -6v12m0 -6h145m0 -6v12" stroke="#854134" stroke-width="1.6" fill="none"/><text font-size="15" font-weight="600" fill="#73332c" y="-8" stroke="#f6ebdb" paint-order="stroke" stroke-width="3">1.45 m</text></g><g id="entry-one" style="display:inline"><rect x="627.5" y="1077.25" width="30" height="25.5" rx="4" fill="#18171a" stroke="#463125"/><path d="M642.5 1081v18" stroke="#ffa967" stroke-width="2"/>
+<g id="fanDim"><g transform="translate(558.4 230.0) rotate(0)"><path d="M-152.39999999999998 -6v12m0 -6h304.79999999999995m0 -6v12" stroke="#854134" stroke-width="1.6" fill="none"/><text font-size="15" font-weight="600" fill="#73332c" y="-8" stroke="#f6ebdb" paint-order="stroke" stroke-width="3">4 × 762 mm  /  3.048 m</text></g></g><g transform="translate(143.0 705.0) rotate(-90)"><path d="M-415.0 -6v12m0 -6h830m0 -6v12" stroke="#854134" stroke-width="1.6" fill="none"/><text font-size="17" font-weight="600" fill="#73332c" y="-8" stroke="#f6ebdb" paint-order="stroke" stroke-width="3">8.30 m display wall</text></g><path d="M838 510 V745 M831 510 h14 M831 745 h14" fill="none" stroke="#75412f" stroke-width="1.8"/><text font-size="16" fill="#75412f" font-weight="600" transform="translate(829 627.5) rotate(-90)">2.35 m</text><path d="M838 775 V945 M831 775 h14 M831 945 h14" fill="none" stroke="#75412f" stroke-width="1.8"/><text font-size="16" fill="#75412f" font-weight="600" transform="translate(829 860.0) rotate(-90)">1.70 m</text><g transform="translate(730.0 900.0) rotate(0)"><path d="M-70.0 -6v12m0 -6h140m0 -6v12" stroke="#854134" stroke-width="1.6" fill="none"/><text font-size="15" font-weight="600" fill="#73332c" y="-8" stroke="#f6ebdb" paint-order="stroke" stroke-width="3">1.40 m</text></g><g transform="translate(820.0 1047.5) rotate(-90)"><path d="M-72.5 -6v12m0 -6h145m0 -6v12" stroke="#854134" stroke-width="1.6" fill="none"/><text font-size="15" font-weight="600" fill="#73332c" y="-8" stroke="#f6ebdb" paint-order="stroke" stroke-width="3">1.45 m</text></g><g id="entry-one" style="display:inline"><rect x="627.5" y="1077.25" width="30" height="25.5" rx="4" fill="#18171a" stroke="#463125"/><path d="M642.5 1081v18" stroke="#ffa967" stroke-width="2"/>
   <path d="M233.3 1058v12m0 -6H627.5m0 -6v12" stroke="#854134" stroke-width="1.6" fill="none"/>
   <text x="430.4" y="1056" font-size="15" font-weight="600" fill="#73332c" stroke="#f6ebdb" paint-order="stroke" stroke-width="3">3.94 m front gap</text></g><g id="entry-pair" style="display:none"><rect x="627.5" y="1077.25" width="30" height="25.5" rx="4" fill="#18171a" stroke="#463125"/><path d="M642.5 1081v18" stroke="#ffa967" stroke-width="2"/><rect x="342.5" y="1077.25" width="30" height="25.5" rx="4" fill="#18171a" stroke="#463125"/><path d="M357.5 1081v18" stroke="#ffa967" stroke-width="2"/>
   <path d="M372.5 1058v12m0 -6H627.5m0 -6v12" stroke="#854134" stroke-width="1.6" fill="none"/>
@@ -335,14 +372,14 @@ body.cityTour #cityBar{padding:7px 9px;gap:7px}
   <path d="M233.3 1058v12m0 -6H660m0 -6v12" stroke="#854134" stroke-width="1.6" fill="none"/>
   <text x="446.65" y="1056" font-size="15" font-weight="600" fill="#73332c" stroke="#f6ebdb" paint-order="stroke" stroke-width="3">4.27 m front gap</text></g><rect x="757.25" y="745" width="25.5" height="30" rx="4" fill="#18171a" stroke="#463125"/><path d="M761 760h18" stroke="#ffa967" stroke-width="2"/><path d="M755 760h-22" stroke="#62583f" stroke-width="1.7"/><text x="726" y="765" style="text-anchor:end" font-size="15" font-weight="600" fill="#352722">Y support</text><rect x="757.25" y="945" width="25.5" height="30" rx="4" fill="#18171a" stroke="#463125"/><path d="M761 960h18" stroke="#ffa967" stroke-width="2"/><path d="M755 960h-22" stroke="#62583f" stroke-width="1.7"/><text x="726" y="965" style="text-anchor:end" font-size="15" font-weight="600" fill="#352722">Y support</text></g></svg></div></div>
 <footer id="wallFoot"><div id="wallMeta"><strong id="identity"></strong><small id="measurePlate"></small><small id="sourcePage"></small></div><div id="finishes" aria-label="Catalogue samples"></div>
-<div id="wallNote"><span id="qty"></span><span>Tap a plate or catalogue photo to zoom. Switch and socket combinations are illustrative.</span><a href="data:text/csv;base64,77u/UGxhY2VtZW50LFBhbmVsLEJyYW5kLE1vZGVsLFJvdyxDb2x1bW4sTW9kdWxlcyxXaWR0aCBtbSxIZWlnaHQgbW0sQ2F0YWxvZ3VlIGZpbmlzaCwyMDI2IFBERiBwYWdlDQpDbGllbnQgZ3JpZCxTMDEsTk9SQUgsR2xhbnphLDEsMSw2LDIxOSw5MCxCb2xkIEJsYWNrLDkNCkNsaWVudCBncmlkLFMwMSxOT1JBSCxHbGFuemEsMSwyLDQsMTUyLDkwLEZyb3N0eSBCcm9uemUsOQ0KQ2xpZW50IGdyaWQsUzAxLE5PUkFILEdsYW56YSwxLDMsMiw5MCw5MCxGcm9zdHkgR2xhc3MsOQ0KQ2xpZW50IGdyaWQsUzAxLE5PUkFILEdsYW56YSwyLDEsNiwyMTksOTAsQ29wcGVyIE1pcnJvciw5DQpDbGllbnQgZ3JpZCxTMDEsTk9SQUgsR2xhbnphLDIsMiw0LDE1Miw5MCxTbW9rZWQgU2lsdmVyLDkNCkNsaWVudCBncmlkLFMwMSxOT1JBSCxHbGFuemEsMiwzLDIsOTAsOTAsRnJvc3R5IENvcHBlciw5DQpDbGllbnQgZ3JpZCxTMDEsTk9SQUgsR2xhbnphLDMsMSw2LDIxOSw5MCxGcm9zdHkgQnJvbnplLDkNCkNsaWVudCBncmlkLFMwMSxOT1JBSCxHbGFuemEsMywyLDQsMTUyLDkwLEZyb3N0eSBHbGFzcyw5DQpDbGllbnQgZ3JpZCxTMDEsTk9SQUgsR2xhbnphLDMsMywyLDkwLDkwLEJvbGQgQmxhY2ssOQ0KQ2xpZW50IGdyaWQsUzAxLE5PUkFILEdsYW56YSw0LDEsNiwyMTksOTAsU21va2VkIFNpbHZlciw5DQpDbGllbnQgZ3JpZCxTMDEsTk9SQUgsR2xhbnphLDQsMiw0LDE1Miw5MCxGcm9zdHkgQ29wcGVyLDkNCkNsaWVudCBncmlkLFMwMSxOT1JBSCxHbGFuemEsNCwzLDIsOTAsOTAsQ29wcGVyIE1pcnJvciw5DQpDbGllbnQgZ3JpZCxTMDIsTk9SQUgsVml2aWQsMSwxLDYsMjI2LDk2LFdoaXRlIE1hcmJsZSwxMw0KQ2xpZW50IGdyaWQsUzAyLE5PUkFILFZpdmlkLDEsMiw0LDE1OCw5NixJbXBlcmlhbCBSZWQsMTMNCkNsaWVudCBncmlkLFMwMixOT1JBSCxWaXZpZCwxLDMsMiwxMDMsOTYsQ2FyYm9uIFdvb2QsMTMNCkNsaWVudCBncmlkLFMwMixOT1JBSCxWaXZpZCwyLDEsNiwyMjYsOTYsTWFwbGUgV29vZCwxMw0KQ2xpZW50IGdyaWQsUzAyLE5PUkFILFZpdmlkLDIsMiw0LDE1OCw5NixHcmV5IE1hcmJsZSwxMw0KQ2xpZW50IGdyaWQsUzAyLE5PUkFILFZpdmlkLDIsMywyLDEwMyw5NixXaGl0ZSwxMw0KQ2xpZW50IGdyaWQsUzAyLE5PUkFILFZpdmlkLDMsMSw2LDIyNiw5NixCcm93biBNYXJibGUsMTMNCkNsaWVudCBncmlkLFMwMixOT1JBSCxWaXZpZCwzLDIsNCwxNTgsOTYsR29sZCwxMw0KQ2xpZW50IGdyaWQsUzAyLE5PUkFILFZpdmlkLDMsMywyLDEwMyw5NixJbXBlcmlhbCBSZWQsMTMNCkNsaWVudCBncmlkLFMwMixOT1JBSCxWaXZpZCw0LDEsNiwyMjYsOTYsQ2FyYm9uIFdvb2QsMTMNCkNsaWVudCBncmlkLFMwMixOT1JBSCxWaXZpZCw0LDIsNCwxNTgsOTYsV2hpdGUsMTMNCkNsaWVudCBncmlkLFMwMixOT1JBSCxWaXZpZCw0LDMsMiwxMDMsOTYsR29sZCwxMw0KQ2xpZW50IGdyaWQsUzAzLE5PUkFILFBpeGVsLDEsMSw2LDIyMCw5MCxCbGFjayBHb2xkLDE3DQpDbGllbnQgZ3JpZCxTMDMsTk9SQUgsUGl4ZWwsMSwyLDQsMTUyLDkwLFdoaXRlLDE3DQpDbGllbnQgZ3JpZCxTMDMsTk9SQUgsUGl4ZWwsMSwzLDIsOTAsOTAsTWFyb29uLDE3DQpDbGllbnQgZ3JpZCxTMDMsTk9SQUgsUGl4ZWwsMiwxLDYsMjIwLDkwLENoYXJjb2FsIFdvb2QsMTcNCkNsaWVudCBncmlkLFMwMyxOT1JBSCxQaXhlbCwyLDIsNCwxNTIsOTAsTWFyb29uLDE3DQpDbGllbnQgZ3JpZCxTMDMsTk9SQUgsUGl4ZWwsMiwzLDIsOTAsOTAsQmxhY2ssMTcNCkNsaWVudCBncmlkLFMwMyxOT1JBSCxQaXhlbCwzLDEsNiwyMjAsOTAsV2hpdGUsMTcNCkNsaWVudCBncmlkLFMwMyxOT1JBSCxQaXhlbCwzLDIsNCwxNTIsOTAsQmxhY2sgR29sZCwxNw0KQ2xpZW50IGdyaWQsUzAzLE5PUkFILFBpeGVsLDMsMywyLDkwLDkwLENoYXJjb2FsIFdvb2QsMTcNCkNsaWVudCBncmlkLFMwMyxOT1JBSCxQaXhlbCw0LDEsNiwyMjAsOTAsTWFyb29uLDE3DQpDbGllbnQgZ3JpZCxTMDMsTk9SQUgsUGl4ZWwsNCwyLDQsMTUyLDkwLEJsYWNrLDE3DQpDbGllbnQgZ3JpZCxTMDMsTk9SQUgsUGl4ZWwsNCwzLDIsOTAsOTAsV2hpdGUsMTcNCkNsaWVudCBncmlkLFMwNCxOT1JBSCxaZW5uLDEsMSw2LDIyNiw5MSxSb3NlIFdvb2QsMjMNCkNsaWVudCBncmlkLFMwNCxOT1JBSCxaZW5uLDEsMiw0LDE1Myw5MSxTaWx2ZXIsMjMNCkNsaWVudCBncmlkLFMwNCxOT1JBSCxaZW5uLDEsMywyLDkxLDkxLFJlZCwyMw0KQ2xpZW50IGdyaWQsUzA0LE5PUkFILFplbm4sMiwxLDYsMjI2LDkxLE1hdXZlLDIzDQpDbGllbnQgZ3JpZCxTMDQsTk9SQUgsWmVubiwyLDIsNCwxNTMsOTEsT2xpdmUgV29vZCwyMw0KQ2xpZW50IGdyaWQsUzA0LE5PUkFILFplbm4sMiwzLDIsOTEsOTEsV2hpdGUsMjMNCkNsaWVudCBncmlkLFMwNCxOT1JBSCxaZW5uLDMsMSw2LDIyNiw5MSxTaWx2ZXIsMjMNCkNsaWVudCBncmlkLFMwNCxOT1JBSCxaZW5uLDMsMiw0LDE1Myw5MSxSZWQsMjMNCkNsaWVudCBncmlkLFMwNCxOT1JBSCxaZW5uLDMsMywyLDkxLDkxLFJvc2UgV29vZCwyMw0KQ2xpZW50IGdyaWQsUzA0LE5PUkFILFplbm4sNCwxLDYsMjI2LDkxLE9saXZlIFdvb2QsMjMNCkNsaWVudCBncmlkLFMwNCxOT1JBSCxaZW5uLDQsMiw0LDE1Myw5MSxXaGl0ZSwyMw0KQ2xpZW50IGdyaWQsUzA0LE5PUkFILFplbm4sNCwzLDIsOTEsOTEsTWF1dmUsMjMNCkNsaWVudCBncmlkLFMwNSxUUlksR2xhc3NpYyBBa3JvLDEsMSw2LDIyMCw5MyxDaGFtcGFnbmUgR29sZCw0DQpDbGllbnQgZ3JpZCxTMDUsVFJZLEdsYXNzaWMgQWtybywxLDIsNCwxNTIsOTMsRm9yZXN0IEdyZWVuLDQNCkNsaWVudCBncmlkLFMwNSxUUlksR2xhc3NpYyBBa3JvLDEsMywyLDkzLDkzLE9ueXggTWFyYmxlLDQNCkNsaWVudCBncmlkLFMwNSxUUlksR2xhc3NpYyBBa3JvLDIsMSw2LDIyMCw5MyxUZWFrIFdvb2QsNA0KQ2xpZW50IGdyaWQsUzA1LFRSWSxHbGFzc2ljIEFrcm8sMiwyLDQsMTUyLDkzLFNreSBCbHVlLDQNCkNsaWVudCBncmlkLFMwNSxUUlksR2xhc3NpYyBBa3JvLDIsMywyLDkzLDkzLFNpbHZlciw0DQpDbGllbnQgZ3JpZCxTMDUsVFJZLEdsYXNzaWMgQWtybywzLDEsNiwyMjAsOTMsQ3JpbXNvbiBSZWQsNA0KQ2xpZW50IGdyaWQsUzA1LFRSWSxHbGFzc2ljIEFrcm8sMywyLDQsMTUyLDkzLEJsYWNrLDQNCkNsaWVudCBncmlkLFMwNSxUUlksR2xhc3NpYyBBa3JvLDMsMywyLDkzLDkzLENoYW1wYWduZSBHb2xkLDQNCkNsaWVudCBncmlkLFMwNSxUUlksR2xhc3NpYyBBa3JvLDQsMSw2LDIyMCw5MyxTaWx2ZXIsNA0KQ2xpZW50IGdyaWQsUzA1LFRSWSxHbGFzc2ljIEFrcm8sNCwyLDQsMTUyLDkzLE9ueXggTWFyYmxlLDQNCkNsaWVudCBncmlkLFMwNSxUUlksR2xhc3NpYyBBa3JvLDQsMywyLDkzLDkzLFNreSBCbHVlLDQNCkNsaWVudCBncmlkLFMwNixUUlksVm9sdCwxLDEsNiwyMjUsOTUsV2luZSBSZWQsOQ0KQ2xpZW50IGdyaWQsUzA2LFRSWSxWb2x0LDEsMiw0LDE1Niw5NSxTZWEgQmx1ZSw5DQpDbGllbnQgZ3JpZCxTMDYsVFJZLFZvbHQsMSwzLDIsOTUsOTUsR29sZCw5DQpDbGllbnQgZ3JpZCxTMDYsVFJZLFZvbHQsMiwxLDYsMjI1LDk1LENoYXJjb2FsIFdvb2QsOQ0KQ2xpZW50IGdyaWQsUzA2LFRSWSxWb2x0LDIsMiw0LDE1Niw5NSxHb2xkLDkNCkNsaWVudCBncmlkLFMwNixUUlksVm9sdCwyLDMsMiw5NSw5NSxTaWx2ZXIsOQ0KQ2xpZW50IGdyaWQsUzA2LFRSWSxWb2x0LDMsMSw2LDIyNSw5NSxTZWEgQmx1ZSw5DQpDbGllbnQgZ3JpZCxTMDYsVFJZLFZvbHQsMywyLDQsMTU2LDk1LFNpbHZlciw5DQpDbGllbnQgZ3JpZCxTMDYsVFJZLFZvbHQsMywzLDIsOTUsOTUsV2luZSBSZWQsOQ0KQ2xpZW50IGdyaWQsUzA2LFRSWSxWb2x0LDQsMSw2LDIyNSw5NSxHb2xkLDkNCkNsaWVudCBncmlkLFMwNixUUlksVm9sdCw0LDIsNCwxNTYsOTUsV2luZSBSZWQsOQ0KQ2xpZW50IGdyaWQsUzA2LFRSWSxWb2x0LDQsMywyLDk1LDk1LENoYXJjb2FsIFdvb2QsOQ0KQ2xpZW50IGdyaWQsUzA3LFRSWSxWaXN0YSwxLDEsMywxMTgsOTAsV2hpdGUsMTENCkNsaWVudCBncmlkLFMwNyxUUlksVmlzdGEsMSwyLDMsMTE4LDkwLEdyZXksMTENCkNsaWVudCBncmlkLFMwNyxUUlksVmlzdGEsMSwzLDMsMTE4LDkwLENyZW1lLDExDQpDbGllbnQgZ3JpZCxTMDcsVFJZLFZpc3RhLDEsNCwzLDExOCw5MCxTbW9rZWQgU2lsdmVyLDExDQpDbGllbnQgZ3JpZCxTMDcsVFJZLFZpc3RhLDIsMSwzLDExOCw5MCxCbHVlLDExDQpDbGllbnQgZ3JpZCxTMDcsVFJZLFZpc3RhLDIsMiwzLDExOCw5MCxZZWxsb3csMTENCkNsaWVudCBncmlkLFMwNyxUUlksVmlzdGEsMiwzLDMsMTE4LDkwLFBhcnJvdCBHcmVlbiwxMQ0KQ2xpZW50IGdyaWQsUzA3LFRSWSxWaXN0YSwyLDQsMywxMTgsOTAsQmxhY2ssMTENCkNsaWVudCBncmlkLFMwNyxUUlksVmlzdGEsMywxLDMsMTE4LDkwLFJlZCwxMQ0KQ2xpZW50IGdyaWQsUzA3LFRSWSxWaXN0YSwzLDIsMywxMTgsOTAsTWFyb29uLDExDQpDbGllbnQgZ3JpZCxTMDcsVFJZLFZpc3RhLDMsMywzLDExOCw5MCxTa3kgQmx1ZSwxMQ0KQ2xpZW50IGdyaWQsUzA3LFRSWSxWaXN0YSwzLDQsMywxMTgsOTAsQ2hlY2sgV29vZCwxMQ0KQ2xpZW50IGdyaWQsUzA3LFRSWSxWaXN0YSw0LDEsMywxMTgsOTAsR3JlZW4sMTENCkNsaWVudCBncmlkLFMwNyxUUlksVmlzdGEsNCwyLDMsMTE4LDkwLFBlYWNoLDExDQpDbGllbnQgZ3JpZCxTMDcsVFJZLFZpc3RhLDQsMywzLDExOCw5MCxCYWJ5IEJsdWUsMTENCkNsaWVudCBncmlkLFMwNyxUUlksVmlzdGEsNCw0LDMsMTE4LDkwLFJ1c3RpYyBXb29kLDExDQpDbGllbnQgZ3JpZCxTMDgsVFJZLEZpdHdvb2QgVWx0cmEsMSwxLDMsMTMwLDExNSxXaGl0ZSwxMw0KQ2xpZW50IGdyaWQsUzA4LFRSWSxGaXR3b29kIFVsdHJhLDEsMiwzLDEzMCwxMTUsR29sZGVuIExpbmUsMTMNCkNsaWVudCBncmlkLFMwOCxUUlksRml0d29vZCBVbHRyYSwxLDMsMywxMzAsMTE1LENoZXJyeSBMaW5lLDEzDQpDbGllbnQgZ3JpZCxTMDgsVFJZLEZpdHdvb2QgVWx0cmEsMiwxLDMsMTMwLDExNSxCbHVlLDEzDQpDbGllbnQgZ3JpZCxTMDgsVFJZLEZpdHdvb2QgVWx0cmEsMiwyLDMsMTMwLDExNSxSZWQsMTMNCkNsaWVudCBncmlkLFMwOCxUUlksRml0d29vZCBVbHRyYSwyLDMsMywxMzAsMTE1LENyZW1lLDEzDQpDbGllbnQgZ3JpZCxTMDgsVFJZLEZpdHdvb2QgVWx0cmEsMywxLDMsMTMwLDExNSxNYXJvb24sMTMNCkNsaWVudCBncmlkLFMwOCxUUlksRml0d29vZCBVbHRyYSwzLDIsMywxMzAsMTE1LFNreSBCbHVlLDEzDQpDbGllbnQgZ3JpZCxTMDgsVFJZLEZpdHdvb2QgVWx0cmEsMywzLDMsMTMwLDExNSxCYWJ5IEJsdWUsMTMNCkNsaWVudCBncmlkLFMwOCxUUlksRml0d29vZCBVbHRyYSw0LDEsMywxMzAsMTE1LFBhcnJvdCBHcmVlbiwxMw0KQ2xpZW50IGdyaWQsUzA4LFRSWSxGaXR3b29kIFVsdHJhLDQsMiwzLDEzMCwxMTUsR3JlZW4sMTMNCkNsaWVudCBncmlkLFMwOCxUUlksRml0d29vZCBVbHRyYSw0LDMsMywxMzAsMTE1LEdyZXksMTMNCg==" download="PRITAM-Plate-schedule.csv">Download plate list ↓</a></div></footer><div id="measureBar" hidden><button data-topic="Stall">Stall</button><button data-topic="Panels">Panels</button><button data-topic="Seating">Seating</button><button data-topic="Store">Store</button><button data-topic="Reception">Reception</button><button data-topic="Supports">Supports</button><button id="units">Show feet</button></div><div id="readings" aria-live="polite" hidden></div><div id="demo"><div id="panelTools"><label>All panels <input type="color" aria-label="All panel colours" value="#989da2" id="allColour"></label><button id="applySame" title="Reapply this colour to every panel">Apply all</button><button id="backlight" aria-pressed="true">Backlight on</button></div><button id="cityView">Skyline view</button><button id="citySwitch" aria-pressed="true">Skyline on</button><label id="uploadedChoice"><input type="checkbox" id="uploadedBoards">Show uploaded boards</label><div id="camera"><button data-cam="court">Walk in</button><button data-cam="garden">Supports</button><button data-cam="switches">Switches</button><button data-cam="fans">Fans</button><button data-cam="try">TRY</button><button data-cam="service">MCB / DB</button><button data-cam="lights">Lighting</button></div><span id="readout" hidden></span><div id="choices"></div><div id="wallEdit"><div id="floorEdit" role="group" aria-label="Wood floor colour"><b>Floor</b><button type="button" title="Pale oak" aria-label="Pale oak floor" data-floor="#e5d3b9" style="background:#e5d3b9"></button><button type="button" title="Natural oak" aria-label="Natural oak floor" data-floor="#c5986c" style="background:#c5986c"></button><button type="button" title="Walnut" aria-label="Walnut floor" data-floor="#774632" style="background:#774632"></button><button type="button" title="Smoked ash" aria-label="Smoked ash floor" data-floor="#57534e" style="background:#57534e"></button><label>Custom <input type="color" value="#c5986c" title="Choose a floor colour" aria-label="Custom floor colour" id="floorPicker"></label></div><b>Wall</b><button title="Matte black" aria-label="Black wall" data-wall="#101012" style="background:#101012"></button><button title="Walnut" aria-label="Walnut wall" data-wall="#92583a" style="background:#92583a"></button><button title="Ivory" aria-label="Ivory wall" data-wall="#ede7d9" style="background:#ede7d9"></button><label>Custom <input id="wallPicker" aria-label="Custom wall colour" type="color" value="#101012"></label><span id="wallCode"></span><button type="button" id="moreTints" aria-expanded="false" aria-controls="individual">By category</button><div id="individual" hidden><label>Switches + fans <input id="stonePicker" aria-label="Stone panel colour" type="color" value="#989da2"></label><label>MCB / DB <input id="protectionColour" aria-label="MCB and DB backing colour" type="color" value="#989da2"></label><label>Lighting <input id="lightingColour" aria-label="Lighting backing colour" type="color" value="#989da2"></label><label>PVC <input id="pvcColour" aria-label="PVC backing colour" type="color" value="#989da2"></label></div><button id="wallReset">Reset colours</button></div></div>
+<div id="wallNote"><span id="qty"></span><span>Tap a plate or catalogue photo to zoom. Switch and socket combinations are illustrative.</span><a href="data:text/csv;base64,77u/UGxhY2VtZW50LFBhbmVsLEJyYW5kLE1vZGVsLFJvdyxDb2x1bW4sTW9kdWxlcyxXaWR0aCBtbSxIZWlnaHQgbW0sQ2F0YWxvZ3VlIGZpbmlzaCwyMDI2IFBERiBwYWdlDQpDbGllbnQgZ3JpZCxTMDEsTk9SQUgsR2xhbnphLDEsMSw2LDIxOSw5MCxCb2xkIEJsYWNrLDkNCkNsaWVudCBncmlkLFMwMSxOT1JBSCxHbGFuemEsMSwyLDQsMTUyLDkwLEZyb3N0eSBCcm9uemUsOQ0KQ2xpZW50IGdyaWQsUzAxLE5PUkFILEdsYW56YSwxLDMsMiw5MCw5MCxGcm9zdHkgR2xhc3MsOQ0KQ2xpZW50IGdyaWQsUzAxLE5PUkFILEdsYW56YSwyLDEsNiwyMTksOTAsQ29wcGVyIE1pcnJvciw5DQpDbGllbnQgZ3JpZCxTMDEsTk9SQUgsR2xhbnphLDIsMiw0LDE1Miw5MCxTbW9rZWQgU2lsdmVyLDkNCkNsaWVudCBncmlkLFMwMSxOT1JBSCxHbGFuemEsMiwzLDIsOTAsOTAsRnJvc3R5IENvcHBlciw5DQpDbGllbnQgZ3JpZCxTMDEsTk9SQUgsR2xhbnphLDMsMSw2LDIxOSw5MCxGcm9zdHkgQnJvbnplLDkNCkNsaWVudCBncmlkLFMwMSxOT1JBSCxHbGFuemEsMywyLDQsMTUyLDkwLEZyb3N0eSBHbGFzcyw5DQpDbGllbnQgZ3JpZCxTMDEsTk9SQUgsR2xhbnphLDMsMywyLDkwLDkwLEJvbGQgQmxhY2ssOQ0KQ2xpZW50IGdyaWQsUzAxLE5PUkFILEdsYW56YSw0LDEsNiwyMTksOTAsU21va2VkIFNpbHZlciw5DQpDbGllbnQgZ3JpZCxTMDEsTk9SQUgsR2xhbnphLDQsMiw0LDE1Miw5MCxGcm9zdHkgQ29wcGVyLDkNCkNsaWVudCBncmlkLFMwMSxOT1JBSCxHbGFuemEsNCwzLDIsOTAsOTAsQ29wcGVyIE1pcnJvciw5DQpDbGllbnQgZ3JpZCxTMDIsTk9SQUgsVml2aWQsMSwxLDYsMjI2LDk2LFdoaXRlIE1hcmJsZSwxMw0KQ2xpZW50IGdyaWQsUzAyLE5PUkFILFZpdmlkLDEsMiw0LDE1OCw5NixJbXBlcmlhbCBSZWQsMTMNCkNsaWVudCBncmlkLFMwMixOT1JBSCxWaXZpZCwxLDMsMiwxMDMsOTYsQ2FyYm9uIFdvb2QsMTMNCkNsaWVudCBncmlkLFMwMixOT1JBSCxWaXZpZCwyLDEsNiwyMjYsOTYsTWFwbGUgV29vZCwxMw0KQ2xpZW50IGdyaWQsUzAyLE5PUkFILFZpdmlkLDIsMiw0LDE1OCw5NixHcmV5IE1hcmJsZSwxMw0KQ2xpZW50IGdyaWQsUzAyLE5PUkFILFZpdmlkLDIsMywyLDEwMyw5NixXaGl0ZSwxMw0KQ2xpZW50IGdyaWQsUzAyLE5PUkFILFZpdmlkLDMsMSw2LDIyNiw5NixCcm93biBNYXJibGUsMTMNCkNsaWVudCBncmlkLFMwMixOT1JBSCxWaXZpZCwzLDIsNCwxNTgsOTYsR29sZCwxMw0KQ2xpZW50IGdyaWQsUzAyLE5PUkFILFZpdmlkLDMsMywyLDEwMyw5NixJbXBlcmlhbCBSZWQsMTMNCkNsaWVudCBncmlkLFMwMixOT1JBSCxWaXZpZCw0LDEsNiwyMjYsOTYsQ2FyYm9uIFdvb2QsMTMNCkNsaWVudCBncmlkLFMwMixOT1JBSCxWaXZpZCw0LDIsNCwxNTgsOTYsV2hpdGUsMTMNCkNsaWVudCBncmlkLFMwMixOT1JBSCxWaXZpZCw0LDMsMiwxMDMsOTYsR29sZCwxMw0KQ2xpZW50IGdyaWQsUzAzLE5PUkFILFBpeGVsLDEsMSw2LDIyMCw5MCxCbGFjayBHb2xkLDE3DQpDbGllbnQgZ3JpZCxTMDMsTk9SQUgsUGl4ZWwsMSwyLDQsMTUyLDkwLFdoaXRlLDE3DQpDbGllbnQgZ3JpZCxTMDMsTk9SQUgsUGl4ZWwsMSwzLDIsOTAsOTAsTWFyb29uLDE3DQpDbGllbnQgZ3JpZCxTMDMsTk9SQUgsUGl4ZWwsMiwxLDYsMjIwLDkwLENoYXJjb2FsIFdvb2QsMTcNCkNsaWVudCBncmlkLFMwMyxOT1JBSCxQaXhlbCwyLDIsNCwxNTIsOTAsTWFyb29uLDE3DQpDbGllbnQgZ3JpZCxTMDMsTk9SQUgsUGl4ZWwsMiwzLDIsOTAsOTAsQmxhY2ssMTcNCkNsaWVudCBncmlkLFMwMyxOT1JBSCxQaXhlbCwzLDEsNiwyMjAsOTAsV2hpdGUsMTcNCkNsaWVudCBncmlkLFMwMyxOT1JBSCxQaXhlbCwzLDIsNCwxNTIsOTAsQmxhY2sgR29sZCwxNw0KQ2xpZW50IGdyaWQsUzAzLE5PUkFILFBpeGVsLDMsMywyLDkwLDkwLENoYXJjb2FsIFdvb2QsMTcNCkNsaWVudCBncmlkLFMwMyxOT1JBSCxQaXhlbCw0LDEsNiwyMjAsOTAsTWFyb29uLDE3DQpDbGllbnQgZ3JpZCxTMDMsTk9SQUgsUGl4ZWwsNCwyLDQsMTUyLDkwLEJsYWNrLDE3DQpDbGllbnQgZ3JpZCxTMDMsTk9SQUgsUGl4ZWwsNCwzLDIsOTAsOTAsV2hpdGUsMTcNCkNsaWVudCBncmlkLFMwNCxOT1JBSCxaZW5uLDEsMSw2LDIyNiw5MSxSb3NlIFdvb2QsMjMNCkNsaWVudCBncmlkLFMwNCxOT1JBSCxaZW5uLDEsMiw0LDE1Myw5MSxTaWx2ZXIsMjMNCkNsaWVudCBncmlkLFMwNCxOT1JBSCxaZW5uLDEsMywyLDkxLDkxLFJlZCwyMw0KQ2xpZW50IGdyaWQsUzA0LE5PUkFILFplbm4sMiwxLDYsMjI2LDkxLE1hdXZlLDIzDQpDbGllbnQgZ3JpZCxTMDQsTk9SQUgsWmVubiwyLDIsNCwxNTMsOTEsT2xpdmUgV29vZCwyMw0KQ2xpZW50IGdyaWQsUzA0LE5PUkFILFplbm4sMiwzLDIsOTEsOTEsV2hpdGUsMjMNCkNsaWVudCBncmlkLFMwNCxOT1JBSCxaZW5uLDMsMSw2LDIyNiw5MSxTaWx2ZXIsMjMNCkNsaWVudCBncmlkLFMwNCxOT1JBSCxaZW5uLDMsMiw0LDE1Myw5MSxSZWQsMjMNCkNsaWVudCBncmlkLFMwNCxOT1JBSCxaZW5uLDMsMywyLDkxLDkxLFJvc2UgV29vZCwyMw0KQ2xpZW50IGdyaWQsUzA0LE5PUkFILFplbm4sNCwxLDYsMjI2LDkxLE9saXZlIFdvb2QsMjMNCkNsaWVudCBncmlkLFMwNCxOT1JBSCxaZW5uLDQsMiw0LDE1Myw5MSxXaGl0ZSwyMw0KQ2xpZW50IGdyaWQsUzA0LE5PUkFILFplbm4sNCwzLDIsOTEsOTEsTWF1dmUsMjMNCkNsaWVudCBncmlkLFMwNSxUUlksR2xhc3NpYyBBa3JvLDEsMSw2LDIyMCw5MyxDaGFtcGFnbmUgR29sZCw0DQpDbGllbnQgZ3JpZCxTMDUsVFJZLEdsYXNzaWMgQWtybywxLDIsNCwxNTIsOTMsRm9yZXN0IEdyZWVuLDQNCkNsaWVudCBncmlkLFMwNSxUUlksR2xhc3NpYyBBa3JvLDEsMywyLDkzLDkzLE9ueXggTWFyYmxlLDQNCkNsaWVudCBncmlkLFMwNSxUUlksR2xhc3NpYyBBa3JvLDIsMSw2LDIyMCw5MyxUZWFrIFdvb2QsNA0KQ2xpZW50IGdyaWQsUzA1LFRSWSxHbGFzc2ljIEFrcm8sMiwyLDQsMTUyLDkzLFNreSBCbHVlLDQNCkNsaWVudCBncmlkLFMwNSxUUlksR2xhc3NpYyBBa3JvLDIsMywyLDkzLDkzLFNpbHZlciw0DQpDbGllbnQgZ3JpZCxTMDUsVFJZLEdsYXNzaWMgQWtybywzLDEsNiwyMjAsOTMsQ3JpbXNvbiBSZWQsNA0KQ2xpZW50IGdyaWQsUzA1LFRSWSxHbGFzc2ljIEFrcm8sMywyLDQsMTUyLDkzLEJsYWNrLDQNCkNsaWVudCBncmlkLFMwNSxUUlksR2xhc3NpYyBBa3JvLDMsMywyLDkzLDkzLENoYW1wYWduZSBHb2xkLDQNCkNsaWVudCBncmlkLFMwNSxUUlksR2xhc3NpYyBBa3JvLDQsMSw2LDIyMCw5MyxTaWx2ZXIsNA0KQ2xpZW50IGdyaWQsUzA1LFRSWSxHbGFzc2ljIEFrcm8sNCwyLDQsMTUyLDkzLE9ueXggTWFyYmxlLDQNCkNsaWVudCBncmlkLFMwNSxUUlksR2xhc3NpYyBBa3JvLDQsMywyLDkzLDkzLFNreSBCbHVlLDQNCkNsaWVudCBncmlkLFMwNixUUlksVm9sdCwxLDEsNiwyMjUsOTUsV2luZSBSZWQsOQ0KQ2xpZW50IGdyaWQsUzA2LFRSWSxWb2x0LDEsMiw0LDE1Niw5NSxTZWEgQmx1ZSw5DQpDbGllbnQgZ3JpZCxTMDYsVFJZLFZvbHQsMSwzLDIsOTUsOTUsR29sZCw5DQpDbGllbnQgZ3JpZCxTMDYsVFJZLFZvbHQsMiwxLDYsMjI1LDk1LENoYXJjb2FsIFdvb2QsOQ0KQ2xpZW50IGdyaWQsUzA2LFRSWSxWb2x0LDIsMiw0LDE1Niw5NSxHb2xkLDkNCkNsaWVudCBncmlkLFMwNixUUlksVm9sdCwyLDMsMiw5NSw5NSxTaWx2ZXIsOQ0KQ2xpZW50IGdyaWQsUzA2LFRSWSxWb2x0LDMsMSw2LDIyNSw5NSxTZWEgQmx1ZSw5DQpDbGllbnQgZ3JpZCxTMDYsVFJZLFZvbHQsMywyLDQsMTU2LDk1LFNpbHZlciw5DQpDbGllbnQgZ3JpZCxTMDYsVFJZLFZvbHQsMywzLDIsOTUsOTUsV2luZSBSZWQsOQ0KQ2xpZW50IGdyaWQsUzA2LFRSWSxWb2x0LDQsMSw2LDIyNSw5NSxHb2xkLDkNCkNsaWVudCBncmlkLFMwNixUUlksVm9sdCw0LDIsNCwxNTYsOTUsV2luZSBSZWQsOQ0KQ2xpZW50IGdyaWQsUzA2LFRSWSxWb2x0LDQsMywyLDk1LDk1LENoYXJjb2FsIFdvb2QsOQ0KQ2xpZW50IGdyaWQsUzA3LFRSWSxWaXN0YSwxLDEsMywxMTgsOTAsV2hpdGUsMTENCkNsaWVudCBncmlkLFMwNyxUUlksVmlzdGEsMSwyLDMsMTE4LDkwLEdyZXksMTENCkNsaWVudCBncmlkLFMwNyxUUlksVmlzdGEsMSwzLDMsMTE4LDkwLENyZW1lLDExDQpDbGllbnQgZ3JpZCxTMDcsVFJZLFZpc3RhLDEsNCwzLDExOCw5MCxTbW9rZWQgU2lsdmVyLDExDQpDbGllbnQgZ3JpZCxTMDcsVFJZLFZpc3RhLDIsMSwzLDExOCw5MCxCbHVlLDExDQpDbGllbnQgZ3JpZCxTMDcsVFJZLFZpc3RhLDIsMiwzLDExOCw5MCxZZWxsb3csMTENCkNsaWVudCBncmlkLFMwNyxUUlksVmlzdGEsMiwzLDMsMTE4LDkwLFBhcnJvdCBHcmVlbiwxMQ0KQ2xpZW50IGdyaWQsUzA3LFRSWSxWaXN0YSwyLDQsMywxMTgsOTAsQmxhY2ssMTENCkNsaWVudCBncmlkLFMwNyxUUlksVmlzdGEsMywxLDMsMTE4LDkwLFJlZCwxMQ0KQ2xpZW50IGdyaWQsUzA3LFRSWSxWaXN0YSwzLDIsMywxMTgsOTAsTWFyb29uLDExDQpDbGllbnQgZ3JpZCxTMDcsVFJZLFZpc3RhLDMsMywzLDExOCw5MCxTa3kgQmx1ZSwxMQ0KQ2xpZW50IGdyaWQsUzA3LFRSWSxWaXN0YSwzLDQsMywxMTgsOTAsQ2hlY2sgV29vZCwxMQ0KQ2xpZW50IGdyaWQsUzA3LFRSWSxWaXN0YSw0LDEsMywxMTgsOTAsR3JlZW4sMTENCkNsaWVudCBncmlkLFMwNyxUUlksVmlzdGEsNCwyLDMsMTE4LDkwLFBlYWNoLDExDQpDbGllbnQgZ3JpZCxTMDcsVFJZLFZpc3RhLDQsMywzLDExOCw5MCxCYWJ5IEJsdWUsMTENCkNsaWVudCBncmlkLFMwNyxUUlksVmlzdGEsNCw0LDMsMTE4LDkwLFJ1c3RpYyBXb29kLDExDQpDbGllbnQgZ3JpZCxTMDgsVFJZLEZpdHdvb2QgVWx0cmEsMSwxLDMsMTMwLDExNSxXaGl0ZSwxMw0KQ2xpZW50IGdyaWQsUzA4LFRSWSxGaXR3b29kIFVsdHJhLDEsMiwzLDEzMCwxMTUsR29sZGVuIExpbmUsMTMNCkNsaWVudCBncmlkLFMwOCxUUlksRml0d29vZCBVbHRyYSwxLDMsMywxMzAsMTE1LENoZXJyeSBMaW5lLDEzDQpDbGllbnQgZ3JpZCxTMDgsVFJZLEZpdHdvb2QgVWx0cmEsMiwxLDMsMTMwLDExNSxCbHVlLDEzDQpDbGllbnQgZ3JpZCxTMDgsVFJZLEZpdHdvb2QgVWx0cmEsMiwyLDMsMTMwLDExNSxSZWQsMTMNCkNsaWVudCBncmlkLFMwOCxUUlksRml0d29vZCBVbHRyYSwyLDMsMywxMzAsMTE1LENyZW1lLDEzDQpDbGllbnQgZ3JpZCxTMDgsVFJZLEZpdHdvb2QgVWx0cmEsMywxLDMsMTMwLDExNSxNYXJvb24sMTMNCkNsaWVudCBncmlkLFMwOCxUUlksRml0d29vZCBVbHRyYSwzLDIsMywxMzAsMTE1LFNreSBCbHVlLDEzDQpDbGllbnQgZ3JpZCxTMDgsVFJZLEZpdHdvb2QgVWx0cmEsMywzLDMsMTMwLDExNSxCYWJ5IEJsdWUsMTMNCkNsaWVudCBncmlkLFMwOCxUUlksRml0d29vZCBVbHRyYSw0LDEsMywxMzAsMTE1LFBhcnJvdCBHcmVlbiwxMw0KQ2xpZW50IGdyaWQsUzA4LFRSWSxGaXR3b29kIFVsdHJhLDQsMiwzLDEzMCwxMTUsR3JlZW4sMTMNCkNsaWVudCBncmlkLFMwOCxUUlksRml0d29vZCBVbHRyYSw0LDMsMywxMzAsMTE1LEdyZXksMTMNCg==" download="PRITAM-Plate-schedule.csv">Download plate list ↓</a></div></footer><div id="ledFoot"><span><b>Overall wall depth</b><strong id="ledSizeText"></strong></span><span id="ledExplain"></span><span>Screen face to inner panel finish · 6 × 10 m stall</span></div><div id="measureBar" hidden><button data-topic="Stall">Stall</button><button data-topic="Panels">Panels</button><button data-topic="Seating">Seating</button><button data-topic="Store">Store</button><button data-topic="Reception">Reception</button><button data-topic="Supports">Supports</button><button id="units">Show feet</button></div><div id="readings" aria-live="polite" hidden></div><div id="demo"><div id="panelTools"><label>All panels <input type="color" aria-label="All panel colours" value="#989da2" id="allColour"></label><button id="applySame" title="Reapply this colour to every panel">Apply all</button><button id="backlight" aria-pressed="true">Backlight on</button></div><button id="cityView">Skyline view</button><button id="citySwitch" aria-pressed="true">Skyline on</button><label id="uploadedChoice"><input type="checkbox" id="uploadedBoards">Show uploaded boards</label><div id="camera"><button data-cam="court">Walk in</button><button data-cam="garden">Supports</button><button data-cam="switches">Switches</button><button data-cam="fans">Fans</button><button data-cam="try">TRY</button><button data-cam="service">MCB / DB</button><button data-cam="lights">Lighting</button></div><span id="readout" hidden></span><div id="choices"></div><div id="wallEdit"><div id="floorEdit" role="group" aria-label="Wood floor colour"><b>Floor</b><button type="button" title="Pale oak" aria-label="Pale oak floor" data-floor="#e5d3b9" style="background:#e5d3b9"></button><button type="button" title="Natural oak" aria-label="Natural oak floor" data-floor="#c5986c" style="background:#c5986c"></button><button type="button" title="Walnut" aria-label="Walnut floor" data-floor="#774632" style="background:#774632"></button><button type="button" title="Smoked ash" aria-label="Smoked ash floor" data-floor="#57534e" style="background:#57534e"></button><label>Custom <input type="color" value="#c5986c" title="Choose a floor colour" aria-label="Custom floor colour" id="floorPicker"></label></div><b>Wall</b><button title="Matte black" aria-label="Black wall" data-wall="#101012" style="background:#101012"></button><button title="Walnut" aria-label="Walnut wall" data-wall="#92583a" style="background:#92583a"></button><button title="Ivory" aria-label="Ivory wall" data-wall="#ede7d9" style="background:#ede7d9"></button><label>Custom <input id="wallPicker" aria-label="Custom wall colour" type="color" value="#101012"></label><span id="wallCode"></span><button type="button" id="moreTints" aria-expanded="false" aria-controls="individual">By category</button><div id="individual" hidden><label>Switches + fans <input id="stonePicker" aria-label="Stone panel colour" type="color" value="#989da2"></label><label>MCB / DB <input id="protectionColour" aria-label="MCB and DB backing colour" type="color" value="#989da2"></label><label>Lighting <input id="lightingColour" aria-label="Lighting backing colour" type="color" value="#989da2"></label><label>PVC <input id="pvcColour" aria-label="PVC backing colour" type="color" value="#989da2"></label></div><button id="wallReset">Reset colours</button></div></div>
 <div id="bar"><div id="sizeControls"><label><input type="checkbox" id="liveSizes" checked> Show sizes</label><select id="sizeUnit" aria-label="On-stall measurement units"><option value="both">m + ft</option><option value="m">m</option><option value="ft">ft</option></select></div>
   <label id="postOptions" class="primary">Front supports <select id="frontPosts" aria-label="Front supports"><option value="one">1 · Reception</option><option value="pair">2 · Both sides</option><option value="off">Off</option></select></label>
   <label class="primary">Fascia <select id="fascia"><option value="contour" selected>Contour</option><option value="flat">Flat</option><option value="aero">Aero</option><option value="oak">Oak Frame</option><option value="fold">Fan Fold</option><option value="original">Original Rotor</option></select></label>
   <label class="primary" id="contourControl">Finish <select aria-label="Contour finish" id="contourFinish"><option value="sweep">Red sweep</option><option value="black">Black sweep · red logo field</option><option value="satin">Satin graphite</option><option value="blend">Red gradient</option><option value="graphite">Graphite + red</option><option value="original">Original red</option></select></label>
   <button type="button" id="power"  aria-pressed="false">Switch on</button>
   <label class="primary">Seating <select id="seating"><option value="sectional">L sofa + table for 3</option><option value="duo">2 sofas + table for 3</option><option value="pair">2 tables · 6 chairs</option><option value="single">1 table · 4 chairs</option><option value="empty">Clear centre</option></select></label>
-  <label>View <select id="viewsel"><option value="garden">Sculpted supports</option><option value="overview" selected>Overview</option><option value="fasciaCorner">Fascia · corner</option><option value="fasciaFront">Fascia · front</option><option value="front">Front</option><option value="court">Walk in</option><option value="approach">Open side</option><option value="layout">Roof off · layout</option><option value="top">Top plan</option><option value="entry">Entrance</option><option value="lounge">Seating</option><option value="desk">Reception</option><option value="reverse">Inside · right wall</option><option value="collection">Full left wall</option><option value="switches">Norah switches</option><option value="try">TRY switches</option><option value="service">MCB, DB and PVC</option><option value="lights">LED lighting</option><option value="fans">Fans</option><option value="storeFront">Store from lounge</option><option value="store">Store entrance</option><option value="stockTop">Store plan</option><option value="screen">Right wall screen</option><option value="east">Right elevation</option><option value="west">Left graphics</option><option value="rear">Rear graphics</option><option value="crown">Rotor canopy</option><option value="roofPlan">Roof from above</option><option value="roofInside">Roof from inside</option></select></label>
+  <label>View <select id="viewsel"><option value="garden">Sculpted supports</option><option value="overview" selected>Overview</option><option value="fasciaCorner">Fascia · corner</option><option value="fasciaFront">Fascia · front</option><option value="front">Front</option><option value="court">Walk in</option><option value="approach">Open side</option><option value="layout">Roof off · layout</option><option value="top">Top plan</option><option value="entry">Entrance</option><option value="lounge">Seating</option><option value="desk">Reception</option><option value="reverse">Inside · right wall</option><option value="collection">Full left wall</option><option value="switches">Norah switches</option><option value="try">TRY switches</option><option value="service">MCB, DB and PVC</option><option value="lights">LED lighting</option><option value="fans">Fans</option><option value="storeFront">Store from lounge</option><option value="store">Store entrance</option><option value="stockTop">Store plan</option><option value="ledWall">LED wall · corner</option><option value="ledTop">LED wall · top</option><option value="ledInside">LED wall · inside</option><option value="screen">Right wall screen</option><option value="east">Right elevation</option><option value="west">Left graphics</option><option value="rear">Rear graphics</option><option value="crown">Rotor canopy</option><option value="roofPlan">Roof from above</option><option value="roofInside">Roof from inside</option></select></label>
   
   <label>Light trim <select id="finish"><option value="white">Glacier white</option><option value="red">Pritam red</option><option value="black" selected>Black</option></select></label>
   <label><input type="checkbox" id="canopy" checked> Rotor canopy</label>
@@ -350,7 +387,7 @@ body.cityTour #cityBar{padding:7px 9px;gap:7px}
 <label><input type="checkbox" id="stock"> Open store</label>
   <label><input type="checkbox" id="cut"> Hide store roof</label>
   <label><input type="checkbox" id="rotate"> Rotate</label>
-  <button id="screenPlay" type="button">Pause screen</button><button type="button" id="save">Save image</button>
+  <button id="ledReview">LED wall view</button><label>Depth <select id="ledDepth" aria-label="LED wall depth"><option value="thin">Original</option><option value="deep">3 ft</option></select></label><button id="screenPlay" type="button">Pause screen</button><button type="button" id="save">Save image</button>
 </div>
 <aside id="studio" aria-label="Panel artwork" hidden>
  <div class="artTop"><strong>Panel artwork</strong><button id="artDone">Back to stall</button></div>
@@ -1827,6 +1864,9 @@ const badges=[],fx=[],spin=[],plateText=[],M={};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const st=(d,span=.3)=>smooth((power-d)/span);
 const views={
+ ledWall:{c:[6.7,4.95,2.63],t:[2.38,1.51,-2.72],fov:41,ring:false},
+ ledInside:{c:[-.77,2.19,.22],t:[.88,1.46,-3.21],fov:64,ring:true},
+ ledTop:{c:[.09,11.7,-2.48],t:[.09,0,-2.481],fov:39,ring:false,cut:true},
  garden:{c:[8.98,2.09,5.67],t:[2.26,1.90,2.04],fov:40,ring:true},
  fasciaFront:{c:[-.03,3.48,10.05],t:[0,3.47,3.75],fov:38},
  fasciaCorner:{c:[5.88,3.92,8.18],t:[1.28,3.18,3.15],fov:29},
@@ -1834,7 +1874,7 @@ const views={
  front:{c:[0,1.76,12.15],t:[0,1.85,1.5],fov:36},
  court:{c:[.74,1.70,5.96],t:[-.45,1.40,-1.23],fov:67},
  approach:{c:[5.3,1.75,4.61],t:[-1.12,1.33,.47],fov:55},
- screen:{c:[8.85,1.69,-3.05],t:[2.99,1.62,-3.05],fov:33},
+ screen:{c:[8.85,2.06,-3.05],t:[2.99,2.03,-3.05],fov:42,ring:true},
  east:{c:[13.6,2.32,.06],t:[0,1.93,0],fov:36},
  west:{c:[-13.6,2.32,.06],t:[0,1.93,0],fov:36},
  rear:{c:[0,2.37,-12.81],t:[0,2.09,-4.55],fov:36},
@@ -2412,6 +2452,8 @@ function liveFinishes(face,accent,groove){
  paintWall(defaultWall);
 }
 
+const led={depth:.284,deep:false,face:2.716,fan:.58};
+let setDepth;
 function galleries(){
  breakerBlue=phys(0x11639a);
  const pi=Math.PI,oak=phys([0xb27b50,0x87482d,0x593529][idea]),caramel=phys(0x9d5f36),coffee=phys(0x57331f),gold=phys(0xc69b65,{metalness:.25}),warm=glow(0xffe3ac,.12),bronze=phys(0x65402e);
@@ -2429,9 +2471,11 @@ function galleries(){
   return g
  }
  const left=wall(-2.835,.85,pi/2,8.30),rear=wall(.825,-4.834,0,4.05),right=wall(2.835,-3.016,-pi/2,3.832);
+ const oldEnd=group(0,0);
  for(const [x,z]of[[-2.99,4.93],[2.99,-1.17]]){
-  const s=Math.sign(x);box(.333,2.92,.125,phys(0x101012,{roughness:.87,clearcoat:0}),x-s*.171,F+1.46,z);
-  box(.017,2.81,.128,warm,x-s*.299,F+1.46,z)
+  const hostEnd=x>0?oldEnd:world;
+  const s=Math.sign(x);box(.333,2.92,.125,phys(0x101012,{roughness:.87,clearcoat:0}),x-s*.171,F+1.46,z,hostEnd);
+  box(.017,2.81,.128,warm,x-s*.299,F+1.46,z,hostEnd)
  }
  // An illuminated surround and continuous head identify each collection.
  function bay(parent,offset,start,n,title){
@@ -2456,12 +2500,66 @@ function galleries(){
    source.position.set(x,3.19,.94);source.target.position.set(x,1.50,.10);
    spots.add(source,source.target);lamp(source,8.3,.22)
   }
+  return {base,spots,lightX:spots.position.x,originalX:base.position.x}
  }
  const order=[[0,4,8,12],[0,8,4,12],[8,0,12,4]][idea];
  bay(left,-2.31,order[0],4,'Front');bay(left,.874,order[1],4,'Middle');
  bay(left,3.294,16,2,'MCBs   /   PVC');
- bay(rear,-.245,order[2],4,order[2]===12?'LED LIGHTING':'Feature');
- bay(right,.076,order[3],4,order[3]===12?'LED LIGHTING':'Feature');
+ const rearBank=bay(rear,-.245,order[2],4,order[2]===12?'LED LIGHTING':'Feature');
+ const lightBank=bay(right,.076,order[3],4,order[3]===12?'LED LIGHTING':'Feature');
+ // The depth runs from the aisle edge to the printed face of the arched lighting boards.
+ const extension=group(0,0);extension.name='LED installation enclosure';
+ const graphite=phys(0x29282c,{roughness:.42,clearcoat:.12});
+ const shadowLine=phys(0x111116,{roughness:.6});
+ const ledY=F+1.47,ledX=3-.9144/2;
+ const topCover=box(.9144,.035,3.90,graphite,ledX,F+2.925,-3.05,extension);
+ topCover.name='LED wall top';
+ for(const s of [-1,1])box(.013,.004,3.885,bronze,ledX+s*.425,F+2.944,-3.05,extension);
+ box(.9144,2.932,.052,graphite,ledX,ledY,-1.151,extension);
+ box(.625,2.918,.038,shadowLine,2.666,ledY,-4.972,extension);
+ box(.9144,.054,3.873,graphite,ledX,F+.027,-3.05,extension);
+ // A flush fluted return, with a narrow red edge beside the screen.
+ for(let q=0;q<22;q++)box(.021,2.77,.017,q%2?graphite:oak,2.202+q*.030,ledY,-1.116,extension);
+ for(const x of [2.17,2.854])box(.011,2.78,.018,warm,x,ledY,-1.114,extension);
+ box(.104,2.93,.023,M.red,2.941,ledY,-1.112,extension);
+ box(.011,2.93,.024,bronze,2.882,ledY,-1.112,extension);
+ box(.055,2.93,.023,shadowLine,2.115,ledY,-1.112,extension);
+ for(const side of [-1,1])box(.718,.01,.018,warm,2.512,ledY+side*1.384,-1.114,extension);
+ const rearFaces=rear.children.filter(o=>o!==rearBank.base);
+ const shiftBank=(bank,dx)=>{
+  bank.base.position.x=bank.originalX+dx;
+  bank.spots.position.x=bank.lightX+dx;
+ };
+ setDepth=deep=>{
+  led.deep=deep;led.depth=deep?.9144:.284;led.face=3-led.depth;
+  led.fan=deep?.44:.58;
+  extension.visible=deep;oldEnd.visible=!deep;
+  right.position.x=led.face+.119;
+  lightBank.spots.position.x=lightBank.lightX+right.position.x-2.835;
+  shiftBank(rearBank,led.fan-.58);
+  // Trim the rear substrate without scaling the fan panels.
+  for(const o of rearFaces){
+    if(!o.userData.ledOriginal)o.userData.ledOriginal=[o.position.x,o.scale.x];
+    const [x,s]=o.userData.ledOriginal;
+    const factor=deep?3.405/4.05:1;
+    o.position.x=(x+2.025)*factor-2.025;o.scale.x=s*factor
+  }
+  for(const name of ['fans','cityFans']){
+    const v=views[name];if(v)v.c[0]=v.t[0]=led.fan
+  }
+  for(const name of ['lights','cityLighting']){
+    const v=views[name];if(v){v.c[0]=led.face-3.626;v.t[0]=led.face}
+  }
+  $('planDeep').style.display=deep?'inline':'none';
+  $('planThin').style.display=deep?'none':'inline';
+  for(const id of ['fanPlan','fanDim'])$(id).setAttribute('transform',deep?'translate(-14 0)':'translate(0 0)');
+  $('ledDepth').value=deep?'deep':'thin';
+  $('ledSizeText').textContent=deep?'3 ft  /  914.4 mm':'284 mm';
+  $('ledExplain').textContent=deep?'Lighting boards move 630 mm inward.':'Original lighting board position.';
+  for(const b of document.querySelectorAll('[data-depth]'))b.setAttribute('aria-pressed',String((b.dataset.depth==='deep')===deep));
+  if(ready){world.updateMatrixWorld(true);drawSizes(true)}
+ };
+
  // Printed photographic light boxes on outward-facing walls use the catalogue art.
  function outside(x,z,r,w,items){
   const skin=group(x,z,r);
@@ -3214,7 +3312,7 @@ function setView(id,animate=true){
  say('View: '+$('viewsel').selectedOptions[0].textContent)}
 let baseFov=40;
 function resize(){const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;const margin=sizes.checked?(['overview','front','east','west','rear','collection','layout','top','crown','desk','switches','try','fans','lights','service','garden','store','stockTop','storeFront'].includes($('viewsel').value)?(w<650?1.23:1.15):1):1;
- camera.fov=2*Math.atan(margin*Math.tan(baseFov*Math.PI/360)*Math.max(1,document.body.classList.contains('artOpen')?.35/camera.aspect:({modelDetail:.56,plateDetail:1.18,cityService:.62,cityLighting:1.17,cityFans:1.17,allEight:2.24,norahFull:1.1,tryFull:1.1,garden:1.48,try:1.45,fans:1.39,collection:1.69,fasciaFront:1.75,fasciaCorner:1.52,court:1.53,top:.63,roofPlan:.63,roofInside:.8,crown:1.16,layout:1.12,front:1.42,west:1.63,east:1.63,rear:1.42,cutaway:1.48,inside:.96,switches:1.66,lights:1.58,service:.88,meeting:.88,store:.85,both:1.54,room:1.04,arrival:1.34,hero:1.04,deskTop:1.03,entry:1.58}[$("viewsel").value]||1.32)/camera.aspect))*180/Math.PI;camera.updateProjectionMatrix()}
+ camera.fov=2*Math.atan(margin*Math.tan(baseFov*Math.PI/360)*Math.max(1,document.body.classList.contains('artOpen')?.35/camera.aspect:({modelDetail:.56,plateDetail:1.18,cityService:.62,cityLighting:1.17,cityFans:1.17,allEight:2.24,norahFull:1.1,tryFull:1.1,garden:1.48,try:1.45,fans:1.39,collection:1.69,fasciaFront:1.75,fasciaCorner:1.52,court:1.53,ledWall:1.05,ledInside:1.28,ledTop:1.14,screen:1.25,top:.63,roofPlan:.63,roofInside:.8,crown:1.16,layout:1.12,front:1.42,west:1.63,east:1.63,rear:1.42,cutaway:1.48,inside:.96,switches:1.66,lights:1.58,service:.88,meeting:.88,store:.85,both:1.54,room:1.04,arrival:1.34,hero:1.04,deskTop:1.03,entry:1.58}[$("viewsel").value]||1.32)/camera.aspect))*180/Math.PI;camera.updateProjectionMatrix()}
 function frame(now){
  requestAnimationFrame(frame);const raw=now-last;if(raw<30&&!tween)return;const dt=Math.min(.05,raw/1000||.016);last=now;
  if(raw<250&&document.visibilityState==='visible'){slowT+=raw;if(++slowN>=30){if(slowT/slowN>42&&ratio>1){ratio=Math.max(1,ratio-.25);renderer.setPixelRatio(ratio);resize()}slowT=slowN=0}}
@@ -3267,7 +3365,7 @@ function drawSizes(force=false){
  marks.hidden=!active;
  if(!active){lastMark='';return}
  const view=$('viewsel').value,w=stage.clientWidth,h=stage.clientHeight,small=w<650,units=unitMode.value;
- const state=[view,w,h,units,frontChoice.value,canopy.visible,$('contourFinish').value,$('seating').value,$('fascia').value,camera.fov,...camera.matrixWorld.elements].join('/');
+ const state=[view,w,h,units,led.depth,frontChoice.value,canopy.visible,$('contourFinish').value,$('seating').value,$('fascia').value,camera.fov,...camera.matrixWorld.elements].join('/');
  if(!force&&state===lastMark)return;
  lastMark=state;markText=[];
  const dpi=2;
@@ -3275,7 +3373,7 @@ function drawSizes(force=false){
  pen.setTransform(dpi,0,0,dpi,0,0);pen.clearRect(0,0,w,h);
  const fs=small?11:13.5,gap=small?17:26,c=pen,occupied=[];
  const fmt=(v,unit)=>{const n=unit==='ft'?v/.3048:v;return (+n.toFixed(unit==='ft'?2:[.762,3.048,1.524,.816].includes(v)?3:2))+' '+unit};
- const val=v=>units==='both'?fmt(v,'m')+'  /  '+fmt(v,'ft'):fmt(v,units);
+ const val=v=>v===.9144?(units==='ft'?'3 ft':units==='m'?'0.9144 m':'3 ft  /  914.4 mm'):v===.284?(units==='ft'?'0.93 ft':'284 mm'):units==='both'?fmt(v,'m')+'  /  '+fmt(v,'ft'):fmt(v,units);
  const project=p=>{
   const v=V(...p).project(camera);
   if(v.z>1||v.z< -1||!Number.isFinite(v.x+v.y))return null;
@@ -3304,7 +3402,7 @@ function drawSizes(force=false){
   const textLen=t=>c.measureText(t).width+(small?12:18);
   let s=label;
   if(textLen(s)>len-10&&title)s=val(v);
-  if(units==='both'&&textLen(s)>len+6)s=fmt(v,'m');
+  if(units==='both'&&textLen(s)>len+6)s=v===.9144?'3 ft':v===.284?'284 mm':fmt(v,'m');
   const width=textLen(s),height=fs+(small?8:10);
   const bx=(Math.abs(Math.cos(rot))*width+Math.abs(Math.sin(rot))*height)/2,by=(Math.abs(Math.sin(rot))*width+Math.abs(Math.cos(rot))*height)/2;
   const mid=[(l[0]+r[0])/2,(l[1]+r[1])/2];
@@ -3342,7 +3440,7 @@ function drawSizes(force=false){
  }
  function panel(){
    const n=view==='service'?2:4,span=n*pitch;
-   const at=(u,y)=>view==='lights'?[2.714,y,-2.94+u]:view==='fans'?[.58+u,y,-4.713]:[-2.714,y,(view==='service'?-2.444:view==='try'?-.024:3.16)-u];
+   const at=(u,y)=>view==='lights'?[led.face,y,-2.94+u]:view==='fans'?[led.fan+u,y,-4.713]:[-2.714,y,(view==='service'?-2.444:view==='try'?-.024:3.16)-u];
    dimension(at(-span/2,2.88),at(span/2,2.88),span,0,[0,-1],n+' panels');
    dimension(at(-span/2+pitch,.277),at(-span/2+2*pitch,.277),pitch,0,[0,1],'Panel');
    dimension(at(-span/2,.1),at(-span/2,3.04),2.94,gap*.64,[-1,0],'Wall')
@@ -3374,9 +3472,18 @@ function drawSizes(force=false){
     dimension([.10,.12,-.565],[.10,.12,.615],1.18,0,[1,0],'Rug gap')
    }else if($('seating').value==='single')dimension([-.43,.865,.11],[.55,.865,.11],.98,0,[0,1],'Ø')
  }
- if(wide.includes(view)){
+ if(view==='ledWall'||view==='ledTop'||view==='ledInside'){
+   const y=3.045,z=-1.1;
+   dimension([led.face,y,z],[3,y,z],led.depth,gap,[0,view==='ledTop'?1:-1],'Wall');
+   if(view==='ledTop'){
+    dimension([3,y,z],[3,y,-5],3.9,gap,[1,0],'Length');
+    dimension([-2.716,y,-2.49],[led.face,y,-2.49],led.face+2.716,0,[0,1],'Between panel faces')
+   }
+   if(view==='ledWall')dimension([3,F,z],[3,F,-5],3.9,18,[0,1],'Length')
+ }else if(wide.includes(view)){
    overall();
    if(view==='top'||view==='layout'){
+     dimension([led.face,3.04,-1.10],[3,3.04,-1.10],led.depth,14,[0,1],'LED wall');
      storeSize();dimension([1.6,1.13,5],[3,1.13,5],1.4,12,[0,-1],'Desk');
      dimension([3,.10,-1.1],[3,.10,1.25],2.35,15,[-1,0],'Side');
      if(sectional.visible||duo.visible)seats();else if($('seating').value==='pair')dimension([.10,.12,-.565],[.10,.12,.615],1.18,0,[1,0],'Rug gap')
@@ -3396,7 +3503,7 @@ function drawSizes(force=false){
    if(view==='store'||view==='stockTop'||view==='storeFront')dimension([-2.605,F,-3.283],[-1.695,F,-3.283],.91,gap*.49,[0,1],'Door');
    if(view==='storeFront'||view==='store')dimension([-2.98,.1,-3.3],[-2.98,3.04,-3.3],2.94,gap,[-1,0],'Wall')
  }else if(view==='lounge'||view==='court'){
-   seats();dimension([-.944,2.906,-4.69],[2.104,2.906,-4.69],3.048,0,[0,-1],'Fans')
+   seats();dimension([led.fan-1.524,2.906,-4.69],[led.fan+1.524,2.906,-4.69],3.048,0,[0,-1],'Fans')
  }else if(view==='fasciaFront'||view==='fasciaCorner'){
    if(canopy.visible&&$('fascia').value==='flat'){
     dimension([1.28,3.023,4.99],[1.28,4.056,4.99],1.033,0,[1,0],'Fascia');
@@ -4163,7 +4270,7 @@ function panelStudy(){
  let previous=null;
  function enterCatalogue(){
   if(!isCatalogue()){
-   if(!$('studio').hidden||isCityTour())return false;
+   if(!$('studio').hidden||isCityTour()||document.body.classList.contains('depthMode'))return false;
    if(!$('plan').hidden)$('showplan').click();
    if(!$('rulers').hidden)$('measure').click();
    previous={view:$('viewsel').value,sizes:sizes.checked,auto:$('rotate').checked,
@@ -4381,6 +4488,44 @@ function artworkStudio(){
  refresh();setInterval(refresh,10000)
 }
 
+function initLedPreview(){
+ let lastView='overview',lastSizes=true;
+ const open=()=>document.body.classList.contains('depthMode');
+ function showView(key){
+  document.querySelectorAll('[data-ledview]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.ledview===key)));
+  setView(key,false);resize();drawSizes(true)
+ }
+ function enter(){
+  if(open()||!$('studio').hidden||isCatalogue())return;
+  if(!$('plan').hidden)$('showplan').click();
+  if(!$('rulers').hidden)$('measure').click();
+  lastView=$('viewsel').value;lastSizes=sizes.checked;
+  sizes.checked=true;sizes.onchange();
+  document.body.classList.add('depthMode');showView('ledWall')
+ }
+ function exit(){
+  if(!open())return;
+  document.body.classList.remove('depthMode');sizes.checked=lastSizes;sizes.onchange();
+  if(location.hash==='#ledWall')history.replaceState(null,'',location.href.split('#')[0]);
+  showView(lastView)
+ }
+ const choose=deep=>{
+  setDepth(deep);
+  const u=new URL(location.href);u.searchParams.set('led',deep?'3':'original');
+  history.replaceState(null,'',u);
+  if(['lights','fans'].includes($('viewsel').value))showView($('viewsel').value)
+ };
+ $('ledReview').onclick=enter;$('ledDone').onclick=exit;
+ $('ledDepth').onchange=e=>choose(e.target.value==='deep');
+ for(const b of document.querySelectorAll('[data-ledview]'))b.onclick=()=>showView(b.dataset.ledview);
+ for(const b of document.querySelectorAll('[data-depth]'))b.onclick=()=>choose(b.dataset.depth==='deep');
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')exit()});
+ window.addEventListener('hashchange',()=>{if(location.hash==='#ledWall')enter();else if(open())exit()});
+ const param=new URLSearchParams(location.search).get('led');
+ setDepth(param==='3'||(!param&&location.hash==='#ledWall'));
+ if(location.hash==='#ledWall')enter()
+}
+
 function setup(){
  try{
  renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});renderer.setPixelRatio(ratio);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -4399,8 +4544,8 @@ function setup(){
  bindSizes();
  if(new URLSearchParams(location.search).get('sizes')==='off'){sizes.checked=false;sizes.dispatchEvent(new Event('change'))}
  const routes={floor:'overview',supports:'garden',panels:'switches',mcb:'service',lighting:'lights',store:'store',storeOpen:'store',dimensions:'overview',plan:'top'};
- const openView=()=>{const key=location.hash.slice(1);if(key==='storeOpen'||key==='store')$('stock').checked=key==='storeOpen';setView(routes[key]||(Object.hasOwn(views,key)?key:'overview'),false)};
- openView();window.addEventListener('hashchange',openView);panelStudy();artworkStudio();power=1;setPower(true);applyPower();requestAnimationFrame(frame);
+ const openView=()=>{const key=location.hash.slice(1);if(key==="ledWall")return setView("overview",false);if(key==='storeOpen'||key==='store')$('stock').checked=key==='storeOpen';setView(routes[key]||(Object.hasOwn(views,key)?key:'overview'),false)};
+ openView();window.addEventListener('hashchange',openView);panelStudy();artworkStudio();initLedPreview();power=1;setPower(true);applyPower();requestAnimationFrame(frame);
  window.__bigSwitch={ready:true,renderer,scene,camera,controls,world,displayPanels,fascias,stockDoor,desk,host,setPower,setView,setFinish,jump:v=>{power=target=clamp(v);$('power').setAttribute('aria-pressed',String(v>.5));$('power').textContent=v>.5?'Switch off':'Switch on';applyPower();controls.update();renderer.render(scene,camera)},state:()=>({power,target,ratio,finish:$('finish').value,view:$('viewsel').value,ring:canopy.visible,render:renderer.info.render,memory:renderer.info.memory})};
  }catch(e){$('msg').hidden=false;$('msg').textContent='The 3D model could not start in this browser.';console.error(e);window.__bigSwitch={ready:false,error:String(e&&e.stack||e)}}
 }
