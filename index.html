@@ -156,6 +156,30 @@ body.catalogueMode #stage{min-height:90px}
 }
 @media(max-width:390px){#wallNav strong{font-size:11px}#wallNav label{font-size:10px}#wallNav #modelList{max-width:122px}#wallNav #frontPosts{max-width:100px}}
 </style>
+<style>
+#cityBar{display:none}
+body.cityTour :is(#wallNav,#wallFoot){display:none!important}
+body.cityTour #cityBar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 16px;flex-wrap:wrap}
+#cityBar div{display:flex;gap:5px;flex-wrap:wrap}
+#cityBar button{font-size:13px;font-weight:600;border:1px solid #cfc5bc;border-radius:7px;background:#fff;padding:9px 12px;color:#30251e}
+#cityBar button[aria-pressed=true]{background:#a61024;color:white;border-color:#a61024}
+#cityBar button:hover{border-color:#b10924}
+#cityBar strong{font-weight:650}
+#cityBar small{color:#796f67;font-weight:500}
+@media(max-width:1150px){
+body.cityTour #cityBar{padding:7px 9px;gap:7px}
+#cityBar div{order:3;width:100%;display:grid;grid-template-columns:repeat(4,1fr)}
+#cityBar button{padding:8px 4px;font-size:11px}
+#cityBar strong{font-size:12px}
+#cityBar small{display:none}}
+@media(max-width:510px){#cityBar div{grid-template-columns:repeat(2,1fr)}}
+</style>
+<nav id="cityBar" aria-label="Kolkata skyline">
+<button id="cityDone">‹ Back to stall</button>
+<strong>Kolkata skyline <small>· 18 boards</small></strong>
+<div><button data-river="allEight">Switches · 8</button><button data-river="cityService">MCB &amp; PVC · 2</button><button data-river="cityFans">Fans · 4</button><button data-river="cityLighting">Lighting · 4</button></div>
+<button id="cityToggle" aria-pressed="true">Skyline on</button>
+</nav>
 <nav id="wallNav">
 <button id="leaveWall">‹ Back to stall</button>
 <div class="modelSwitch"><button id="prevModel" aria-label="Previous range">‹</button><select id="modelList" aria-label="Range"></select><button id="nextModel" aria-label="Next range">›</button><button id="resetWall">Full grid</button></div>
@@ -1821,8 +1845,8 @@ const views={
  reverse:{c:[-1.80,1.71,3.54],t:[1.43,1.56,-2.14],fov:58},
  collection:{c:[6.16,2.97,1.07],t:[-2.8,1.40,.88],fov:35,ring:false},
  try:{c:[1.62,1.67,-.02],t:[-2.8,1.55,-.02],fov:42},
- lights:{c:[.071,1.72,-.3],t:[.59,1.49,-4.78],fov:44},
- fans:{c:[-1.10,1.64,-2.78],t:[2.8,1.58,-2.93],fov:50},
+ lights:{c:[-.91,1.55,-2.94],t:[2.716,1.55,-2.94],fov:43},
+ fans:{c:[.58,1.55,-1.10],t:[.58,1.55,-4.715],fov:43},
  service:{c:[.61,1.62,-1.79],t:[-2.81,1.43,-2.46],fov:55},
  storeFront:{c:[-.25,1.64,.95],t:[-1.68,1.53,-3.35],fov:43},
  store:{c:[-1.93,1.61,.64],t:[-2.14,1.53,-3.32],fov:45},
@@ -2075,6 +2099,8 @@ function bindGroupControls(){
  backlight.onclick=()=>{const on=backlight.getAttribute('aria-pressed')!=='true';if(on&&!target)setPower(true);lightSwitch(on)}
 }
 
+const skylineLayouts=[];
+let cityActive=true;
 function library(b,start){
  const matt=phys(0x0a0a0b,{roughness:.82,clearcoat:0,specularIntensity:.23});
  matt.name='Fixed black arch frame';
@@ -2097,6 +2123,12 @@ function library(b,start){
    keys.push(rim(p,x,.682,.174,.05,lightEdge,.005))
   }
   if(fan){
+   const finishes=[altLabel,...labels];
+   const swatches=p.children.slice(p.children.indexOf(trim));
+   skylineLayouts.push(on=>{
+    for(const o of finishes){o.position.y=on?.279:.408;o.renderOrder=on?11:0;if(on)o.material.color.setHex(0xffdfa0)}
+    for(const o of swatches)o.position.y=on?.807:.682
+   });
    for(let j=0;j<2;j++){
     const n=k*2+j;const y=j?1.004:1.73;
     tag(p,bladeNames[n],0,y+.523,.151,.51);
@@ -2119,8 +2151,8 @@ function library(b,start){
   const custom=n===4&&stoneIsCustom;altLabel.visible=custom;
   const tint=stone[k].color;
   const inkColour=(.2126*tint.r+.7152*tint.g+.0722*tint.b)>.52?0x171c23:0xffffff;
-  altLabel.material.color.setHex(inkColour);
-  labels.forEach((l,j)=>{l.visible=n===j&&!custom;l.material.color.setHex(n===4?0x171c23:n===1?0x34201b:0xffffff);keys[j].visible=n===j});headline.material.color.setHex(n===4?inkColour:n===1?0x34201b:0xffffff)})
+  altLabel.material.color.setHex(fan&&cityActive?0xffdfa0:inkColour);
+  labels.forEach((l,j)=>{l.visible=n===j&&!custom;l.material.color.setHex(fan&&cityActive?0xffdfa0:n===4?0x171c23:n===1?0x34201b:0xffffff);keys[j].visible=n===j});headline.material.color.setHex(n===4?inkColour:n===1?0x34201b:0xffffff)})
  }
 }
 function special(base,start){library(base,start)}
@@ -2152,7 +2184,7 @@ function colourBay(key,hex){
    surface.color.copy(c).multiplyScalar(2.92);
    if(hex==='#989da2')surface.color.setHex(0xffffff);
    title.material.color.setHex(light>.20?0x161719:0xffffff);
-   code.material.color.copy(title.material.color)
+   if(cityActive)code.material.color.setHex(0xffdfa0);else code.material.color.copy(title.material.color)
  }
 }
 function categoryControls(){
@@ -2190,6 +2222,10 @@ function categoryBacking(module,n){
  const code=textAt(module,ids[n],0,.325,.13,.23,.06,0x171c23);
  tag(module,names[n],0,2.205,.154,.595);
  categorySkins[key].push({surface:mat,title:heading,code,skin,module});
+ skylineLayouts.push(on=>{
+   code.position.y=on?.279:.325;code.renderOrder=on?11:0;
+   if(on)code.material.color.setHex(0xffdfa0);else code.material.color.copy(heading.material.color)
+ });
  const face=groupAt(module,0,1.36,.12);
  return face
 }
@@ -2222,7 +2258,11 @@ function buildPanel(parent,n,x,z,ry){
  const lightColors=[0xffdb9b,0xfff0cc,0xf5faff,0xddeeff];
  for(let r=0;r<4;r++){
   const band=new THREE.Group();band.position.set(0,.597-r*.45,.038);face.add(band);
-  if(r<3)box(.581,.005,.006,satin,0,-.219,0,band);
+  const divider=r<3?box(.581,.005,.006,satin,0,-.219,0,band):null;
+  skylineLayouts.push(on=>{
+   band.position.y=on?.603-r*.339:.597-r*.45;
+   if(divider)divider.position.y=on?-.17:-.219
+  });
   if(n<8){
    const pal=n<4?NORAH:TRY;
    const tone=Array.from({length:4},(_,i)=>pal[(n%4*6+r*(n===6||n===7?3:2)+i)%pal.length]);
@@ -3162,7 +3202,7 @@ function setPower(on){target=on?1:0;$('power').setAttribute('aria-pressed',Strin
 let seatVisibility;
 function setView(id,animate=true){
  if(seatVisibility){for(const [obj,on] of seatVisibility)obj.visible=on;seatVisibility=null}
- if(['allEight','norahFull','tryFull'].includes(id)){
+ if(['allEight','norahFull','tryFull','cityLighting','cityFans','cityService'].includes(id)){
   seatVisibility=[sectional,duo,pair,single,people,desk].map(o=>[o,o.visible]);
   for(const [obj] of seatVisibility)obj.visible=false;
  }const v=views[id]||views.overview;$('viewsel').value=views[id]?id:'overview';tween=null;$('rotate').checked=false;
@@ -3174,7 +3214,7 @@ function setView(id,animate=true){
  say('View: '+$('viewsel').selectedOptions[0].textContent)}
 let baseFov=40;
 function resize(){const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;const margin=sizes.checked?(['overview','front','east','west','rear','collection','layout','top','crown','desk','switches','try','fans','lights','service','garden','store','stockTop','storeFront'].includes($('viewsel').value)?(w<650?1.23:1.15):1):1;
- camera.fov=2*Math.atan(margin*Math.tan(baseFov*Math.PI/360)*Math.max(1,document.body.classList.contains('artOpen')?.35/camera.aspect:({modelDetail:.56,plateDetail:1.18,allEight:2.24,norahFull:1.1,tryFull:1.1,garden:1.48,try:1.45,fans:1.39,collection:1.69,fasciaFront:1.75,fasciaCorner:1.52,court:1.53,top:.63,roofPlan:.63,roofInside:.8,crown:1.16,layout:1.12,front:1.42,west:1.63,east:1.63,rear:1.42,cutaway:1.48,inside:.96,switches:1.66,lights:1.58,service:.88,meeting:.88,store:.85,both:1.54,room:1.04,arrival:1.34,hero:1.04,deskTop:1.03,entry:1.58}[$("viewsel").value]||1.32)/camera.aspect))*180/Math.PI;camera.updateProjectionMatrix()}
+ camera.fov=2*Math.atan(margin*Math.tan(baseFov*Math.PI/360)*Math.max(1,document.body.classList.contains('artOpen')?.35/camera.aspect:({modelDetail:.56,plateDetail:1.18,cityService:.62,cityLighting:1.17,cityFans:1.17,allEight:2.24,norahFull:1.1,tryFull:1.1,garden:1.48,try:1.45,fans:1.39,collection:1.69,fasciaFront:1.75,fasciaCorner:1.52,court:1.53,top:.63,roofPlan:.63,roofInside:.8,crown:1.16,layout:1.12,front:1.42,west:1.63,east:1.63,rear:1.42,cutaway:1.48,inside:.96,switches:1.66,lights:1.58,service:.88,meeting:.88,store:.85,both:1.54,room:1.04,arrival:1.34,hero:1.04,deskTop:1.03,entry:1.58}[$("viewsel").value]||1.32)/camera.aspect))*180/Math.PI;camera.updateProjectionMatrix()}
 function frame(now){
  requestAnimationFrame(frame);const raw=now-last;if(raw<30&&!tween)return;const dt=Math.min(.05,raw/1000||.016);last=now;
  if(raw<250&&document.visibilityState==='visible'){slowT+=raw;if(++slowN>=30){if(slowT/slowN>42&&ratio>1){ratio=Math.max(1,ratio-.25);renderer.setPixelRatio(ratio);resize()}slowT=slowN=0}}
@@ -3508,9 +3548,9 @@ let syncBoardVisibility=()=>{};
 const isCatalogue=()=>document.body.classList.contains('catalogueMode');
 // One hand-drawn Hooghly panorama in millimetres. Each crop respects the two bay origins.
 function cityPrint(parent,index){
- const art=document.createElement('canvas');art.width=999;art.height=1620;
+ const art=document.createElement('canvas');art.width=999;art.height=index<8?1620:900;
  const ctx=art.getContext('2d'),left=index*762+(index>=4?136:0);
- ctx.scale(1.5,1.5);ctx.translate(-left,0);ctx.lineJoin='round';ctx.lineCap='round';
+ ctx.scale(1.5,1.5);ctx.translate(-left,index<8?0:-480);ctx.lineJoin='round';ctx.lineCap='round';
  const ink='#292930',shadow='#191b23',mid='#49474a',copper='#bf925d',gold='#ffdb98',light='#fff0c6',red='#bd142e';
  const box=(x,y,w,h,c=ink)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)};
  function path(d,fill,stroke,width=4){
@@ -3531,6 +3571,7 @@ function cityPrint(parent,index){
   dot(x,y,r,gradient(y-r,y+r,[[0,red],[1,'#dd6040']]));
   ctx.strokeStyle=gold;ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,r+19,0,Math.PI*2);ctx.stroke()
  }
+ if(index<8){
  sun(1095,488,183);
  for(const [x,y,s] of [[1230,237,1],[1305,199,.65],[1330,258,.48],[3768,369,.7],[3704,317,.5],[5697,387,.7],[5760,345,.5]])
   saveAt(x,y,s,()=>path('M-44 -16 Q-10 -16 0 2 Q15 -21 48 -12 Q19 -9 0 13 Q-12 -5 -44 -16',ink));
@@ -3661,8 +3702,143 @@ function cityPrint(parent,index){
    box(-149,6,296,4,copper)
   })
  }
+ }else{
+ // The 10 shallower bases have the same waterline as the eight switch panels.
+ // Walk from protection to LED to fan panels. Leave the central 55 mm at the foot for codes.
+ const bay=index>=16?0:index>=12?1:2;
+ const n=index>=16?index-16:index>=12?index-12:index-8;
+ const L=n*762,cx=333+L;
+ ctx.translate(left-L,0);
+ seed=793+bay*129;
+ function pavilion(x,w,base,ht,columns){
+  const top=base-ht;
+  box(x-w/2,top,w,ht,ink);
+  for(let a=0;a<columns;a++){
+   const pitch=w/columns,xx=x-w/2+(a+.5)*pitch;
+   ctx.fillStyle=gold;ctx.beginPath();ctx.arc(xx,top+ht*.36,pitch*.29,Math.PI,2*Math.PI);
+   ctx.lineTo(xx+pitch*.29,base-15);ctx.lineTo(xx-pitch*.29,base-15);ctx.fill();
+   box(xx-2,top+ht*.33,4,ht*.67,mid)
+  }
+  box(x-w/2-5,top-8,w+10,9,shadow);
+  box(x-w/2-5,top-9,w+10,3,light);box(x-w/2,base-9,w,4,copper)
+ }
+ function domeHouse(x,y,k){
+  saveAt(x,y,k,()=>{
+   pavilion(0,456,0,103,11);pavilion(0,143,0,134,4);
+   path('M-93 -135L0 -178L93 -135Z',shadow,gold,4);dot(0,-153,9,copper);
+   box(-56,-192,112,28,ink);
+   path('M-69 -191 Q-68 -255 0 -273 Q68 -255 69 -191Z',ink,gold,4);
+   for(let j=-2;j<=2;j++)path('M0 -267 Q'+(21*j)+' -245 '+(18*j)+' -190',null,copper,3);
+   line(0,-268,0,-298,shadow,5);dot(0,-296,5,light)
+  })
+ }
+ function clock(x,y,k){
+  saveAt(x,y,k,()=>{
+   box(-54,-155,108,155,ink);box(-64,-162,128,10,gold);
+   for(let t=-2;t<=2;t++)box(t*19-4,-128,8,110,copper);
+   box(-49,-245,98,82,shadow);dot(0,-203,30,gold);
+   line(0,-203,-16,-214,shadow,6);line(0,-203,8,-224,shadow,5);
+   path('M-67 -246L-26 -283L0 -331L26 -283L67 -246Z',ink,gold,4);
+   line(0,-324,0,-355,ink,5)
+  })
+ }
+ function jetty(x,y,k){
+  saveAt(x,y,k,()=>{
+   path('M-231 -152L-130 -202H127L231 -152Z',shadow,gold,5);
+   box(-234,-152,468,26,ink);
+   for(let j=-4;j<=4;j++){
+    box(49*j-13,-126,26,115,ink);box(j*49-11,-126,5,115,gold);box(j*49-19,-129,38,10,copper)
+   }
+   for(let j=0;j<3;j++)box(-231-12*j,-26+j*11,462+24*j,10,shadow)
+  })
+ }
+ function tram(x,y,k){
+  saveAt(x,y,k,()=>{
+   line(-356,-145,372,-145,ink,4);line(0,-145,-67,-86,ink,6);
+   for(let a=-2;a<=2;a++)dot(a*70,0,14,shadow);
+   path('M-204 0V-65Q-203 -88 -165 -88H161Q197 -88 204 -65V0Z','#a42830',shadow,6);
+   box(-207,-31,414,6,gold);for(let j=-5;j<=5;j++)box(j*36-13,-70,25,34,gold);
+   for(let a of [-1,1]){box(a*110-17,-70,34,70,ink);box(a*110-12,-65,24,58,copper)}
+  })
+ }
+ function steamer(x,y,k){
+  saveAt(x,y,k,()=>{
+   path('M-148 -43L146 -43L108 0H-112Z',shadow,gold,4);
+   box(-109,-83,210,41,ink);box(-112,-89,220,8,gold);
+   box(-41,-117,78,29,shadow);line(0,-117,0,-151,gold,4);path('M0 -150L45 -141L0 -134Z',red);
+   for(let i=-5;i<=4;i++)box(i*20,-76,13,25,light);
+   box(-149,6,296,4,copper)
+  })
+ }
+ ctx.save();
+ const vertical=[.94,.94,.82][bay];
+ ctx.translate(0,818*(1-vertical));ctx.scale(1,vertical);
+ const sx=[1205,1135,1890][bay];
+ sun(sx,681,bay===2?78:98);
+ for(let x=-24;x<3150;){
+  const w=24+65*rnd(),y=686-68*rnd();
+  ctx.globalAlpha=.39;box(x,y,w,822-y,mid);box(x+7,y-12,w*.39,12,mid);
+  for(let yy=y+12;yy<793;yy+=20)for(let xx=7;xx<w-7;xx+=14)if(rnd()<.31)box(x+xx,yy,6,8,gold);
+  x+=w+5
+ }
+ ctx.globalAlpha=1;
+ for(let x=-10;x<3180;x+=14)dot(x,766-rnd()*24,18+rnd()*30,mid);
+ box(-20,758,3200,61,mid);
+ if(bay===0){
+  // Riverside colonnade, trees and tram.
+  jetty(322,811,.85);tram(1076,788,1);
+  for(let x=622;x<1600;x+=370){line(x,628,x,814,ink,6);line(x,643,x+370,643,ink,3)}
+  box(612,800,920,11,shadow)
+ }else if(bay===1){
+  // A clock tower above the arcades and a pair of cantilevers looking downstream.
+  pavilion(338,631,815,86,16);clock(340,813,.79);
+  for(const flip of [1,-1]){
+   ctx.save();if(flip<0){ctx.translate(2952,0);ctx.scale(-1,1)}
+   const xs=[555,754,846,1132,1284,1476],ys=[731,643,566,673,698,699];
+   for(let i=1;i<xs.length;i++){
+    const a=xs[i-1],b=xs[i],h=ys[i-1],H=ys[i],steps=Math.round((b-a)/55);
+    for(let j=0;j<steps;j++){
+     const x=mix(a,b,j/steps),y=mix(h,H,j/steps),X=x+(b-a)/steps;
+     line(x,y,x,748,shadow,6);line(x,y,X,748,ink,6);line(x,748,X,mix(h,H,(j+1)/steps),ink,5)
+    }
+    line(a,h,b,H,shadow,13);line(a,h-5,b,H-5,gold,3)
+   }
+   box(831,563,30,248,shadow);box(812,778,68,40,ink);box(834,570,4,233,copper);
+   ctx.restore()
+  }
+  box(547,745,1918,18,shadow);box(547,741,1918,5,gold);domeHouse(2631,818,.91);
+ }else{
+  domeHouse(337,812,.86);
+  for(let j=0;j<6;j++){
+   const x=781+105*j,y=[645,612,551,587,661,689][j];box(x,y,90,818-y,ink);box(x+11,y-10,68,11,ink);box(x+4,y+2,4,803-y,copper);
+   for(let h=y+15;h<800;h+=16)for(let a=0;a<4;a++)box(x+15+a*18,h,10,5,rnd()>.69?gold:mid)
+  }
+  for(const x of [1665,2392]){
+   for(let j=0;j<8;j++)for(const dir of [1,-1]){
+    const X=x+dir*(353-j*39);line(x,551+j*19,X,759,ink,5);line(x,551+j*19,X,759,copper,2)
+   }
+   box(x-11,545,22,274,shadow);box(x-11,545,4,269,gold);dot(x,541,5,red)
+  }
+  box(1284,754,1560,17,shadow);box(1284,752,1560,5,gold);jetty(2707,812,.75)
+ }
+ ctx.restore();
+ box(0,811,3180,269,gradient(811,1080,[[0,'#373339'],[1,'#161820']]));
+ box(0,810,3180,8,shadow);box(0,819,3180,4,gold);
+ for(let i=0;i<280;i++){
+  const y=832+203*rnd();ctx.globalAlpha=.12+rnd()*.45;
+  box(3160*rnd(),y,13+rnd()*73,1+rnd()*3,rnd()>.6?copper:'#818186')
+ }
+ for(const x of [290,860,1620,2604,sx]){
+  for(let i=0;i<40;i++){const f=rnd();ctx.globalAlpha=.15+.79*(1-f);box(x+(rnd()-.5)*168-21,829+f*163,7+rnd()*47,2+rnd()*5,x===sx?'#fa503a':gold)}
+ }
+ ctx.globalAlpha=1;
+ if((bay+n)%2===1)steamer(cx+124,952,.76);
+ box(L,1003,666,77,'#1a1b23');
+ line(cx-269,1040,cx-201,1040,copper,3);line(cx+201,1040,cx+269,1040,copper,3);
+
+ }
  const map=new THREE.CanvasTexture(art);map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=8;
- const print=mesh(new THREE.PlaneGeometry(.666,1.08),new THREE.MeshBasicMaterial({map,transparent:true,toneMapped:false,depthWrite:false}),0,.779,.119,parent);
+ const print=mesh(new THREE.PlaneGeometry(.666,index<8?1.08:.60),new THREE.MeshBasicMaterial({map,transparent:true,toneMapped:false,depthWrite:false}),0,index<8?.779:.539,.119,parent);
  print.name='Kolkata riverfront '+(index+1);print.renderOrder=8;print.raycast=()=>{};
  return print
 }
@@ -3770,6 +3946,16 @@ function panelStudy(){
   return ref
  }
  const lower=$('lower');
+ const continuations=ids.slice(8).map((id,i)=>cityPrint(displayPanels.find(p=>p.userData.panel===id),i+8));
+ function setCity(on){
+  cityActive=on;
+  for(const print of continuations)print.visible=on;
+  for(const update of skylineLayouts)update(on);
+  applyDemo();
+  $('cityToggle').textContent=on?'Skyline on':'Skyline off';
+  $('cityToggle').setAttribute('aria-pressed',String(on));
+ }
+ setCity(true);
  const black=dark,champ=metal,oak=phys(0x865638),stoneWhite=phys(0xe8dfcb),softLight=lightEdge,base=phys(0x302824);
   function ribs(g,bottom,top,colour=oak){
   const h=top-bottom,y=(bottom+top)/2;
@@ -3858,7 +4044,7 @@ function panelStudy(){
  }
 
  function showLower(){
-  const cityOn=lower.value==='skyline';
+  const cityOn=lower.value==='skyline';setCity(cityOn);
   $('citySwitch').setAttribute('aria-pressed',String(cityOn));
   $('citySwitch').textContent=cityOn?'Skyline on':'Skyline off';
   for(const [i,b] of boardList.entries()){
@@ -3871,21 +4057,41 @@ function panelStudy(){
     if(b[key])b[key].visible=lower.value===key
    }
   }
-  if(isCatalogue()&&!['allEight','norahFull','tryFull'].includes(layout.value))cameraView(focus<4?'norahFull':'tryFull')
+  if(isCatalogue()&&!isCityTour()&&!['allEight','norahFull','tryFull'].includes(layout.value))cameraView(focus<4?'norahFull':'tryFull')
  }
  lower.onchange=showLower;
  $('citySwitch').onclick=()=>{lower.value=lower.value==='skyline'?'plain':'skyline';showLower()};
- $('cityView').onclick=()=>{if(enterCatalogue()){select(boardList[focus].rows[0],false);cameraView('allEight')}};
+ const isCityTour=()=>document.body.classList.contains('cityTour');
+ function visit(key){
+  for(const el of document.querySelectorAll('[data-river]'))el.setAttribute('aria-pressed',String(el.dataset.river===key));
+  setView(key,false);resize();
+ }
+ for(const el of document.querySelectorAll('[data-river]'))el.onclick=()=>visit(el.dataset.river);
+ $('cityToggle').onclick=()=>$('citySwitch').click();
+ $('cityDone').onclick=()=>leaveCatalogue();
+ $('cityView').onclick=()=>{
+  if(enterCatalogue()){
+   document.body.classList.add('cityTour');
+   if(lower.value!=='skyline'){lower.value='skyline';showLower()}
+   visit('allEight')
+  }
+ };
  const angles=['switches','try','allEight','court','overview','front','roofPlan','roofInside','crown'];
  Object.assign(views,{
   norahFull:{c:[1.36,1.54,3.16],t:[-2.718,1.54,3.16],fov:41},
   tryFull:{c:[1.36,1.54,-.024],t:[-2.718,1.54,-.024],fov:41},
   switches:{c:[1.0,1.93,3.16],t:[-2.718,1.95,3.16],fov:29},
   try:{c:[1.27,1.83,-.024],t:[-2.718,1.83,-.024],fov:32},
+  cityFans:{c:[.58,1.55,-1.10],t:[.58,1.55,-4.715],fov:41},
+  cityLighting:{c:[-.91,1.55,-2.94],t:[2.716,1.55,-2.94],fov:41},
+  cityService:{c:[.51,1.55,-2.444],t:[-2.716,1.55,-2.444],fov:46},
   allEight:{c:[5.73,1.55,1.568],t:[-2.715,1.55,1.568],fov:19.2,ring:false}
  });
  for(const id of ['allEight','modelDetail','plateDetail','norahFull','tryFull']){
    const o=new Option($('wallView').querySelector('[value="'+id+'"]').textContent,id);o.hidden=true;$('viewsel').append(o)
+ }
+ for(const key of ['cityLighting','cityFans','cityService']){
+  const opt=new Option(key,key);opt.hidden=true;$('viewsel').append(opt)
  }
  const tags=[];
  let selectedPlate,focus=0;
@@ -3957,7 +4163,7 @@ function panelStudy(){
  let previous=null;
  function enterCatalogue(){
   if(!isCatalogue()){
-   if(!$('studio').hidden)return false;
+   if(!$('studio').hidden||isCityTour())return false;
    if(!$('plan').hidden)$('showplan').click();
    if(!$('rulers').hidden)$('measure').click();
    previous={view:$('viewsel').value,sizes:sizes.checked,auto:$('rotate').checked,
@@ -3970,7 +4176,7 @@ function panelStudy(){
  function leaveCatalogue(){
   if(!isCatalogue())return;
   if(location.hash==='#skyline')history.replaceState(null,'',location.href.split('#')[0]);
-  document.body.classList.remove('catalogueMode');
+  document.body.classList.remove('catalogueMode','cityTour');
   syncBoardVisibility();
   setView(previous.view,false);
   canopy.visible=$('canopy').checked=previous.ring;
