@@ -261,7 +261,7 @@ header button{margin-left:auto;font-size:13px;font-weight:600;color:var(--red)}
   <label class="primary" id="contourControl">Finish <select aria-label="Contour finish" id="contourFinish"><option value="sweep">Red sweep</option><option value="black">Black sweep · red logo field</option><option value="satin">Satin graphite</option><option value="blend">Red gradient</option><option value="graphite">Graphite + red</option><option value="original">Original red</option></select></label>
   <button type="button" id="power"  aria-pressed="false">Switch on</button>
   <label class="primary">Seating <select id="seating"><option value="sectional">L sofa + table for 3</option><option value="duo">2 sofas + table for 3</option><option value="pair">2 tables · 6 chairs</option><option value="single">1 table · 4 chairs</option><option value="empty">Clear centre</option></select></label>
-  <label>View <select id="viewsel"><option value="garden">Sculpted supports</option><option value="overview" selected>Overview</option><option value="fasciaCorner">Fascia · corner</option><option value="fasciaFront">Fascia · front</option><option value="front">Front</option><option value="court">Walk in</option><option value="approach">Open side</option><option value="layout">Roof off · layout</option><option value="top">Top plan</option><option value="entry">Entrance</option><option value="lounge">Seating</option><option value="desk">Reception</option><option value="reverse">Inside · right wall</option><option value="collection">Full left wall</option><option value="switches">Norah switches</option><option value="try">TRY switches</option><option value="service">MCB, DB and PVC</option><option value="lights">LED lighting</option><option value="fans">Fans</option><option value="storeFront">Store from lounge</option><option value="store">Store entrance</option><option value="stockTop">Store plan</option><option value="screen">Right wall screen</option><option value="east">Right elevation</option><option value="west">Left graphics</option><option value="rear">Rear graphics</option><option value="crown">Rotor canopy</option></select></label>
+  <label>View <select id="viewsel"><option value="garden">Sculpted supports</option><option value="overview" selected>Overview</option><option value="fasciaCorner">Fascia · corner</option><option value="fasciaFront">Fascia · front</option><option value="front">Front</option><option value="court">Walk in</option><option value="approach">Open side</option><option value="layout">Roof off · layout</option><option value="top">Top plan</option><option value="entry">Entrance</option><option value="lounge">Seating</option><option value="desk">Reception</option><option value="reverse">Inside · right wall</option><option value="collection">Full left wall</option><option value="switches">Norah switches</option><option value="try">TRY switches</option><option value="service">MCB, DB and PVC</option><option value="lights">LED lighting</option><option value="fans">Fans</option><option value="storeFront">Store from lounge</option><option value="store">Store entrance</option><option value="stockTop">Store plan</option><option value="screen">Right wall screen</option><option value="east">Right elevation</option><option value="west">Left graphics</option><option value="rear">Rear graphics</option><option value="crown">Rotor canopy</option><option value="roofPlan">Roof from above</option><option value="roofInside">Roof from inside</option></select></label>
   
   <label>Light trim <select id="finish"><option value="white">Glacier white</option><option value="red">Pritam red</option><option value="black" selected>Black</option></select></label>
   <label><input type="checkbox" id="canopy" checked> Rotor canopy</label>
@@ -1772,7 +1772,9 @@ const views={
  stockTop:{c:[-2.10,5.61,-4.086],t:[-2.1,0,-4.122],ring:false,cut:true,fov:41},
  lounge:{c:[2.44,2.55,4.67],t:[-.20,.64,1.51],fov:60},
  desk:{c:[4.55,2.02,6.92],t:[2.28,.84,4.32],fov:42},
- crown:{c:[7.86,10.18,10.44],t:[0,2.67,0],fov:40}
+ crown:{c:[8.37,12.32,10.94],t:[0,2.33,.28],fov:43,ring:true},
+ roofPlan:{c:[0,16,.001],t:[0,3.5,0],fov:47,ring:true},
+ roofInside:{c:[0,1.54,2.85],t:[0,3.62,1.25],fov:93,ring:true}
 };
 const focuses=[
  {c:[1.42,1.61,3.16],t:[-2.62,1.53,3.16],fov:41},
@@ -2455,7 +2457,7 @@ function galleries(){
  return;
 }
 function ring(){
- canopy=new THREE.Group();canopy.name='Rotor • swept oak and lacquer';add(canopy);
+ canopy=new THREE.Group();canopy.name='Rotor • graphite and pearl grey';add(canopy);
  const W=5.76,D=9.72,y0=3.14,PI=Math.PI,tau=2*PI,oak=phys(0xc38b58,{roughness:.46}),bronze=phys(0x82523a),warm=glow(0xffdda5,.15,1,.34);
  fx.push(()=>{M.ring.emissive.setHex(0xb4001b);M.ring.emissiveIntensity=.225*st(.3)});
  // The continuous fascia follows a rounded rectangle and rises above each logo.
@@ -2752,34 +2754,65 @@ function ring(){
  const requested=new URLSearchParams(location.search).get('finish');
  if(['black','sweep','satin','graphite','original','blend'].includes(requested))pick.value=requested;
  pick.onchange();
- // Four swept arrays terminate on the perimeter with staggered blade tips.
- for(const s of [-1,1])for(const e of [-1,1]){
-  for(let i=0;i<18;i++){
-   const u=i/17,theta=.19+u*1.20,pts=[];
-   let x3=2.69,z3=1+u*5.11;
-   if(z3>4.04){const dist=z3-4.04,a=Math.min(PI/2,dist/.63);x3=X+.63*Math.cos(a)-Math.max(0,dist-.63*PI/2);z3=4.04+.63*Math.sin(a)}
-   const end=profile(z3>=4.66?.5+x3/(2*X):x3>=2.685?2+(Z-z3)/(2*Z):1);
-   for(let j=0;j<=34;j++){
-    const t=j/34,b=1-t,bez=(a,c,d,f)=>b*b*b*a+3*b*b*t*c+3*b*t*t*d+t*t*t*f;
-    const x=bez(.924*Math.cos(theta),1.69-.54*u,2.27-.57*u,x3);
-    const z=bez(.924*Math.sin(theta),.28+2.58*u,.68+3.32*u,z3);
-    pts.push(V(s*x,3.524+(Math.min(3.675,end.hi-.095)-3.524)*t+(.055+.038*u)*Math.sin(PI*t),e*z))
+ // Swept blades run between the low fan hub and the inside of the contour.
+ const wings=groupAt(canopy);wings.name='Rotor · graphite, pearl grey and red';
+ const slate=phys(0x414247,{roughness:.43,clearcoat:.18,side:THREE.DoubleSide});
+ const pearl=phys(0xc3c4c9,{roughness:.39,clearcoat:.24,side:THREE.DoubleSide});
+ const line=glow(0xffedd5,.2,1.25,.18);
+ const rubyEdge=phys(0xba001c,{roughness:.37,clearcoat:.3,side:THREE.DoubleSide});
+ fx.push(()=>{rubyEdge.emissive.setHex(0xa40017);rubyEdge.emissiveIntensity=.16*st(.26)});
+ function vertexAt(k,t,u,y){
+  const s=k*PI/2,delta=Math.atan((2*u-1)*(k%2?.784:.722));
+  const turn=mix(-1.31+u*1.184,delta,1-(1-t)**1.65)+s;
+  const reach=1/Math.cos(delta),ax=mix(.902,2.691*reach,t),az=mix(.902,4.665*reach,t);
+  const ht=3.507+.091*t+(.093+.064*u)*Math.sin(t*PI);
+  return [ax*Math.sin(turn),ht+y,az*Math.cos(turn)]
+ }
+ function wing(k,a,b,m,thickness){
+  const v=[],ix=[];
+  const edge=(i,j)=>vertexAt(k,i/64,mix(a,b,j/9),thickness*.5);
+  for(let i=0;i<=64;i++){
+   for(let j=0;j<=9;j++){
+    const pt=edge(i,j);v.push(...pt,pt[0],pt[1]-thickness,pt[2]);
+    const l=(i*10+j)*2;
+    if(i&&j)ix.push(l-22,l-2,l,l-22,l,l-20,l-21,l+1,l-1,l-21,l-19,l+1);
+    if(i&&(j===0||j===9))ix.push(l-20,l-19,l,l,l-19,l+1);
+    if(j&&(i===0||i===64))ix.push(l-2,l-1,l,l,l-1,l+1)
    }
-   mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),34,i===0||i===17?.048:.031,8),i===0||i===17?M.red:i===2||i===15?warm:oak,0,0,0,canopy)
+  }
+  const geom=new THREE.BufferGeometry();
+  geom.setAttribute('position',new THREE.Float32BufferAttribute(v,3));geom.setIndex(ix);
+  geom.computeVertexNormals();mesh(geom,m,0,0,0,wings)
+ }
+ function inlay(k,u,y,mat,r){
+  const points=Array.from({length:65},(_,i)=>V(...vertexAt(k,i/64,u,y)));
+  mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),70,r,8,false),mat,0,0,0,wings)
+ }
+ for(let k=0;k<4;k++){
+  wing(k,.00,.134,rubyEdge,.074);
+  wing(k,.181,.567,slate,.079);
+  wing(k,.623,.83,pearl,.067);
+  wing(k,.896,.982,slate,.064);
+  for(const sign of [-1,1]){
+   inlay(k,.22,sign*.040,line,.012);
+   inlay(k,.934,sign*.033,line,.009);
   }
  }
- // Recessed flat support for the existing ceiling fan, lights and oak ribs.
+ // Recessed cap and trim stay below the lowest part of the red fascia.
  const centre=cyl(1,.92,.18,carbon,0,3.51,0,canopy,96);
  centre.name='Flush fan support';
- // Cross rails tie the perimeter to the support.
- for(const z of [-.76,.76])box(5.48,.082,.102,bronze,0,3.57,z,canopy);
+ cyl(.89,.89,.009,slate,0,3.603,0,wings,112);
+ for(const [r,y,m,w] of [[.933,3.605,rubyEdge,.043],[.813,3.611,line,.014]]){
+  const trim=mesh(new THREE.TorusGeometry(r,w,10,128),m,0,y,0,wings);trim.rotation.x=PI/2
+ }
+ for(const z of [-.76,.76])box(5.48,.082,.102,carbon,0,3.57,z,canopy);
  for(const [x,z] of [[-2.78,3.78],[-2.78,-2.08],[2.78,-1.52],[2.78,-3.72],[0,-4.74]]){
   box(.128,.61,.162,M.red,x*.979,3.25,z,canopy);
  }
- for(const [r,y,m] of [[.875,3.406,warm],[.79,3.385,oak],[.682,3.371,warm]]){
+ for(const [r,y,m] of [[.875,3.406,warm],[.79,3.385,rubyEdge],[.682,3.371,warm]]){
   mesh(new THREE.TorusGeometry(r,.025,8,80),m,0,y,0,canopy).rotation.x=Math.PI/2
  }
- const g=new THREE.Group();g.position.set(0,3.106,0);canopy.add(g);cyl(.017,.017,.34,bronze,0,.17,0,g);
+ const g=new THREE.Group();g.position.set(0,3.106,0);canopy.add(g);cyl(.017,.017,.34,carbon,0,.17,0,g);
  const spinning=rotor(.93,M.white);g.add(spinning);spin.push({o:spinning,max:5.6,delay:.45})
 }
 function figure(x,z,rot,pose,y=F){
@@ -3073,12 +3106,12 @@ function setView(id,animate=true){const v=views[id]||views.overview;$('viewsel')
  
  meetingRoof.visible=!v.cut;backSkin.visible=!v.back;$('cut').checked=!!v.cut;
  if(v.ring!==undefined){canopy.visible=v.ring;$('canopy').checked=v.ring}else if(!canopy.visible&&$('canopy').dataset.auto){canopy.visible=true;$('canopy').checked=true}
- $('canopy').dataset.auto=v.ring===false?'1':'';controls.maxPolarAngle=Math.PI*.49999;controls.update();const to=V(...v.c),tg=V(...v.t),fov=v.fov||40;
+ $('canopy').dataset.auto=v.ring===false?'1':'';controls.maxPolarAngle=id==='roofInside'?Math.PI*.97:Math.PI*.49999;controls.update();const to=V(...v.c),tg=V(...v.t),fov=v.fov||40;
  if(animate&&!reduce&&id!=='top')tween={a:camera.position.clone(),b:to,c:controls.target.clone(),d:tg,f0:baseFov,f1:fov,start:performance.now()};else{camera.position.copy(to);controls.target.copy(tg);baseFov=fov;resize();controls.update()}
  say('View: '+$('viewsel').selectedOptions[0].textContent)}
 let baseFov=40;
 function resize(){const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;const margin=sizes.checked?(['overview','front','east','west','rear','collection','layout','top','crown','desk','switches','try','fans','lights','service','garden','store','stockTop','storeFront'].includes($('viewsel').value)?(w<650?1.23:1.15):1):1;
- camera.fov=2*Math.atan(margin*Math.tan(baseFov*Math.PI/360)*Math.max(1,document.body.classList.contains('artOpen')?.35/camera.aspect:({garden:1.48,try:1.39,fans:1.39,collection:1.69,fasciaFront:1.75,fasciaCorner:1.52,court:1.53,top:.63,layout:1.12,front:1.42,west:1.63,east:1.63,rear:1.42,cutaway:1.48,inside:.96,switches:1.58,lights:1.58,service:.88,meeting:.88,store:.85,both:1.54,room:1.04,arrival:1.34,hero:1.04,deskTop:1.03,entry:1.58}[$("viewsel").value]||1.32)/camera.aspect))*180/Math.PI;camera.updateProjectionMatrix()}
+ camera.fov=2*Math.atan(margin*Math.tan(baseFov*Math.PI/360)*Math.max(1,document.body.classList.contains('artOpen')?.35/camera.aspect:({garden:1.48,try:1.39,fans:1.39,collection:1.69,fasciaFront:1.75,fasciaCorner:1.52,court:1.53,top:.63,roofPlan:.63,roofInside:.8,crown:1.16,layout:1.12,front:1.42,west:1.63,east:1.63,rear:1.42,cutaway:1.48,inside:.96,switches:1.58,lights:1.58,service:.88,meeting:.88,store:.85,both:1.54,room:1.04,arrival:1.34,hero:1.04,deskTop:1.03,entry:1.58}[$("viewsel").value]||1.32)/camera.aspect))*180/Math.PI;camera.updateProjectionMatrix()}
 function frame(now){
  requestAnimationFrame(frame);const raw=now-last;if(raw<30&&!tween)return;const dt=Math.min(.05,raw/1000||.016);last=now;
  if(raw<250&&document.visibilityState==='visible'){slowT+=raw;if(++slowN>=30){if(slowT/slowN>42&&ratio>1){ratio=Math.max(1,ratio-.25);renderer.setPixelRatio(ratio);resize()}slowT=slowN=0}}
