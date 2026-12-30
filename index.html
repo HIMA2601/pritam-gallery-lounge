@@ -450,7 +450,7 @@ body.roofMode :is(#roofBar,#roofFoot){padding:8px;gap:6px}
   <label class="primary" id="contourControl">Finish <select aria-label="Contour finish" id="contourFinish"><option value="sweep" selected>Red Sweep</option><option value="black">Black sweep · red logo field</option><option value="satin">Satin graphite</option><option value="blend">Red gradient</option><option value="graphite">Graphite + red</option><option value="original">Original red</option></select></label>
   <button type="button" id="power"  aria-pressed="false">Switch on</button>
   <label class="primary">Seating <select id="seating"><option value="sectional">L sofa + table for 3</option><option value="duo" selected>2 sofas + table for 3</option><option value="pair">2 tables · 6 chairs</option><option value="single">1 table · 4 chairs</option><option value="empty">Clear centre</option></select></label>
-  <label>View <select id="viewsel"><option value="garden">Solid arches</option><option value="overview" selected>Overview</option><option value="fasciaCorner">Fascia · corner</option><option value="fasciaFront">Fascia · front</option><option value="front">Front</option><option value="court">Walk in</option><option value="approach">Open side</option><option value="layout">Roof off · layout</option><option value="top">Top plan</option><option value="entry">Entrance</option><option value="lounge">Sofa lounge</option><option value="welcome">Front meeting table</option><option value="seatingPlan">Seating from above</option><option value="desk">Reception</option><option value="reverse">Inside · right wall</option><option value="collection">Full left wall</option><option value="switches">Norah switches</option><option value="try">TRY switches</option><option value="service">MCB, DB and PVC</option><option value="lights">LED lighting</option><option value="fans">Rear fan panel</option><option value="storeFront">Store from lounge</option><option value="store">Store front · D01</option><option value="stockTop">Store plan</option><option value="ledDoor">LED access · D02</option><option value="seatingView">Seating from reception</option><option value="ledSection">LED wall · clearance</option><option value="fanCorner">Fans · both walls</option><option value="storeFan">F05 · store side</option><option value="fanFit">Rear fit check</option><option value="ledWall">LED wall · corner</option><option value="ledTop">LED wall · top</option><option value="ledInside">LED wall · inside</option><option value="screen">Right wall screen</option><option value="east">Right elevation</option><option value="west">Left graphics</option><option value="rear">Rear graphics</option><option value="crown">Canopy overview</option><option value="roofEntry">Canopy from entrance</option><option value="roofPlan">Roof from above</option><option value="roofInside">Roof from inside</option></select></label>
+  <label>View <select id="viewsel"><option value="garden">Solid arches</option><option value="overview" selected>Overview</option><option value="fasciaCorner">Fascia · corner</option><option value="fasciaFront">Fascia · front</option><option value="front">Front</option><option value="court">Walk in</option><option value="approach">Open side</option><option value="layout">Roof off · layout</option><option value="top">Top plan</option><option value="entry">Entrance</option><option value="lounge">Sofa lounge</option><option value="welcome">Front meeting table</option><option value="meetingGlass">Meeting table · detail</option><option value="centreGlass">Centre table · detail</option><option value="seatingPlan">Seating from above</option><option value="desk">Reception</option><option value="reverse">Inside · right wall</option><option value="collection">Full left wall</option><option value="switches">Norah switches</option><option value="try">TRY switches</option><option value="service">MCB, DB and PVC</option><option value="lights">LED lighting</option><option value="fans">Rear fan panel</option><option value="storeFront">Store from lounge</option><option value="store">Store front · D01</option><option value="stockTop">Store plan</option><option value="ledDoor">LED access · D02</option><option value="seatingView">Seating from reception</option><option value="ledSection">LED wall · clearance</option><option value="fanCorner">Fans · both walls</option><option value="storeFan">F05 · store side</option><option value="fanFit">Rear fit check</option><option value="ledWall">LED wall · corner</option><option value="ledTop">LED wall · top</option><option value="ledInside">LED wall · inside</option><option value="screen">Right wall screen</option><option value="east">Right elevation</option><option value="west">Left graphics</option><option value="rear">Rear graphics</option><option value="crown">Canopy overview</option><option value="roofEntry">Canopy from entrance</option><option value="roofPlan">Roof from above</option><option value="roofInside">Roof from inside</option></select></label>
   
   <label>Light trim <select id="finish"><option value="white">Glacier white</option><option value="red">Pritam red</option><option value="black" selected>Black</option></select></label>
   <label class="primary">Roof <select id="roofStyle"><option value="grid">3 × 5 grid</option><option value="beams">Parallel beams</option><option value="frame">Light frame</option></select></label>
@@ -1949,6 +1949,8 @@ const views={
  ledTop:{c:[.09,11.7,-2.48],t:[.09,0,-2.481],fov:39,ring:false,cut:true},
  garden:{c:[8.02,1.77,3.65],t:[2.59,1.94,2.30],fov:43,ring:true},
  seatingPlan:{c:[.16,12.44,.151],t:[.16,0,.15],fov:48,ring:false,cut:true},
+ meetingGlass:{c:[.31,1.46,4.62],t:[-.24,.735,2.68],fov:39,ring:true},
+ centreGlass:{c:[1.57,1.13,-.69],t:[-.32,.543,-.84],fov:38,ring:true},
  welcome:{c:[.34,1.78,7.10],t:[-.39,1.21,.20],fov:57,ring:true},
  fasciaFront:{c:[-.03,3.48,10.05],t:[0,3.47,3.75],fov:38},
  fasciaCorner:{c:[5.88,3.92,8.18],t:[1.28,3.18,3.15],fov:29},
@@ -3266,7 +3268,7 @@ function furniture(){
  const timber=phys(0x99603c,{roughness:.58}),honey=phys(0xc48550,{roughness:.55}),coffee=phys(0x503423,{roughness:.5}),warm=glow(0xffdfae,.2),stock=phys(0xc59464),satin=phys(0xe4d0b6);
  
  const back=new THREE.Group();back.name='Stock room and rear graphics';add(back);
- const PI=Math.PI,walnut=phys(0x69391f),gold=phys(0xb78854,{roughness:.27,metalness:.35}),frame=phys(0x45342c,{roughness:.36}),linen=phys(0xe0c19b,{roughness:.9}),tan=phys(0xb77148,{roughness:.72}),rug=phys(0x9e8168,{roughness:.97}),leaf=phys(0x446641);
+ const PI=Math.PI,gold=phys(0xb78854,{roughness:.27,metalness:.35}),frame=phys(0x45342c,{roughness:.36}),linen=phys(0xe0c19b,{roughness:.9}),tan=phys(0xb77148,{roughness:.72}),rug=phys(0x9e8168,{roughness:.97}),leaf=phys(0x446641);
  const group=(p,x=0,y=0,z=0)=>{const g=new THREE.Group();p.add(g);g.position.set(x,y,z);return g};
  const round=(w,d,h,r,m,x,y,z,p)=>{const gg=new THREE.ExtrudeGeometry(rr(w,d,r),{depth:h,bevelEnabled:false,curveSegments:30});gg.rotateX(-Math.PI/2);return mesh(gg,m,x,y,z,p)};
  meetingRoof=group(back);
@@ -3286,7 +3288,6 @@ function furniture(){
  for(let i=0;i<39;i++)box(.024,2.925,.032,ash,-1.196,F+1.463,-4.897+i*.041,stor);
  box(.014,2.81,.012,warm,-1.177,F+1.462,-3.355,stor);
  // All four surfaces finish on one plane. The hinge is on the inner edge of the leaf.
- const stoneFinish=stone[0].clone();stoneFinish.color.setRGB(1.16,1.11,1.04);stoneFinish.roughness=.72;stoneFinish.clearcoat=.04;
  {
  const faceZ=-3.30,wallZ=faceZ-.07,pivotX=-2.605,pivotZ=faceZ-.055;
  const xL=pivotX-.0035,xR=pivotX+.9135,head=2.209;
@@ -3414,16 +3415,65 @@ function furniture(){
  const chairSeat=phys(0xffffff,{roughness:.93,clearcoat:0}),chairShell=phys(0xffffff,{roughness:.67,clearcoat:.055});
  chairSeat.name='White chair fabric';chairShell.name='White chair shell';
  const ivory=phys(0xfaf3e4,{roughness:.22}),rugMat=phys(0xc6aa89,{roughness:1,clearcoat:0});
+ // One brushed steel post, round foot and bonded pad under each circular glass top.
+ const steel=phys(0xe5eaef,{metalness:.81,roughness:.22,envMapIntensity:1.85,clearcoat:.12});
+ const brushed=phys(0xcfd4d8,{metalness:.73,roughness:.32,envMapIntensity:1.43,clearcoat:.05});
+ const glass=phys(0xcceff5,{transparent:true,opacity:.21,roughness:.075,metalness:0,ior:1.51,
+   envMapIntensity:1.3,depthWrite:false,side:THREE.DoubleSide,clearcoat:.48,clearcoatRoughness:.06});
+ const rimGlass=phys(0x8cbab7,{transparent:true,opacity:.65,roughness:.13,depthWrite:false,
+   side:THREE.DoubleSide,envMapIntensity:1.2,clearcoat:.58});
+ const bevelGlass=phys(0xe4ffff,{transparent:true,opacity:.79,depthWrite:false,roughness:.105,envMapIntensity:1.8});
+ // Cool overhead light panels and aisle reflections on the polished pedestal only.
+ const boothMap=document.createElement('canvas');boothMap.width=512;boothMap.height=256;
+ const metalCtx=boothMap.getContext('2d');
+ const strips=metalCtx.createLinearGradient(0,0,512,0);
+ for(let i=0;i<4;i++){
+   const stops=[[0,'#48505a'],[.12,'#1a2228'],[.145,'#b5c2ce'],[.31,'#fafcfe'],[.387,'#efefef'],[.425,'#59606b'],[.58,'#949da1'],[.69,'#c3cfd8'],[.72,'#18202a'],[.82,'#4d5560'],[.875,'#ffffff'],[.91,'#fafafa'],[1,'#48505a']];
+   for(const [offset,c] of stops)strips.addColorStop((offset+i)/4,c)
+ }
+ metalCtx.fillStyle=strips;metalCtx.fillRect(0,0,512,256);
+ const bounce=metalCtx.createLinearGradient(0,0,0,256);
+ for(const [v,c] of [[0,'#c5cbd1'],[.135,'#74808bae'],[.31,'#8b9daa00'],[.6,'#a8907000'],[.74,'#493b3080'],[1,'#b59a87']])bounce.addColorStop(v,c);
+ metalCtx.fillStyle=bounce;metalCtx.fillRect(0,0,512,256);
+ const specTex=new THREE.CanvasTexture(boothMap);specTex.colorSpace=THREE.SRGBColorSpace;specTex.mapping=THREE.EquirectangularReflectionMapping;
+ const specGen=new THREE.PMREMGenerator(renderer);
+ steel.envMap=brushed.envMap=specGen.fromEquirectangular(specTex).texture;
+ specTex.dispose();specGen.dispose();
+ steel.roughness=.17;steel.metalness=.95;steel.envMapIntensity=1.24;
+ brushed.roughness=.24;brushed.metalness=.88;brushed.envMapIntensity=.94;
+ steel.name='Stainless steel';glass.name='Clear glass';
+ function glassTable(parent,radius,top,floor){
+   const stand=group(parent);
+   const low=top<.5,post=low?.031:.038,foot=low?.206:.237,thickness=.012;
+   stand.name=low?'Glass centre table':'Glass meeting table';
+   stand.userData.table={radius,top,post,foot};
+   const disc=(a,b,y,h,m,name)=>{
+     const part=cyl(a,b,h,m,0,y+h/2,0,stand,80);part.name=name;return part
+   };
+   disc(foot-.01,foot-.01,floor,.006,M.dark,'Rubber foot');
+   disc(foot,foot,floor+.006,.010,steel,'Steel foot edge');
+   disc(foot-.008,foot,floor+.016,.004,brushed,'Bevel');
+   disc(post+.018,foot-.008,floor+.020,.009,brushed,'Round base');
+   disc(post+.013,post+.018,floor+.029,.008,steel,'Post collar');
+   disc(post,post,floor+.037,top-floor-.037-thickness-.013,steel,'Single steel post');
+   disc(.079,post,top-thickness-.013,.007,brushed,'Support');
+   disc(.079,.079,top-thickness-.006,.006,steel,'Bonding plate');
+   const surface=mesh(new THREE.CircleGeometry(radius-.001,128),glass,0,top,0,stand);
+   surface.rotation.x=-PI/2;surface.name='Glass surface';surface.renderOrder=2;
+   const edge=mesh(new THREE.CylinderGeometry(radius,radius,thickness-.002,128,1,true),rimGlass,0,top-thickness/2,0,stand);
+   edge.name='Polished glass edge';edge.renderOrder=3;
+   for(const y of [top-.001,top-thickness+.001]){
+     const bevel=mesh(new THREE.TorusGeometry(radius-.001,.001,6,128),bevelGlass,0,y,0,stand);
+     bevel.rotation.x=PI/2;bevel.renderOrder=4;bevel.castShadow=bevel.receiveShadow=false;
+   }
+   surface.castShadow=surface.receiveShadow=edge.castShadow=edge.receiveShadow=false;
+ }
  function table(parent,x,z,n,ang){
   const b=group(parent,x,F,z),wide=n===4,R=wide?.49:.408,reach=R+.277;
   cyl(1.045,1.045,.009,rugMat,0,.009,0,b,96);
   mesh(new THREE.TorusGeometry(1.006,.006,6,86),coffee,0,.014,0,b).rotation.x=PI/2;
-  cyl(.218,.238,.043,gold,0,.039,0,b,64);
-  cyl(.127,.183,.67,coffee,0,.376,0,b,48);
-  for(let i=0;i<28;i++){let a=i*2*PI/28;const rib=cyl(.01,.012,.642,honey,.154*Math.sin(a),.377,.154*Math.cos(a),b,8);rib.rotation.order='YXZ';rib.rotation.y=a;rib.rotation.x=-.08}
-  cyl(R-.006,R-.011,.024,gold,0,.71,0,b,72);
-  cyl(R,R,.043,ivory,0,.743,0,b,72);
-  greenery(0,.766,0,.32,b);
+  glassTable(b,R,.765,.0135);
+  greenery(0,.765,0,.32,b);
   for(let i=0;i<n;i++){
    const p=group(b);p.rotation.y=ang+2*PI*i/n;
    const chair=group(p,0,0,reach);chair.name='White meeting chair';
@@ -3446,7 +3496,7 @@ function furniture(){
     const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geo.setIndex(ix);geo.computeVertexNormals();
     const mat=m.clone();mat.side=THREE.DoubleSide;mesh(geo,mat,0,0,0,chair)
    }
-   cyl(.04,.033,.075,ivory,.067,.805,R-.114,p,20);cyl(.033,.033,.003,coffee,.067,.844,R-.114,p,20);
+   cyl(.04,.033,.075,ivory,.067,.8025,R-.114,p,20);cyl(.033,.033,.003,coffee,.067,.8415,R-.114,p,20);
    if(!i){box(.136,.009,.186,M.red,-.16,.771,.178,p);box(.119,.005,.156,M.white,-.16,.778,.178,p)}
   }
  }
@@ -3528,11 +3578,7 @@ function furniture(){
  }
  function tea(g,x,z){
   const t=group(g,x,0,z);
-  cyl(.225,.242,.038,frame,0,.033,0,t,56);
-  cyl(.207,.226,.315,walnut,0,.209,0,t,64);
-  for(let i=0;i<40;i++){const a=i*PI/20;const rib=cyl(.012,.012,.309,timber,.218*Math.sin(a),.209,.218*Math.cos(a),t,8);rib.rotation.order='YXZ';rib.rotation.set(-.06,a,0)}
-  cyl(.37,.36,.02,gold,0,.372,0,t,80);
-  cyl(.38,.38,.038,stoneFinish,0,.401,0,t,80);
+  glassTable(t,.38,.42,.016);
   greenery(-.142,.42,-.093,.23,t);
   const sample=group(t,.092,.42,.068);sample.rotation.y=-.23;
   box(.202,.018,.238,ivory,0,.01,0,sample);box(.209,.007,.242,M.red,0,.021,0,sample);
@@ -3620,7 +3666,7 @@ function setView(id,animate=true){
  say('View: '+$('viewsel').selectedOptions[0].textContent)}
 let baseFov=40;
 function resize(){const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;const margin=sizes.checked?(['overview','front','east','west','rear','collection','layout','top','desk','switches','try','fans','lights','service','garden','store','stockTop','storeFront'].includes($('viewsel').value)?(w<650?1.23:1.15):1):1;
- camera.fov=2*Math.atan(margin*Math.tan(baseFov*Math.PI/360)*Math.max(1,document.body.classList.contains('artOpen')?($('board').value==='F01'?rearFaceMM/2457:$('board').value==='D01'?.69:$('board').value==='D02'?.43:.35)/camera.aspect:({modelDetail:.56,plateDetail:1.18,cityService:.62,cityLighting:1.17,cityFans:1.17,allEight:2.24,norahFull:1.1,tryFull:1.1,seatingPlan:.67,welcome:1.21,lounge:1.29,garden:1.48,try:1.45,fans:1.17,collection:1.69,fasciaFront:1.75,fasciaCorner:1.52,court:1.53,ledDoor:.86,seatingView:1.26,ledSection:.58,fanCorner:1.65,storeFan:.57,fanFit:1.85,ledWall:1.05,ledInside:1.28,ledTop:1.14,screen:1.25,top:.63,roofPlan:.63,roofInside:1.06,roofEntry:1.14,crown:1.05,layout:1.12,front:1.42,west:1.63,east:1.63,rear:1.42,cutaway:1.48,inside:.96,switches:1.66,lights:1.58,service:.88,meeting:.88,store:.78,both:1.54,room:1.04,arrival:1.34,hero:1.04,deskTop:1.03,entry:1.58}[$("viewsel").value]||1.32)/camera.aspect))*180/Math.PI;camera.updateProjectionMatrix()}
+ camera.fov=2*Math.atan(margin*Math.tan(baseFov*Math.PI/360)*Math.max(1,document.body.classList.contains('artOpen')?($('board').value==='F01'?rearFaceMM/2457:$('board').value==='D01'?.69:$('board').value==='D02'?.43:.35)/camera.aspect:({modelDetail:.56,plateDetail:1.18,cityService:.62,cityLighting:1.17,cityFans:1.17,allEight:2.24,norahFull:1.1,tryFull:1.1,seatingPlan:.67,meetingGlass:1.65,centreGlass:1.54,welcome:1.21,lounge:1.29,garden:1.48,try:1.45,fans:1.17,collection:1.69,fasciaFront:1.75,fasciaCorner:1.52,court:1.53,ledDoor:.86,seatingView:1.26,ledSection:.58,fanCorner:1.65,storeFan:.57,fanFit:1.85,ledWall:1.05,ledInside:1.28,ledTop:1.14,screen:1.25,top:.63,roofPlan:.63,roofInside:1.06,roofEntry:1.14,crown:1.05,layout:1.12,front:1.42,west:1.63,east:1.63,rear:1.42,cutaway:1.48,inside:.96,switches:1.66,lights:1.58,service:.88,meeting:.88,store:.78,both:1.54,room:1.04,arrival:1.34,hero:1.04,deskTop:1.03,entry:1.58}[$("viewsel").value]||1.32)/camera.aspect))*180/Math.PI;camera.updateProjectionMatrix()}
 function frame(now){
  requestAnimationFrame(frame);const raw=now-last;if(raw<30&&!tween)return;const dt=Math.min(.05,raw/1000||.016);last=now;
  if(raw<250&&document.visibilityState==='visible'){slowT+=raw;if(++slowN>=30){if(slowT/slowN>42&&ratio>1){ratio=Math.max(1,ratio-.25);renderer.setPixelRatio(ratio);resize()}slowT=slowN=0}}
@@ -3637,6 +3683,15 @@ function furnishings(){
  const seat=$('seating').value;
  sectional.visible=seat==='sectional';duo.visible=seat==='duo';pair.visible=seat==='pair';single.visible=seat==='single';
  for(const [id,obj] of [['planSectional',sectional],['planDuo',duo],['planPair',pair],['planSingle',single]])if($(id))$(id).style.display=obj.visible?'inline':'none';
+ const meeting=seat==='duo'?[-.24,2.68]:seat==='pair'?[-.015,1.66]:seat==='single'?[.06,.11]:[.10,-1.61];
+ const centre=seat==='duo'?[-.32,-.84]:[.36,2.01];
+ views.meetingGlass.c=[meeting[0]+.55,1.46,meeting[1]+1.94];views.meetingGlass.t=[meeting[0],.735,meeting[1]];
+ views.centreGlass.c=[centre[0]+1.89,1.13,centre[1]+.15];views.centreGlass.t=[centre[0],.543,centre[1]];
+ for(const id of ['meetingGlass','centreGlass']){
+   const opt=$('viewsel').querySelector('[value="'+id+'"]');
+   opt.disabled=seat==='empty'||(id==='centreGlass'&&!['duo','sectional'].includes(seat));
+   if($('viewsel').value===id)setView(opt.disabled?'seatingPlan':id,false);
+ }
  say($('seating').selectedOptions[0].textContent)
 }
 function bind(){
@@ -3825,6 +3880,13 @@ function drawSizes(force=false){
    }
    if(view==='east')dimension([2.7,2.32,1.4],[2.7,2.32,3.4],2,0,[0,-1],'Centres')
  }else if(['switches','try','fans','lights','service'].includes(view))panel();
+ else if(view==='meetingGlass'||view==='centreGlass'){
+   const low=view==='centreGlass',h=F+(low?.42:.765),r=low?.38:$('seating').value==='single'?.49:.408;
+   const [x,,z]=views[view].t;
+   const rim=t=>low?[x,h,z+t]:[x+t,h,z];
+   dimension(rim(-r),rim(r),r*2,14,[0,-1],'Ø');
+   dimension([x,F,z], [x,h,z],h-F,30,[1,0],'Height')
+ }
  else if(view==='seatingPlan')seats();
  else if(view==='garden'||view==='reverse')openings();
  else if(view==='screen'){
