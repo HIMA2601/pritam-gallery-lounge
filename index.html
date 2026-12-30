@@ -204,6 +204,41 @@ body.depthMode :is(#ledBar,#ledFoot){padding:7px 10px;gap:6px}
 #ledAngles button{flex:1}#ledBar strong{font-size:12px}#ledFoot{font-size:11px}#ledFoot strong{font-size:13px}}
 @media(max-width:540px){#ledBar #ledAngles{gap:3px}#ledAngles button{padding:7px 3px;white-space:nowrap}#ledFoot span:last-child{width:100%}#ledBar strong{display:none}}
 </style>
+<style>
+#roofStyle{font-weight:650;border-color:var(--red);color:#9d0c20}
+#roofBar,#roofFoot{display:none}
+body.roofMode :is(header,#demo,#bar,#measureBar,#fitStrip,#readings,#hint){display:none!important}
+body.roofMode #stage{min-height:0;flex:1 1 0}
+body.roofMode :is(#roofBar,#roofFoot){display:flex;align-items:center;background:#faf8f5;justify-content:space-between;gap:12px;padding:12px 20px}
+#roofBar strong{font-size:16px}#roofBar strong span{color:#b60020}
+#roofBar div{display:flex;gap:3px;padding:3px;border-radius:10px;background:#eeeae6}
+#roofBar button,#roofFoot button{font-size:13px;font-weight:600;padding:9px 13px;border-radius:7px;border:1px solid #ddd4cd}
+#roofBar [data-roofview]{border:none;background:transparent;color:#524b46}
+#roofBar [aria-pressed=true]{background:#fff;color:#a40720;box-shadow:0 1px 4px #301a111a}
+body.roofMode #roofFoot{justify-content:center;gap:10px}
+#roofFoot button{display:flex;align-items:center;gap:14px;padding:12px 20px;text-align:left;min-width:224px;border-radius:10px}
+#roofFoot button[aria-pressed=true]{color:#a40721;border-color:#b90020;box-shadow:inset 0 0 0 1px #b90020;background:#fff5f4}
+#roofFoot svg{width:32px;height:44px;fill:none;stroke:currentColor;stroke-width:1.9;flex:none}
+#roofFoot b,#roofFoot small{display:block}
+#roofFoot b{font-size:14px}
+#roofFoot small{font-size:12px;color:#786c64;font-weight:450;margin-top:4px}
+#demo #roofReview{background:#efe6de;color:#881127}
+@media(max-width:820px){
+body.roofMode :is(#roofBar,#roofFoot){padding:8px;gap:6px}
+#roofBar{flex-wrap:wrap}#roofBar strong{font-size:14px}
+#roofBar div{width:100%;order:3}#roofBar button{font-size:12px;padding:8px}
+#roofBar div button{flex:auto;white-space:nowrap}
+#roofFoot button{flex:1;min-width:0;padding:10px 1px;flex-direction:column;align-items:center;text-align:center;gap:5px}
+#roofFoot svg{height:32px;width:25px}
+#roofFoot b{font-size:12px}#roofFoot small{font-size:10px;line-height:1.2;margin-top:3px}
+}
+@media(max-height:510px){#roofBar strong,#roofFoot small{display:none}body.roofMode :is(#roofBar,#roofFoot){padding:5px;flex-wrap:nowrap}#roofBar div{width:auto;order:0}#roofBar button{font-size:11px;padding:6px}#roofFoot svg{height:22px;width:20px}#roofFoot button{min-width:0;flex-direction:row;justify-content:center;padding:5px 10px}}
+</style>
+<nav id="roofBar" aria-label="Canopy views">
+<button id="roofDone">‹ Full stall</button><strong><span>PRITAM</span> &nbsp; / &nbsp; Roof options</strong>
+<div><button data-roofview="crown">Overview</button><button data-roofview="roofPlan">Top</button><button data-roofview="roofEntry">Entrance</button><button data-roofview="roofInside">Inside</button></div>
+<button id="roofPower">Lights on</button>
+</nav>
 <nav id="ledBar" aria-label="LED wall review">
 <button id="ledDone">‹ Back to stall</button>
 <strong>Right LED wall</strong>
@@ -403,17 +438,23 @@ body.depthMode :is(#ledBar,#ledFoot){padding:7px 10px;gap:6px}
 <footer id="wallFoot"><div id="wallMeta"><strong id="identity"></strong><small id="measurePlate"></small><small id="sourcePage"></small></div><div id="finishes" aria-label="Catalogue samples"></div>
 <div id="wallNote"><span id="qty"></span><span>Tap a plate or catalogue photo to zoom. Switch and socket combinations are illustrative.</span><a href="data:text/csv;base64,77u/UGxhY2VtZW50LFBhbmVsLEJyYW5kLE1vZGVsLFJvdyxDb2x1bW4sTW9kdWxlcyxXaWR0aCBtbSxIZWlnaHQgbW0sQ2F0YWxvZ3VlIGZpbmlzaCwyMDI2IFBERiBwYWdlDQpDbGllbnQgZ3JpZCxTMDEsTk9SQUgsR2xhbnphLDEsMSw2LDIxOSw5MCxCb2xkIEJsYWNrLDkNCkNsaWVudCBncmlkLFMwMSxOT1JBSCxHbGFuemEsMSwyLDQsMTUyLDkwLEZyb3N0eSBCcm9uemUsOQ0KQ2xpZW50IGdyaWQsUzAxLE5PUkFILEdsYW56YSwxLDMsMiw5MCw5MCxGcm9zdHkgR2xhc3MsOQ0KQ2xpZW50IGdyaWQsUzAxLE5PUkFILEdsYW56YSwyLDEsNiwyMTksOTAsQ29wcGVyIE1pcnJvciw5DQpDbGllbnQgZ3JpZCxTMDEsTk9SQUgsR2xhbnphLDIsMiw0LDE1Miw5MCxTbW9rZWQgU2lsdmVyLDkNCkNsaWVudCBncmlkLFMwMSxOT1JBSCxHbGFuemEsMiwzLDIsOTAsOTAsRnJvc3R5IENvcHBlciw5DQpDbGllbnQgZ3JpZCxTMDEsTk9SQUgsR2xhbnphLDMsMSw2LDIxOSw5MCxGcm9zdHkgQnJvbnplLDkNCkNsaWVudCBncmlkLFMwMSxOT1JBSCxHbGFuemEsMywyLDQsMTUyLDkwLEZyb3N0eSBHbGFzcyw5DQpDbGllbnQgZ3JpZCxTMDEsTk9SQUgsR2xhbnphLDMsMywyLDkwLDkwLEJvbGQgQmxhY2ssOQ0KQ2xpZW50IGdyaWQsUzAxLE5PUkFILEdsYW56YSw0LDEsNiwyMTksOTAsU21va2VkIFNpbHZlciw5DQpDbGllbnQgZ3JpZCxTMDEsTk9SQUgsR2xhbnphLDQsMiw0LDE1Miw5MCxGcm9zdHkgQ29wcGVyLDkNCkNsaWVudCBncmlkLFMwMSxOT1JBSCxHbGFuemEsNCwzLDIsOTAsOTAsQ29wcGVyIE1pcnJvciw5DQpDbGllbnQgZ3JpZCxTMDIsTk9SQUgsVml2aWQsMSwxLDYsMjI2LDk2LFdoaXRlIE1hcmJsZSwxMw0KQ2xpZW50IGdyaWQsUzAyLE5PUkFILFZpdmlkLDEsMiw0LDE1OCw5NixJbXBlcmlhbCBSZWQsMTMNCkNsaWVudCBncmlkLFMwMixOT1JBSCxWaXZpZCwxLDMsMiwxMDMsOTYsQ2FyYm9uIFdvb2QsMTMNCkNsaWVudCBncmlkLFMwMixOT1JBSCxWaXZpZCwyLDEsNiwyMjYsOTYsTWFwbGUgV29vZCwxMw0KQ2xpZW50IGdyaWQsUzAyLE5PUkFILFZpdmlkLDIsMiw0LDE1OCw5NixHcmV5IE1hcmJsZSwxMw0KQ2xpZW50IGdyaWQsUzAyLE5PUkFILFZpdmlkLDIsMywyLDEwMyw5NixXaGl0ZSwxMw0KQ2xpZW50IGdyaWQsUzAyLE5PUkFILFZpdmlkLDMsMSw2LDIyNiw5NixCcm93biBNYXJibGUsMTMNCkNsaWVudCBncmlkLFMwMixOT1JBSCxWaXZpZCwzLDIsNCwxNTgsOTYsR29sZCwxMw0KQ2xpZW50IGdyaWQsUzAyLE5PUkFILFZpdmlkLDMsMywyLDEwMyw5NixJbXBlcmlhbCBSZWQsMTMNCkNsaWVudCBncmlkLFMwMixOT1JBSCxWaXZpZCw0LDEsNiwyMjYsOTYsQ2FyYm9uIFdvb2QsMTMNCkNsaWVudCBncmlkLFMwMixOT1JBSCxWaXZpZCw0LDIsNCwxNTgsOTYsV2hpdGUsMTMNCkNsaWVudCBncmlkLFMwMixOT1JBSCxWaXZpZCw0LDMsMiwxMDMsOTYsR29sZCwxMw0KQ2xpZW50IGdyaWQsUzAzLE5PUkFILFBpeGVsLDEsMSw2LDIyMCw5MCxCbGFjayBHb2xkLDE3DQpDbGllbnQgZ3JpZCxTMDMsTk9SQUgsUGl4ZWwsMSwyLDQsMTUyLDkwLFdoaXRlLDE3DQpDbGllbnQgZ3JpZCxTMDMsTk9SQUgsUGl4ZWwsMSwzLDIsOTAsOTAsTWFyb29uLDE3DQpDbGllbnQgZ3JpZCxTMDMsTk9SQUgsUGl4ZWwsMiwxLDYsMjIwLDkwLENoYXJjb2FsIFdvb2QsMTcNCkNsaWVudCBncmlkLFMwMyxOT1JBSCxQaXhlbCwyLDIsNCwxNTIsOTAsTWFyb29uLDE3DQpDbGllbnQgZ3JpZCxTMDMsTk9SQUgsUGl4ZWwsMiwzLDIsOTAsOTAsQmxhY2ssMTcNCkNsaWVudCBncmlkLFMwMyxOT1JBSCxQaXhlbCwzLDEsNiwyMjAsOTAsV2hpdGUsMTcNCkNsaWVudCBncmlkLFMwMyxOT1JBSCxQaXhlbCwzLDIsNCwxNTIsOTAsQmxhY2sgR29sZCwxNw0KQ2xpZW50IGdyaWQsUzAzLE5PUkFILFBpeGVsLDMsMywyLDkwLDkwLENoYXJjb2FsIFdvb2QsMTcNCkNsaWVudCBncmlkLFMwMyxOT1JBSCxQaXhlbCw0LDEsNiwyMjAsOTAsTWFyb29uLDE3DQpDbGllbnQgZ3JpZCxTMDMsTk9SQUgsUGl4ZWwsNCwyLDQsMTUyLDkwLEJsYWNrLDE3DQpDbGllbnQgZ3JpZCxTMDMsTk9SQUgsUGl4ZWwsNCwzLDIsOTAsOTAsV2hpdGUsMTcNCkNsaWVudCBncmlkLFMwNCxOT1JBSCxaZW5uLDEsMSw2LDIyNiw5MSxSb3NlIFdvb2QsMjMNCkNsaWVudCBncmlkLFMwNCxOT1JBSCxaZW5uLDEsMiw0LDE1Myw5MSxTaWx2ZXIsMjMNCkNsaWVudCBncmlkLFMwNCxOT1JBSCxaZW5uLDEsMywyLDkxLDkxLFJlZCwyMw0KQ2xpZW50IGdyaWQsUzA0LE5PUkFILFplbm4sMiwxLDYsMjI2LDkxLE1hdXZlLDIzDQpDbGllbnQgZ3JpZCxTMDQsTk9SQUgsWmVubiwyLDIsNCwxNTMsOTEsT2xpdmUgV29vZCwyMw0KQ2xpZW50IGdyaWQsUzA0LE5PUkFILFplbm4sMiwzLDIsOTEsOTEsV2hpdGUsMjMNCkNsaWVudCBncmlkLFMwNCxOT1JBSCxaZW5uLDMsMSw2LDIyNiw5MSxTaWx2ZXIsMjMNCkNsaWVudCBncmlkLFMwNCxOT1JBSCxaZW5uLDMsMiw0LDE1Myw5MSxSZWQsMjMNCkNsaWVudCBncmlkLFMwNCxOT1JBSCxaZW5uLDMsMywyLDkxLDkxLFJvc2UgV29vZCwyMw0KQ2xpZW50IGdyaWQsUzA0LE5PUkFILFplbm4sNCwxLDYsMjI2LDkxLE9saXZlIFdvb2QsMjMNCkNsaWVudCBncmlkLFMwNCxOT1JBSCxaZW5uLDQsMiw0LDE1Myw5MSxXaGl0ZSwyMw0KQ2xpZW50IGdyaWQsUzA0LE5PUkFILFplbm4sNCwzLDIsOTEsOTEsTWF1dmUsMjMNCkNsaWVudCBncmlkLFMwNSxUUlksR2xhc3NpYyBBa3JvLDEsMSw2LDIyMCw5MyxDaGFtcGFnbmUgR29sZCw0DQpDbGllbnQgZ3JpZCxTMDUsVFJZLEdsYXNzaWMgQWtybywxLDIsNCwxNTIsOTMsRm9yZXN0IEdyZWVuLDQNCkNsaWVudCBncmlkLFMwNSxUUlksR2xhc3NpYyBBa3JvLDEsMywyLDkzLDkzLE9ueXggTWFyYmxlLDQNCkNsaWVudCBncmlkLFMwNSxUUlksR2xhc3NpYyBBa3JvLDIsMSw2LDIyMCw5MyxUZWFrIFdvb2QsNA0KQ2xpZW50IGdyaWQsUzA1LFRSWSxHbGFzc2ljIEFrcm8sMiwyLDQsMTUyLDkzLFNreSBCbHVlLDQNCkNsaWVudCBncmlkLFMwNSxUUlksR2xhc3NpYyBBa3JvLDIsMywyLDkzLDkzLFNpbHZlciw0DQpDbGllbnQgZ3JpZCxTMDUsVFJZLEdsYXNzaWMgQWtybywzLDEsNiwyMjAsOTMsQ3JpbXNvbiBSZWQsNA0KQ2xpZW50IGdyaWQsUzA1LFRSWSxHbGFzc2ljIEFrcm8sMywyLDQsMTUyLDkzLEJsYWNrLDQNCkNsaWVudCBncmlkLFMwNSxUUlksR2xhc3NpYyBBa3JvLDMsMywyLDkzLDkzLENoYW1wYWduZSBHb2xkLDQNCkNsaWVudCBncmlkLFMwNSxUUlksR2xhc3NpYyBBa3JvLDQsMSw2LDIyMCw5MyxTaWx2ZXIsNA0KQ2xpZW50IGdyaWQsUzA1LFRSWSxHbGFzc2ljIEFrcm8sNCwyLDQsMTUyLDkzLE9ueXggTWFyYmxlLDQNCkNsaWVudCBncmlkLFMwNSxUUlksR2xhc3NpYyBBa3JvLDQsMywyLDkzLDkzLFNreSBCbHVlLDQNCkNsaWVudCBncmlkLFMwNixUUlksVm9sdCwxLDEsNiwyMjUsOTUsV2luZSBSZWQsOQ0KQ2xpZW50IGdyaWQsUzA2LFRSWSxWb2x0LDEsMiw0LDE1Niw5NSxTZWEgQmx1ZSw5DQpDbGllbnQgZ3JpZCxTMDYsVFJZLFZvbHQsMSwzLDIsOTUsOTUsR29sZCw5DQpDbGllbnQgZ3JpZCxTMDYsVFJZLFZvbHQsMiwxLDYsMjI1LDk1LENoYXJjb2FsIFdvb2QsOQ0KQ2xpZW50IGdyaWQsUzA2LFRSWSxWb2x0LDIsMiw0LDE1Niw5NSxHb2xkLDkNCkNsaWVudCBncmlkLFMwNixUUlksVm9sdCwyLDMsMiw5NSw5NSxTaWx2ZXIsOQ0KQ2xpZW50IGdyaWQsUzA2LFRSWSxWb2x0LDMsMSw2LDIyNSw5NSxTZWEgQmx1ZSw5DQpDbGllbnQgZ3JpZCxTMDYsVFJZLFZvbHQsMywyLDQsMTU2LDk1LFNpbHZlciw5DQpDbGllbnQgZ3JpZCxTMDYsVFJZLFZvbHQsMywzLDIsOTUsOTUsV2luZSBSZWQsOQ0KQ2xpZW50IGdyaWQsUzA2LFRSWSxWb2x0LDQsMSw2LDIyNSw5NSxHb2xkLDkNCkNsaWVudCBncmlkLFMwNixUUlksVm9sdCw0LDIsNCwxNTYsOTUsV2luZSBSZWQsOQ0KQ2xpZW50IGdyaWQsUzA2LFRSWSxWb2x0LDQsMywyLDk1LDk1LENoYXJjb2FsIFdvb2QsOQ0KQ2xpZW50IGdyaWQsUzA3LFRSWSxWaXN0YSwxLDEsMywxMTgsOTAsV2hpdGUsMTENCkNsaWVudCBncmlkLFMwNyxUUlksVmlzdGEsMSwyLDMsMTE4LDkwLEdyZXksMTENCkNsaWVudCBncmlkLFMwNyxUUlksVmlzdGEsMSwzLDMsMTE4LDkwLENyZW1lLDExDQpDbGllbnQgZ3JpZCxTMDcsVFJZLFZpc3RhLDEsNCwzLDExOCw5MCxTbW9rZWQgU2lsdmVyLDExDQpDbGllbnQgZ3JpZCxTMDcsVFJZLFZpc3RhLDIsMSwzLDExOCw5MCxCbHVlLDExDQpDbGllbnQgZ3JpZCxTMDcsVFJZLFZpc3RhLDIsMiwzLDExOCw5MCxZZWxsb3csMTENCkNsaWVudCBncmlkLFMwNyxUUlksVmlzdGEsMiwzLDMsMTE4LDkwLFBhcnJvdCBHcmVlbiwxMQ0KQ2xpZW50IGdyaWQsUzA3LFRSWSxWaXN0YSwyLDQsMywxMTgsOTAsQmxhY2ssMTENCkNsaWVudCBncmlkLFMwNyxUUlksVmlzdGEsMywxLDMsMTE4LDkwLFJlZCwxMQ0KQ2xpZW50IGdyaWQsUzA3LFRSWSxWaXN0YSwzLDIsMywxMTgsOTAsTWFyb29uLDExDQpDbGllbnQgZ3JpZCxTMDcsVFJZLFZpc3RhLDMsMywzLDExOCw5MCxTa3kgQmx1ZSwxMQ0KQ2xpZW50IGdyaWQsUzA3LFRSWSxWaXN0YSwzLDQsMywxMTgsOTAsQ2hlY2sgV29vZCwxMQ0KQ2xpZW50IGdyaWQsUzA3LFRSWSxWaXN0YSw0LDEsMywxMTgsOTAsR3JlZW4sMTENCkNsaWVudCBncmlkLFMwNyxUUlksVmlzdGEsNCwyLDMsMTE4LDkwLFBlYWNoLDExDQpDbGllbnQgZ3JpZCxTMDcsVFJZLFZpc3RhLDQsMywzLDExOCw5MCxCYWJ5IEJsdWUsMTENCkNsaWVudCBncmlkLFMwNyxUUlksVmlzdGEsNCw0LDMsMTE4LDkwLFJ1c3RpYyBXb29kLDExDQpDbGllbnQgZ3JpZCxTMDgsVFJZLEZpdHdvb2QgVWx0cmEsMSwxLDMsMTMwLDExNSxXaGl0ZSwxMw0KQ2xpZW50IGdyaWQsUzA4LFRSWSxGaXR3b29kIFVsdHJhLDEsMiwzLDEzMCwxMTUsR29sZGVuIExpbmUsMTMNCkNsaWVudCBncmlkLFMwOCxUUlksRml0d29vZCBVbHRyYSwxLDMsMywxMzAsMTE1LENoZXJyeSBMaW5lLDEzDQpDbGllbnQgZ3JpZCxTMDgsVFJZLEZpdHdvb2QgVWx0cmEsMiwxLDMsMTMwLDExNSxCbHVlLDEzDQpDbGllbnQgZ3JpZCxTMDgsVFJZLEZpdHdvb2QgVWx0cmEsMiwyLDMsMTMwLDExNSxSZWQsMTMNCkNsaWVudCBncmlkLFMwOCxUUlksRml0d29vZCBVbHRyYSwyLDMsMywxMzAsMTE1LENyZW1lLDEzDQpDbGllbnQgZ3JpZCxTMDgsVFJZLEZpdHdvb2QgVWx0cmEsMywxLDMsMTMwLDExNSxNYXJvb24sMTMNCkNsaWVudCBncmlkLFMwOCxUUlksRml0d29vZCBVbHRyYSwzLDIsMywxMzAsMTE1LFNreSBCbHVlLDEzDQpDbGllbnQgZ3JpZCxTMDgsVFJZLEZpdHdvb2QgVWx0cmEsMywzLDMsMTMwLDExNSxCYWJ5IEJsdWUsMTMNCkNsaWVudCBncmlkLFMwOCxUUlksRml0d29vZCBVbHRyYSw0LDEsMywxMzAsMTE1LFBhcnJvdCBHcmVlbiwxMw0KQ2xpZW50IGdyaWQsUzA4LFRSWSxGaXR3b29kIFVsdHJhLDQsMiwzLDEzMCwxMTUsR3JlZW4sMTMNCkNsaWVudCBncmlkLFMwOCxUUlksRml0d29vZCBVbHRyYSw0LDMsMywxMzAsMTE1LEdyZXksMTMNCg==" download="PRITAM-Plate-schedule.csv">Download plate list ↓</a></div></footer><div id="ledFoot"><span><b>Overall wall depth</b><strong id="ledSizeText"></strong></span><span id="ledExplain"></span><span id="ledAllowance"></span></div><div id="fitStrip" hidden>
 <div><b>Rear fan wall</b><span id="fanAvailable"></span></div><div><b>F01 · single panel</b><span>2,600 mm wide</span></div><div><b>End gaps · left / right</b><span id="fanGaps"></span></div><div><b>Rear face · W × H</b><span>2,517 × 2,457 mm</span></div><button id="showStoreFan">F05 · store side</button><button id="fiveFans">Both walls</button></div>
-<div id="measureBar" hidden><button data-topic="Stall">Stall</button><button data-topic="Panels">Panels</button><button data-topic="Seating">Seating</button><button data-topic="Store">Store</button><button data-topic="Reception">Reception</button><button data-topic="Supports">Supports</button><button id="units">Show feet</button></div><div id="readings" aria-live="polite" hidden></div><div id="demo"><div id="panelTools"><label>All panels <input type="color" aria-label="All panel colours" value="#989da2" id="allColour"></label><button id="applySame" title="Reapply this colour to every panel">Apply all</button><button id="backlight" aria-pressed="true">Backlight on</button></div><button id="cityView">Skyline view</button><button id="citySwitch" aria-pressed="true">Skyline on</button><label id="uploadedChoice"><input type="checkbox" id="uploadedBoards">Show uploaded boards</label><div id="camera"><button data-cam="court">Walk in</button><button data-cam="desk">Reception</button><button data-cam="store">Store front</button><button data-cam="ledDoor">LED door</button><button data-cam="seatingView">Seating</button><button data-cam="crown">Roof grid</button><button data-cam="garden">Arches</button><button data-cam="seatingPlan">Seating plan</button><button data-cam="switches">Switches</button><button data-cam="fans">Rear fans</button><button data-cam="fanCorner">Fan corner</button><button data-cam="fanFit">Fit check</button><button data-cam="try">TRY</button><button data-cam="service">MCB / DB</button><button data-cam="lights">Lighting</button></div><span id="readout" hidden></span><div id="choices"></div><div id="wallEdit"><div id="floorEdit" role="group" aria-label="Wood floor colour"><b>Floor</b><button type="button" title="Pale oak" aria-label="Pale oak floor" data-floor="#e5d3b9" style="background:#e5d3b9"></button><button type="button" title="Natural oak" aria-label="Natural oak floor" data-floor="#c5986c" style="background:#c5986c"></button><button type="button" title="Walnut" aria-label="Walnut floor" data-floor="#774632" style="background:#774632"></button><button type="button" title="Smoked ash" aria-label="Smoked ash floor" data-floor="#57534e" style="background:#57534e"></button><label>Custom <input type="color" value="#c5986c" title="Choose a floor colour" aria-label="Custom floor colour" id="floorPicker"></label></div><b>Wall</b><button title="Matte black" aria-label="Black wall" data-wall="#101012" style="background:#101012"></button><button title="Walnut" aria-label="Walnut wall" data-wall="#92583a" style="background:#92583a"></button><button title="Ivory" aria-label="Ivory wall" data-wall="#ede7d9" style="background:#ede7d9"></button><label>Custom <input id="wallPicker" aria-label="Custom wall colour" type="color" value="#101012"></label><span id="wallCode"></span><button type="button" id="moreTints" aria-expanded="false" aria-controls="individual">By category</button><div id="individual" hidden><label>Switches + fans <input id="stonePicker" aria-label="Stone panel colour" type="color" value="#989da2"></label><label>MCB / DB <input id="protectionColour" aria-label="MCB and DB backing colour" type="color" value="#989da2"></label><label>Lighting <input id="lightingColour" aria-label="Lighting backing colour" type="color" value="#989da2"></label><label>PVC <input id="pvcColour" aria-label="PVC backing colour" type="color" value="#989da2"></label></div><button id="wallReset">Reset colours</button></div></div>
+<nav id="roofFoot" aria-label="Roof designs">
+<button data-roof="grid"><svg viewBox="0 0 34 50" aria-hidden="true"><rect x="2" y="2" width="30" height="46" rx="4"/><path d="M12 2V48M22 2V48M2 11H32M2 20H32M2 30H32M2 39H32"/></svg><span><b>Original grid</b><small>3 × 5 openings</small></span></button>
+<button data-roof="beams"><svg viewBox="0 0 34 50" aria-hidden="true"><rect x="2" y="2" width="30" height="46" rx="4"/><path d="M2 10H32M2 17.5H32M2 25H32M2 32.5H32M2 40H32"/></svg><span><b>Parallel beams</b><small>5 matching spans</small></span></button>
+<button data-roof="frame"><svg viewBox="0 0 34 50" aria-hidden="true"><rect x="2" y="2" width="30" height="46" rx="4"/><path d="M2 11H32M2 39H32M8 11V39M26 11V39"/></svg><span><b>Light frame</b><small>2 spans + 2 rails</small></span></button>
+</nav>
+<div id="measureBar" hidden><button data-topic="Stall">Stall</button><button data-topic="Panels">Panels</button><button data-topic="Seating">Seating</button><button data-topic="Store">Store</button><button data-topic="Reception">Reception</button><button data-topic="Supports">Supports</button><button id="units">Show feet</button></div><div id="readings" aria-live="polite" hidden></div><div id="demo"><div id="panelTools"><label>All panels <input type="color" aria-label="All panel colours" value="#989da2" id="allColour"></label><button id="applySame" title="Reapply this colour to every panel">Apply all</button><button id="backlight" aria-pressed="true">Backlight on</button></div><button id="cityView">Skyline view</button><button id="citySwitch" aria-pressed="true">Skyline on</button><label id="uploadedChoice"><input type="checkbox" id="uploadedBoards">Show uploaded boards</label><div id="camera"><button data-cam="court">Walk in</button><button data-cam="desk">Reception</button><button data-cam="store">Store front</button><button data-cam="ledDoor">LED door</button><button data-cam="seatingView">Seating</button><button id="roofReview">Compare roofs</button><button data-cam="garden">Arches</button><button data-cam="seatingPlan">Seating plan</button><button data-cam="switches">Switches</button><button data-cam="fans">Rear fans</button><button data-cam="fanCorner">Fan corner</button><button data-cam="fanFit">Fit check</button><button data-cam="try">TRY</button><button data-cam="service">MCB / DB</button><button data-cam="lights">Lighting</button></div><span id="readout" hidden></span><div id="choices"></div><div id="wallEdit"><div id="floorEdit" role="group" aria-label="Wood floor colour"><b>Floor</b><button type="button" title="Pale oak" aria-label="Pale oak floor" data-floor="#e5d3b9" style="background:#e5d3b9"></button><button type="button" title="Natural oak" aria-label="Natural oak floor" data-floor="#c5986c" style="background:#c5986c"></button><button type="button" title="Walnut" aria-label="Walnut floor" data-floor="#774632" style="background:#774632"></button><button type="button" title="Smoked ash" aria-label="Smoked ash floor" data-floor="#57534e" style="background:#57534e"></button><label>Custom <input type="color" value="#c5986c" title="Choose a floor colour" aria-label="Custom floor colour" id="floorPicker"></label></div><b>Wall</b><button title="Matte black" aria-label="Black wall" data-wall="#101012" style="background:#101012"></button><button title="Walnut" aria-label="Walnut wall" data-wall="#92583a" style="background:#92583a"></button><button title="Ivory" aria-label="Ivory wall" data-wall="#ede7d9" style="background:#ede7d9"></button><label>Custom <input id="wallPicker" aria-label="Custom wall colour" type="color" value="#101012"></label><span id="wallCode"></span><button type="button" id="moreTints" aria-expanded="false" aria-controls="individual">By category</button><div id="individual" hidden><label>Switches + fans <input id="stonePicker" aria-label="Stone panel colour" type="color" value="#989da2"></label><label>MCB / DB <input id="protectionColour" aria-label="MCB and DB backing colour" type="color" value="#989da2"></label><label>Lighting <input id="lightingColour" aria-label="Lighting backing colour" type="color" value="#989da2"></label><label>PVC <input id="pvcColour" aria-label="PVC backing colour" type="color" value="#989da2"></label></div><button id="wallReset">Reset colours</button></div></div>
 <div id="bar"><div id="sizeControls"><label><input type="checkbox" id="liveSizes" checked> Show sizes</label><select id="sizeUnit" aria-label="On-stall measurement units"><option value="both">m + ft</option><option value="m">m</option><option value="ft">ft</option></select></div>
   <label id="postOptions" class="primary">Front supports <select id="frontPosts" aria-label="Front supports"><option value="one">1 · Reception</option><option value="pair">2 · Both sides</option><option value="off">Off</option></select></label>
   <label class="primary">Fascia <select id="fascia"><option value="contour" selected>Contour</option><option value="flat">Flat</option><option value="aero">Aero</option><option value="oak">Oak Frame</option><option value="fold">Fan Fold</option><option value="original">Original fascia</option></select></label>
   <label class="primary" id="contourControl">Finish <select aria-label="Contour finish" id="contourFinish"><option value="sweep" selected>Red Sweep</option><option value="black">Black sweep · red logo field</option><option value="satin">Satin graphite</option><option value="blend">Red gradient</option><option value="graphite">Graphite + red</option><option value="original">Original red</option></select></label>
   <button type="button" id="power"  aria-pressed="false">Switch on</button>
   <label class="primary">Seating <select id="seating"><option value="sectional">L sofa + table for 3</option><option value="duo" selected>2 sofas + table for 3</option><option value="pair">2 tables · 6 chairs</option><option value="single">1 table · 4 chairs</option><option value="empty">Clear centre</option></select></label>
-  <label>View <select id="viewsel"><option value="garden">Solid arches</option><option value="overview" selected>Overview</option><option value="fasciaCorner">Fascia · corner</option><option value="fasciaFront">Fascia · front</option><option value="front">Front</option><option value="court">Walk in</option><option value="approach">Open side</option><option value="layout">Roof off · layout</option><option value="top">Top plan</option><option value="entry">Entrance</option><option value="lounge">Sofa lounge</option><option value="welcome">Front meeting table</option><option value="seatingPlan">Seating from above</option><option value="desk">Reception</option><option value="reverse">Inside · right wall</option><option value="collection">Full left wall</option><option value="switches">Norah switches</option><option value="try">TRY switches</option><option value="service">MCB, DB and PVC</option><option value="lights">LED lighting</option><option value="fans">Rear fan panel</option><option value="storeFront">Store from lounge</option><option value="store">Store front · D01</option><option value="stockTop">Store plan</option><option value="ledDoor">LED access · D02</option><option value="seatingView">Seating from reception</option><option value="ledSection">LED wall · clearance</option><option value="fanCorner">Fans · both walls</option><option value="storeFan">F05 · store side</option><option value="fanFit">Rear fit check</option><option value="ledWall">LED wall · corner</option><option value="ledTop">LED wall · top</option><option value="ledInside">LED wall · inside</option><option value="screen">Right wall screen</option><option value="east">Right elevation</option><option value="west">Left graphics</option><option value="rear">Rear graphics</option><option value="crown">Grid canopy</option><option value="roofPlan">Roof from above</option><option value="roofInside">Roof from inside</option></select></label>
+  <label>View <select id="viewsel"><option value="garden">Solid arches</option><option value="overview" selected>Overview</option><option value="fasciaCorner">Fascia · corner</option><option value="fasciaFront">Fascia · front</option><option value="front">Front</option><option value="court">Walk in</option><option value="approach">Open side</option><option value="layout">Roof off · layout</option><option value="top">Top plan</option><option value="entry">Entrance</option><option value="lounge">Sofa lounge</option><option value="welcome">Front meeting table</option><option value="seatingPlan">Seating from above</option><option value="desk">Reception</option><option value="reverse">Inside · right wall</option><option value="collection">Full left wall</option><option value="switches">Norah switches</option><option value="try">TRY switches</option><option value="service">MCB, DB and PVC</option><option value="lights">LED lighting</option><option value="fans">Rear fan panel</option><option value="storeFront">Store from lounge</option><option value="store">Store front · D01</option><option value="stockTop">Store plan</option><option value="ledDoor">LED access · D02</option><option value="seatingView">Seating from reception</option><option value="ledSection">LED wall · clearance</option><option value="fanCorner">Fans · both walls</option><option value="storeFan">F05 · store side</option><option value="fanFit">Rear fit check</option><option value="ledWall">LED wall · corner</option><option value="ledTop">LED wall · top</option><option value="ledInside">LED wall · inside</option><option value="screen">Right wall screen</option><option value="east">Right elevation</option><option value="west">Left graphics</option><option value="rear">Rear graphics</option><option value="crown">Canopy overview</option><option value="roofEntry">Canopy from entrance</option><option value="roofPlan">Roof from above</option><option value="roofInside">Roof from inside</option></select></label>
   
   <label>Light trim <select id="finish"><option value="white">Glacier white</option><option value="red">Pritam red</option><option value="black" selected>Black</option></select></label>
-  <label><input type="checkbox" id="canopy" checked> Grid canopy</label>
+  <label class="primary">Roof <select id="roofStyle"><option value="grid">3 × 5 grid</option><option value="beams">Parallel beams</option><option value="frame">Light frame</option></select></label>
+  <label><input type="checkbox" id="canopy" checked> Show canopy</label>
   <label><input type="checkbox" id="people"> People</label>
 <label><input type="checkbox" id="stock"> Open store</label>
   <span id="ledAccessControls"><label><input type="checkbox" id="ledOpen"> Open LED door</label> <label><input type="checkbox" id="ledVinyl" checked> LED vinyl</label></span>
@@ -1935,8 +1976,9 @@ const views={
  lounge:{c:[2.14,2.74,1.48],t:[-.34,1.00,-.86],fov:55,ring:true},
  desk:{c:[4.55,2.02,6.92],t:[2.28,.84,4.32],fov:42,ring:true},
  crown:{c:[9.4,13.1,10.6],t:[0,1.5,1.14],fov:40,ring:true},
+ roofEntry:{c:[.05,1.58,4.36],t:[-.12,2.36,-.85],fov:56,ring:true},
  roofPlan:{c:[0,16,.001],t:[0,3.5,0],fov:47,ring:true},
- roofInside:{c:[0,1.54,2.85],t:[0,3.62,1.25],fov:93,ring:true}
+ roofInside:{c:[.01,1.18,3.69],t:[0,3.64,.94],fov:72,ring:true}
 };
 const focuses=[
  {c:[1.42,1.61,3.16],t:[-2.62,1.53,3.16],fov:41},
@@ -2864,8 +2906,9 @@ function galleries(){
  categoryControls();bindGroupControls();
  return;
 }
+const roofGroups={};
 function ring(){
- canopy=new THREE.Group();canopy.name='Grid canopy • graphite';add(canopy);
+ canopy=new THREE.Group();canopy.name='Pritam · open canopy';add(canopy);
  const W=5.76,D=9.72,y0=3.14,PI=Math.PI,tau=2*PI,oak=phys(0xc38b58,{roughness:.46}),bronze=phys(0x82523a),warm=glow(0xffdda5,.15,1,.34);
  fx.push(()=>{M.ring.emissive.setHex(0xb4001b);M.ring.emissiveIntensity=.225*st(.3)});
  // The continuous fascia follows a rounded rectangle and rises above each logo.
@@ -3177,6 +3220,37 @@ function ring(){
    const end=row===4?hz-.16:(row-1.5)*dz-beam/2;
    box(beam,depth,end-start,graphiteGrid,x,level,(start+end)*.5,ceiling).name='Grid infill '+row;
  }
+ // Straight, repeatable canopy members. The fascia and perimeter tracks are common.
+ roofGroups.grid=ceiling;
+ const bars=roofGroups.beams=groupAt(canopy),outline=roofGroups.frame=groupAt(canopy);
+ bars.name='Five parallel beams';outline.name='Open light frame';
+ const bodyWidth=2*(hx-.16),light=glow(0xffe1b4,.12,1.38,.19);
+ const darkRail=phys(0x27262a,{roughness:.52,clearcoat:.09});
+ const timber=phys(0xc39769,{roughness:.68,clearcoat:.09});
+ // Five full-width oak-finished beams, no longitudinal infills.
+ for(let j=-2;j<=2;j++){
+   const rail=groupAt(bars,0,level,j*1.50);
+   rail.name='Parallel beam '+(j+3);
+   box(bodyWidth,.142,.137,timber,0,.009,0,rail);
+   box(bodyWidth,.018,.137,darkRail,0,-.071,0,rail);
+   box(4.80,.005,.028,light,0,-.0815,0,rail)
+ }
+ // Two end beams plus two equal rails. Inward and downward diffusers meet at the corners.
+ const xRail=1.54,zRail=2.79,section=.15;
+ const insideX=2*xRail-section,insideZ=2*zRail-section;
+ for(const side of [-1,1]){
+   const cross=groupAt(outline,0,level,side*zRail);
+   cross.name='Frame crossbeam '+side;
+   box(bodyWidth,.16,section,graphiteGrid,0,0,0,cross);
+   box(insideX,.044,.005,light,0,-.018,-side*.076,cross);
+   box(xRail*2+.035,.006,.035,light,0,-.081,0,cross);
+   const rail=groupAt(outline,xRail*side,level,0);
+   rail.name='Frame side rail '+side;
+   box(section,.16,insideZ,graphiteGrid,0,0,0,rail);
+   box(.005,.044,insideZ,light,-side*.076,-.018,0,rail);
+   box(.035,.006,2*zRail-.035,light,0,-.081,0,rail)
+ }
+ bars.visible=outline.visible=false;
  for(const [x,z] of [[-2.78,3.78],[-2.78,-2.08],[2.78,-1.52],[2.78,-3.72],[0,-4.74]]){
   const stem=box(.128,.61,.162,M.red,x*.979,3.25,z,canopy);if(x>2)led.tails.push(stem);
  }
@@ -3541,12 +3615,12 @@ function setView(id,animate=true){
  
  meetingRoof.visible=!v.cut;backSkin.visible=!v.back;$('cut').checked=!!v.cut;
  if(v.ring!==undefined){canopy.visible=v.ring;$('canopy').checked=v.ring}else if(!canopy.visible&&$('canopy').dataset.auto){canopy.visible=true;$('canopy').checked=true}
- $('canopy').dataset.auto=v.ring===false?'1':'';controls.maxPolarAngle=id==='roofInside'?Math.PI*.97:Math.PI*.49999;controls.update();led.updateSection?.();const to=V(...v.c),tg=V(...v.t),fov=v.fov||40;
+ $('canopy').dataset.auto=v.ring===false?'1':'';controls.maxPolarAngle=['roofInside','roofEntry'].includes(id)?Math.PI*.97:Math.PI*.49999;controls.update();led.updateSection?.();const to=V(...v.c),tg=V(...v.t),fov=v.fov||40;
  if(animate&&!reduce&&id!=='top')tween={a:camera.position.clone(),b:to,c:controls.target.clone(),d:tg,f0:baseFov,f1:fov,start:performance.now()};else{camera.position.copy(to);controls.target.copy(tg);baseFov=fov;resize();controls.update()}
  say('View: '+$('viewsel').selectedOptions[0].textContent)}
 let baseFov=40;
 function resize(){const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;const margin=sizes.checked?(['overview','front','east','west','rear','collection','layout','top','desk','switches','try','fans','lights','service','garden','store','stockTop','storeFront'].includes($('viewsel').value)?(w<650?1.23:1.15):1):1;
- camera.fov=2*Math.atan(margin*Math.tan(baseFov*Math.PI/360)*Math.max(1,document.body.classList.contains('artOpen')?($('board').value==='F01'?rearFaceMM/2457:$('board').value==='D01'?.69:$('board').value==='D02'?.43:.35)/camera.aspect:({modelDetail:.56,plateDetail:1.18,cityService:.62,cityLighting:1.17,cityFans:1.17,allEight:2.24,norahFull:1.1,tryFull:1.1,seatingPlan:.67,welcome:1.21,lounge:1.29,garden:1.48,try:1.45,fans:1.17,collection:1.69,fasciaFront:1.75,fasciaCorner:1.52,court:1.53,ledDoor:.86,seatingView:1.26,ledSection:.58,fanCorner:1.65,storeFan:.57,fanFit:1.85,ledWall:1.05,ledInside:1.28,ledTop:1.14,screen:1.25,top:.63,roofPlan:.63,roofInside:.8,crown:1.05,layout:1.12,front:1.42,west:1.63,east:1.63,rear:1.42,cutaway:1.48,inside:.96,switches:1.66,lights:1.58,service:.88,meeting:.88,store:.78,both:1.54,room:1.04,arrival:1.34,hero:1.04,deskTop:1.03,entry:1.58}[$("viewsel").value]||1.32)/camera.aspect))*180/Math.PI;camera.updateProjectionMatrix()}
+ camera.fov=2*Math.atan(margin*Math.tan(baseFov*Math.PI/360)*Math.max(1,document.body.classList.contains('artOpen')?($('board').value==='F01'?rearFaceMM/2457:$('board').value==='D01'?.69:$('board').value==='D02'?.43:.35)/camera.aspect:({modelDetail:.56,plateDetail:1.18,cityService:.62,cityLighting:1.17,cityFans:1.17,allEight:2.24,norahFull:1.1,tryFull:1.1,seatingPlan:.67,welcome:1.21,lounge:1.29,garden:1.48,try:1.45,fans:1.17,collection:1.69,fasciaFront:1.75,fasciaCorner:1.52,court:1.53,ledDoor:.86,seatingView:1.26,ledSection:.58,fanCorner:1.65,storeFan:.57,fanFit:1.85,ledWall:1.05,ledInside:1.28,ledTop:1.14,screen:1.25,top:.63,roofPlan:.63,roofInside:1.06,roofEntry:1.14,crown:1.05,layout:1.12,front:1.42,west:1.63,east:1.63,rear:1.42,cutaway:1.48,inside:.96,switches:1.66,lights:1.58,service:.88,meeting:.88,store:.78,both:1.54,room:1.04,arrival:1.34,hero:1.04,deskTop:1.03,entry:1.58}[$("viewsel").value]||1.32)/camera.aspect))*180/Math.PI;camera.updateProjectionMatrix()}
 function frame(now){
  requestAnimationFrame(frame);const raw=now-last;if(raw<30&&!tween)return;const dt=Math.min(.05,raw/1000||.016);last=now;
  if(raw<250&&document.visibilityState==='visible'){slowT+=raw;if(++slowN>=30){if(slowT/slowN>42&&ratio>1){ratio=Math.max(1,ratio-.25);renderer.setPixelRatio(ratio);resize()}slowT=slowN=0}}
@@ -3583,7 +3657,7 @@ function bind(){
  $('power').addEventListener('click',()=>setPower(target<.5));$('viewsel').addEventListener('change',e=>setView(e.target.value));$('finish').addEventListener('change',e=>{setFinish(e.target.value);applied=-1});
  $('cut').addEventListener('change',e=>{meetingRoof.visible=!e.target.checked;backSkin.visible=true});
  $('canopy').addEventListener('change',e=>{canopy.visible=e.target.checked;e.target.dataset.auto=''});$('people').addEventListener('change',e=>people.visible=e.target.checked);
- $('save').addEventListener('click',()=>{renderer.render(scene,camera);exportWithSizes().toBlob(b=>{if(!b)return;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Pritam-material-library-'+$('fascia').value+'-'+$('seating').value+'-'+$('viewsel').value+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},'image/png')});
+ $('save').addEventListener('click',()=>{renderer.render(scene,camera);exportWithSizes().toBlob(b=>{if(!b)return;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Pritam-material-library-'+$('fascia').value+'-'+$('seating').value+'-'+$('roofStyle').value+'-'+$('viewsel').value+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},'image/png')});
  const ray=new THREE.Raycaster(),pt=new THREE.Vector2();
  canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
  canvas.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5){down=null;return}down=null;const r=canvas.getBoundingClientRect();pt.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(pt,camera);world.updateMatrixWorld(true);const hit=ray.intersectObject(world,true).find(h=>visible(h.object)&&(!h.object.material.transparent));if(hit){let n=hit.object;while(n&&!n.userData.action)n=n.parent;if(n){if(!target)setPower(true);n.userData.action();return}}
@@ -4824,6 +4898,69 @@ function artworkStudio(){
  refresh();setInterval(refresh,10000)
 }
 
+function setupRoofReview(){
+ const mode=()=>document.body.classList.contains('roofMode'),params=()=>new URL(location.href);
+ const styles=[...document.querySelectorAll('[data-roof]')],angles=[...document.querySelectorAll('[data-roofview]')];
+ const style=$('roofStyle');
+ let previous='overview',wasSized=true;
+ function query(){
+   const url=params();
+   url.searchParams.set('roof',style.value);
+   if(mode()){
+     url.hash='roofs';url.searchParams.set('angle',$('viewsel').value)
+   }else{
+     url.searchParams.delete('angle');
+     if(url.hash==='#roofs')url.hash=$('viewsel').value
+   }
+   if(location.protocol==='https:'||location.protocol==='http:')history.replaceState(null,'',url)
+ }
+ function select(key,save=true){
+   if(!Object.hasOwn(roofGroups,key))key='grid';
+   style.value=key;
+   for(const [k,v] of Object.entries(roofGroups))v.visible=k===key;
+   for(const el of styles)el.setAttribute('aria-pressed',String(el.dataset.roof===key));
+   if(save)query();
+ }
+ function angle(key,save=true){
+   if(!angles.some(el=>el.dataset.roofview===key))key='crown';
+   for(const el of angles)el.setAttribute('aria-pressed',String(el.dataset.roofview===key));
+   setView(key,false);resize();if(save)query()
+ }
+ function powerText(){
+   $('roofPower').textContent=target?'Lights on':'Lights off';
+   $('roofPower').setAttribute('aria-pressed',String(!!target))
+ }
+ function enter(fromLink){
+   if(!mode()){
+     previous=fromLink?'overview':$('viewsel').value;wasSized=sizes.checked;
+     if(!$('rulers').hidden)$('measure').click();
+     if(!$('plan').hidden)$('showplan').click();
+     document.body.classList.add('roofMode');sizes.checked=false;sizes.onchange()
+   }
+   powerText();angle(fromLink?params().searchParams.get('angle'):'crown',!fromLink)
+ }
+ function exit(save=true){
+   if(!mode())return;
+   document.body.classList.remove('roofMode');sizes.checked=wasSized;sizes.onchange();
+   if(save){setView(previous,false);query()}
+   resize()
+ }
+ style.onchange=()=>{
+   if(!canopy.visible||!['roofEntry','roofPlan','roofInside','crown'].includes($('viewsel').value))setView('crown',false);
+   select(style.value)
+ };
+ for(const el of styles)el.onclick=()=>select(el.dataset.roof);
+ for(const el of angles)el.onclick=()=>angle(el.dataset.roofview);
+ $('roofPower').onclick=()=>{setPower(!target);powerText()};
+ $('roofDone').onclick=()=>exit();$('roofReview').onclick=()=>enter(false);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mode())exit()});
+ function route(){
+   const link=location.hash==='#roofs';
+   select(params().searchParams.get('roof')||(link?'beams':'grid'),false);
+   if(link)enter(true);else if(mode())exit(false)
+ }
+ window.addEventListener('hashchange',route);route()
+}
 function initLedPreview(){
  let lastView='overview',lastSizes=true;
  const open=()=>document.body.classList.contains('depthMode');
@@ -4886,7 +5023,7 @@ function setup(){
  if(new URLSearchParams(location.search).get('sizes')==='off'){sizes.checked=false;sizes.dispatchEvent(new Event('change'))}
  const routes={seating:'lounge',arches:'garden',floor:'overview',supports:'garden',panels:'switches',mcb:'service',lighting:'lights',store:'store',storeOpen:'store',ledDoorOpen:'ledDoor',dimensions:'overview',plan:'top'};
  const openView=()=>{const key=location.hash.slice(1);if(key==="ledWall")return setView("overview",false);if(key==='ledDoorOpen'||key==='ledDoor')$('ledOpen').checked=key==='ledDoorOpen';if(key==='storeOpen'||key==='store')$('stock').checked=key==='storeOpen';setView(routes[key]||(Object.hasOwn(views,key)?key:'overview'),false)};
- openView();window.addEventListener('hashchange',openView);panelStudy();artworkStudio();initLedPreview();power=1;setPower(true);applyPower();requestAnimationFrame(frame);
+ openView();window.addEventListener('hashchange',openView);panelStudy();artworkStudio();initLedPreview();power=1;setPower(true);applyPower();setupRoofReview();requestAnimationFrame(frame);
  window.__bigSwitch={ready:true,renderer,scene,camera,controls,world,displayPanels,fascias,stockDoor,ledDoor,desk,host,setPower,setView,setFinish,jump:v=>{power=target=clamp(v);$('power').setAttribute('aria-pressed',String(v>.5));$('power').textContent=v>.5?'Switch off':'Switch on';applyPower();controls.update();renderer.render(scene,camera)},state:()=>({power,target,ratio,finish:$('finish').value,view:$('viewsel').value,ring:canopy.visible,render:renderer.info.render,memory:renderer.info.memory})};
  }catch(e){$('msg').hidden=false;$('msg').textContent='The 3D model could not start in this browser.';console.error(e);window.__bigSwitch={ready:false,error:String(e&&e.stack||e)}}
 }
